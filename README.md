@@ -59,7 +59,7 @@ Other scripts: `npm run build`, `npm start` (runs `prisma migrate deploy` first)
 | `DISCORD_WORKSHOP_CHANNEL_ID` | Optional | Channel linked at the bottom of the schedule embed (e.g. #workshop-announcements) |
 | `COACH_INTERVIEW_URL` | Optional | Link in the "Accepted" application DM. Defaults to `https://calendly.com/ggriffin15/ventrio-coach-interview` |
 | `DISCORD_GUILD_ID` | Optional | Discord server ID; looked up from the invite link when blank |
-| `CONTACT_EMAIL` | Optional | Support email shown on `/contact` and in the footer |
+| `CONTACT_EMAIL` | Optional | Support email shown on `/contact` and in the footer (default `ventrio267@gmail.com`) |
 
 Secrets are only read on the server. Nothing secret is exposed to the browser.
 
