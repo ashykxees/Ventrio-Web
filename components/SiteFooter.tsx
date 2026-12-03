@@ -51,21 +51,12 @@ export function SiteFooter() {
             {site.tagline} A community for young entrepreneurs ages 13–19.
           </p>
           <p className="mt-6 text-sm text-slate">
-            {email ? (
-              <a
-                href={`mailto:${email}`}
-                className="text-cream hover:text-gold"
-              >
-                {email}
-              </a>
-            ) : (
-              <Link
-                href="/contact"
-                className="text-cream hover:text-gold"
-              >
-                Contact us
-              </Link>
-            )}
+            <a
+              href={`mailto:${email}`}
+              className="text-cream hover:text-gold"
+            >
+              {email}
+            </a>
           </p>
           {invite && (
             <a

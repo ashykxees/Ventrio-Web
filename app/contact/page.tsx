@@ -26,16 +26,12 @@ export default function ContactPage() {
             strokeWidth={1.5}
           />
           <h2 className="mt-5 font-display text-base font-semibold text-cream">Email</h2>
-          {email ? (
-            <a
-              href={`mailto:${email}`}
-              className="mt-3 inline-block text-gold hover:text-gold-soft"
-            >
-              {email}
-            </a>
-          ) : (
-            <p className="mt-3 text-sm text-slate">Our support email will be published here soon.</p>
-          )}
+          <a
+            href={`mailto:${email}`}
+            className="mt-3 inline-block text-gold hover:text-gold-soft"
+          >
+            {email}
+          </a>
           <p className="mt-4 text-sm leading-relaxed text-slate">
             Parents and guardians can also use this address to ask about or delete a member&apos;s
             information.

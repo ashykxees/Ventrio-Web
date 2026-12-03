@@ -21,9 +21,10 @@ export function getSiteUrl(): string {
   return (process.env.AUTH_URL?.trim() || "http://localhost:3000").replace(/\/+$/, "");
 }
 
-export function getContactEmail(): string | null {
-  const email = process.env.CONTACT_EMAIL?.trim();
-  return email ? email : null;
+export const DEFAULT_CONTACT_EMAIL = "ventrio267@gmail.com";
+
+export function getContactEmail(): string {
+  return process.env.CONTACT_EMAIL?.trim() || DEFAULT_CONTACT_EMAIL;
 }
 
 export function isDiscordConfigured(): boolean {
