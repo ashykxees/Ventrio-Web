@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { getCurrentMember } from "@/lib/session";
-import { AGREEMENTS, APPLICATION_STATUSES, COACH_POSITIONS, REAPPLY_DAYS, reapplyOpensAt } from "@/lib/careers";
+import { APPLICATION_STATUSES, REAPPLY_DAYS, TRACK_FORMS, parseTrack, reapplyOpensAt } from "@/lib/careers";
 import { valuesOf } from "@/lib/constants";
 import { notifyNewCoachApplication, sendApplicationStatusDm } from "@/lib/discord-bot";
 
@@ -23,7 +23,7 @@ const answer = z
 
 const applicationSchema = z.object({
   email: z.string().trim().max(200).email("Enter a valid email address."),
-  position: z.enum(valuesOf(COACH_POSITIONS), { message: "Choose a position." }),
+  position: z.string(),
   experience: answer,
   expertise: answer,
   practicalExample: answer,
@@ -49,10 +49,14 @@ const applicationSchema = z.object({
     ),
 });
 
+// `trackValue` is bound on the server by /careers, so the team can't be switched by editing the form.
 export async function submitCoachApplication(
+  trackValue: string,
   _prev: ApplicationState,
   formData: FormData,
 ): Promise<ApplicationState> {
+  const track = parseTrack(trackValue);
+  const form = TRACK_FORMS[track];
   const member = await getCurrentMember();
 
   if (!member) {
@@ -60,7 +64,7 @@ export async function submitCoachApplication(
   }
 
   const existing = await prisma.coachApplication.findFirst({
-    where: { userId: member.userId },
+    where: { userId: member.userId, track },
     orderBy: { createdAt: "desc" },
   });
 
@@ -68,23 +72,28 @@ export async function submitCoachApplication(
     const opensAt = reapplyOpensAt(existing);
 
     if (!opensAt) {
-      return { ok: false, message: "You've already submitted an application." };
+      return { ok: false, message: "You've already submitted an application for this team." };
     }
 
     if (opensAt.getTime() > Date.now()) {
-      return { ok: false, message: `You can apply again ${REAPPLY_DAYS} days after your last decision, on ${opensAt.toLocaleDateString("en-US", { dateStyle: "medium" })}.` };
+      return {
+        ok: false,
+        message: `You can apply again ${REAPPLY_DAYS} days after your last decision, on ${opensAt.toLocaleDateString("en-US", { dateStyle: "medium" })}.`,
+      };
     }
   }
 
   const errors: Record<string, string> = {};
 
-  for (const agreement of AGREEMENTS) {
+  for (const agreement of form.agreements) {
     if (formData.get(agreement.name) !== "on") {
       errors[agreement.name] = "Please confirm to continue.";
     }
   }
 
-  const parsed = applicationSchema.safeParse(Object.fromEntries(formData));
+  const parsed = applicationSchema
+    .extend({ position: z.enum(valuesOf(form.positions), { message: "Choose a position." }) })
+    .safeParse(Object.fromEntries(formData));
 
   if (!parsed.success) {
     for (const issue of parsed.error.issues) {
@@ -107,6 +116,7 @@ export async function submitCoachApplication(
   const application = await prisma.coachApplication.create({
     data: {
       ...parsed.data,
+      track,
       userId: member.userId,
       discordId: member.profile.discordId,
       discordUsername: member.profile.discordUsername,
@@ -116,7 +126,7 @@ export async function submitCoachApplication(
   await notifyNewCoachApplication(application).catch((error) =>
     console.error("[discord] Coach application notification failed", error),
   );
-  await sendApplicationStatusDm(application.discordId, application.status).catch((error) =>
+  await sendApplicationStatusDm(application.discordId, application.status, application.track).catch((error) =>
     console.error("[discord] Application status DM failed", error),
   );
 
@@ -158,16 +168,24 @@ export async function reviewCoachApplication(
     where: { id },
     data: {
       ...parsed.data,
-      ...(previous.status !== parsed.data.status ? { decidedAt: parsed.data.status === "NOT_SELECTED" ? new Date() : null } : {}),
+      ...(previous.status !== parsed.data.status
+        ? { decidedAt: parsed.data.status === "NOT_SELECTED" ? new Date() : null }
+        : {}),
     },
   });
   let dmNote = "";
 
   // Every status change DMs the applicant (saving notes alone doesn't).
   if (previous.status !== application.status) {
-    const error = await sendApplicationStatusDm(application.discordId, application.status).catch((err: Error) => err.message);
+    const error = await sendApplicationStatusDm(
+      application.discordId,
+      application.status,
+      application.track,
+    ).catch((err: Error) => err.message);
 
-    dmNote = error ? " The applicant couldn't be DM'd (their DMs may be closed)." : " The applicant was DM'd.";
+    dmNote = error
+      ? " The applicant couldn't be DM'd (their DMs may be closed)."
+      : " The applicant was DM'd.";
   }
 
   revalidatePath("/admin/applications");

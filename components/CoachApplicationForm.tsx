@@ -3,33 +3,15 @@
 import { useActionState, useRef, useState } from "react";
 import { Check } from "lucide-react";
 import type { ApplicationState } from "@/app/actions/careers";
-import {
-  AGREEMENTS,
-  COACH_POSITIONS,
-  EXPERIENCE_QUESTIONS,
-  TEACHING_QUESTIONS,
-  type ApplicationQuestion,
-} from "@/lib/careers";
+import { TRACK_FORMS, type ApplicationQuestion, type CareerTrack } from "@/lib/careers";
 import { Notice } from "@/components/ui";
 import { SubmitButton } from "@/components/SubmitButton";
 
 type Props = {
+  track: CareerTrack;
   discordUsername: string;
   action: (prev: ApplicationState, formData: FormData) => Promise<ApplicationState>;
 };
-
-const STEPS = [
-  { title: "Applicant information", fields: ["email", "position"] },
-  { title: "Experience & skills", fields: EXPERIENCE_QUESTIONS.map((question) => question.name) },
-  {
-    title: "Teaching & agreements",
-    fields: [
-      ...TEACHING_QUESTIONS.map((question) => question.name),
-      "links",
-      ...AGREEMENTS.map((agreement) => agreement.name),
-    ],
-  },
-];
 
 function FieldError({ name, error }: { name: string; error?: string }) {
   if (!error) {
@@ -94,7 +76,20 @@ function Question({
   );
 }
 
-export function CoachApplicationForm({ discordUsername, action }: Props) {
+export function CoachApplicationForm({ track, discordUsername, action }: Props) {
+  const form = TRACK_FORMS[track];
+  const steps = [
+    { title: "Applicant information", fields: ["email", "position"] },
+    { title: "Experience & skills", fields: form.experience.map((question) => question.name) },
+    {
+      title: form.secondStepTitle,
+      fields: [
+        ...form.secondStep.map((question) => question.name),
+        "links",
+        ...form.agreements.map((agreement) => agreement.name),
+      ],
+    },
+  ];
   const [state, formAction] = useActionState(action, null);
   const [step, setStep] = useState(0);
   const stepRefs = useRef<(HTMLFieldSetElement | null)[]>([]);
@@ -107,7 +102,7 @@ export function CoachApplicationForm({ discordUsername, action }: Props) {
   if (state !== seenState) {
     setSeenState(state);
 
-    const firstStep = STEPS.findIndex((item) => item.fields.some((field) => state?.errors?.[field]));
+    const firstStep = steps.findIndex((item) => item.fields.some((field) => state?.errors?.[field]));
 
     if (firstStep >= 0) {
       setStep(firstStep);
@@ -126,7 +121,7 @@ export function CoachApplicationForm({ discordUsername, action }: Props) {
       }
     }
 
-    setStep((current) => Math.min(current + 1, STEPS.length - 1));
+    setStep((current) => Math.min(current + 1, steps.length - 1));
     stepRefs.current[0]?.closest("form")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
@@ -139,7 +134,7 @@ export function CoachApplicationForm({ discordUsername, action }: Props) {
         className="grid grid-cols-3 gap-2"
         aria-label="Application progress"
       >
-        {STEPS.map((item, index) => (
+        {steps.map((item, index) => (
           <li
             key={item.title}
             aria-current={index === step ? "step" : undefined}
@@ -220,40 +215,54 @@ export function CoachApplicationForm({ discordUsername, action }: Props) {
           )}
         </div>
 
-        <div
-          role="radiogroup"
-          aria-labelledby="position-label"
-          aria-describedby={errors.position ? "position-error" : undefined}
-        >
-          <p
-            id="position-label"
-            className="field-label"
-          >
-            Which position are you applying for? <span className="text-gold">*</span>
-          </p>
-          <div className="grid gap-3 sm:grid-cols-3">
-            {COACH_POSITIONS.map((position) => (
-              <label
-                key={position.value}
-                className="flex cursor-pointer items-center gap-3 rounded-lg border border-line-strong px-4 py-3 text-sm text-cream transition-colors has-[:checked]:border-gold has-[:checked]:bg-gold/5 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-gold"
-              >
-                <input
-                  type="radio"
-                  name="position"
-                  value={position.value}
-                  defaultChecked={values.position === position.value}
-                  required
-                  className="h-4 w-4 accent-[#d4af6b]"
-                />
-                {position.label}
-              </label>
-            ))}
+        {form.positions.length === 1 ? (
+          <div>
+            <p className="field-label">Position</p>
+            <p className="rounded-lg border border-gold bg-gold/5 px-4 py-3 text-sm text-cream">
+              {form.positions[0].label}
+            </p>
+            <input
+              type="hidden"
+              name="position"
+              value={form.positions[0].value}
+            />
           </div>
-          <FieldError
-            name="position"
-            error={errors.position}
-          />
-        </div>
+        ) : (
+          <div
+            role="radiogroup"
+            aria-labelledby="position-label"
+            aria-describedby={errors.position ? "position-error" : undefined}
+          >
+            <p
+              id="position-label"
+              className="field-label"
+            >
+              Which position are you applying for? <span className="text-gold">*</span>
+            </p>
+            <div className="grid gap-3 sm:grid-cols-3">
+              {form.positions.map((position) => (
+                <label
+                  key={position.value}
+                  className="flex cursor-pointer items-center gap-3 rounded-lg border border-line-strong px-4 py-3 text-sm text-cream transition-colors has-[:checked]:border-gold has-[:checked]:bg-gold/5 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-gold"
+                >
+                  <input
+                    type="radio"
+                    name="position"
+                    value={position.value}
+                    defaultChecked={values.position === position.value}
+                    required
+                    className="h-4 w-4 accent-[#d4af6b]"
+                  />
+                  {position.label}
+                </label>
+              ))}
+            </div>
+            <FieldError
+              name="position"
+              error={errors.position}
+            />
+          </div>
+        )}
       </fieldset>
 
       <fieldset
@@ -263,7 +272,7 @@ export function CoachApplicationForm({ discordUsername, action }: Props) {
         className={`space-y-6 ${step === 1 ? "" : "hidden"}`}
       >
         <legend className="font-display text-lg font-semibold text-cream">Experience & skills</legend>
-        {EXPERIENCE_QUESTIONS.map((question) => (
+        {form.experience.map((question) => (
           <Question
             key={question.name}
             question={question}
@@ -279,8 +288,8 @@ export function CoachApplicationForm({ discordUsername, action }: Props) {
         }}
         className={`space-y-6 ${step === 2 ? "" : "hidden"}`}
       >
-        <legend className="font-display text-lg font-semibold text-cream">Teaching & agreements</legend>
-        {TEACHING_QUESTIONS.map((question) => (
+        <legend className="font-display text-lg font-semibold text-cream">{form.secondStepTitle}</legend>
+        {form.secondStep.map((question) => (
           <Question
             key={question.name}
             question={question}
@@ -314,7 +323,7 @@ export function CoachApplicationForm({ discordUsername, action }: Props) {
         </div>
 
         <div className="space-y-3 border-t border-line pt-6">
-          {AGREEMENTS.map((agreement) => (
+          {form.agreements.map((agreement) => (
             <div key={agreement.name}>
               <label className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-cream">
                 <input
@@ -350,7 +359,7 @@ export function CoachApplicationForm({ discordUsername, action }: Props) {
         ) : (
           <span />
         )}
-        {step < STEPS.length - 1 ? (
+        {step < steps.length - 1 ? (
           <button
             type="button"
             className="btn btn-gold"
