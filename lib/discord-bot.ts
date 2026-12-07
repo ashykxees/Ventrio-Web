@@ -1,3 +1,5 @@
+import { APPLICATION_POSITIONS } from "@/lib/careers";
+import { labelFor } from "@/lib/constants";
 import { prisma } from "@/lib/prisma";
 import { getDiscordInviteUrl, getSiteUrl } from "@/lib/site";
 
@@ -186,6 +188,7 @@ export async function notifyNewCoachApplication(application: {
   discordId: string;
   discordUsername: string;
   position: string;
+  track: string;
 }): Promise<void> {
   const webhookUrl = process.env.DISCORD_APPLICATIONS_WEBHOOK_URL?.trim();
 
@@ -193,11 +196,6 @@ export async function notifyNewCoachApplication(application: {
     return;
   }
 
-  const positions: Record<string, string> = {
-    MARKETING: "Marketing Coach",
-    STRATEGY: "Business Strategy Coach",
-    BOTH: "Both positions",
-  };
   const reviewUrl = `${getSiteUrl()}/admin/applications/${application.id}`;
 
   const response = await fetch(webhookUrl, {
@@ -208,7 +206,7 @@ export async function notifyNewCoachApplication(application: {
       username: "Ventrio Careers",
       embeds: [
         {
-          title: "New coach application",
+          title: application.track === "OUTREACH" ? "New Outreach Team application" : "New coach application",
           url: reviewUrl,
           color: 0xd4af6b,
           fields: [
@@ -219,7 +217,7 @@ export async function notifyNewCoachApplication(application: {
             },
             {
               name: "Position",
-              value: positions[application.position] ?? application.position,
+              value: labelFor(APPLICATION_POSITIONS, application.position),
               inline: true,
             },
             { name: "Review", value: reviewUrl },
@@ -292,7 +290,14 @@ export function getCoachInterviewUrl(): string {
   return process.env.COACH_INTERVIEW_URL?.trim() || "https://calendly.com/ggriffin15/ventrio-coach-interview";
 }
 
-const APPLICATION_DMS: Record<string, { title: string; description: string }> = {
+type ApplicationDm = { title: string; description: string };
+
+// Outreach Team interview link sent with the "Accepted" DM; same booking page as coaches unless overridden.
+export function getOutreachInterviewUrl(): string {
+  return process.env.OUTREACH_INTERVIEW_URL?.trim() || getCoachInterviewUrl();
+}
+
+const APPLICATION_DMS: Record<string, ApplicationDm> = {
   SUBMITTED: {
     title: "Application received",
     description:
@@ -300,11 +305,13 @@ const APPLICATION_DMS: Record<string, { title: string; description: string }> = 
   },
   IN_REVIEW: {
     title: "Your application is in review",
-    description: "Ventrio leadership is now reviewing your coach application. We'll message you as soon as there's an update.",
+    description:
+      "Ventrio leadership is now reviewing your coach application. We'll message you as soon as there's an update.",
   },
   INTERVIEW: {
     title: "You've been invited to interview",
-    description: "Great news! Your coach application has moved to the interview stage. Check the careers page for next steps.",
+    description:
+      "Great news! Your coach application has moved to the interview stage. Check the careers page for next steps.",
   },
   ACCEPTED: {
     title: "Congratulations, you've been accepted!",
@@ -322,9 +329,46 @@ const APPLICATION_DMS: Record<string, { title: string; description: string }> = 
   },
 };
 
-// DMs the applicant whenever their coach application status changes. Returns an error string or null.
-export async function sendApplicationStatusDm(discordId: string, status: string): Promise<string | null> {
-  const content = APPLICATION_DMS[status];
+const OUTREACH_APPLICATION_DMS: Record<string, ApplicationDm> = {
+  SUBMITTED: {
+    title: "Application received",
+    description:
+      "Thanks for applying to join the Ventrio Outreach Team! We've received your application and will let you know here whenever its status changes.",
+  },
+  IN_REVIEW: {
+    title: "Your application is in review",
+    description:
+      "Ventrio leadership is now reviewing your Outreach Team application. We'll message you as soon as there's an update.",
+  },
+  INTERVIEW: {
+    title: "You've been invited to interview",
+    description:
+      "Great news! Your Outreach Team application has moved to the interview stage. Check the careers page for next steps.",
+  },
+  ACCEPTED: {
+    title: "Congratulations, you've been accepted!",
+    description: [
+      "We're thrilled to let you know that your application to join the **Ventrio Outreach Team** has been accepted!",
+      "Your creativity, ideas and passion for spreading the word about Ventrio stood out, and we can't wait to see how you help more young entrepreneurs find our community.",
+      "**Next step:** book your interview using the button below. In the interview we'll get to know you better, walk through how the Outreach Team works, and answer any questions you have.",
+      "Thank you for helping us reach the next generation of builders. Welcome to the team!\n\n**Build Better Together.**",
+    ].join("\n\n"),
+  },
+  NOT_SELECTED: {
+    title: "An update on your application",
+    description:
+      "Thank you for applying to join the Ventrio Outreach Team. After careful review, we won't be moving forward with your application at this time. We truly appreciate your interest and encourage you to stay involved in the Ventrio community.",
+  },
+};
+
+// DMs the applicant whenever their application status changes. Returns an error string or null.
+export async function sendApplicationStatusDm(
+  discordId: string,
+  status: string,
+  track: string,
+): Promise<string | null> {
+  const outreach = track === "OUTREACH";
+  const content = (outreach ? OUTREACH_APPLICATION_DMS : APPLICATION_DMS)[status];
 
   if (!content || !botToken()) {
     return content ? "DISCORD_BOT_TOKEN is not set" : null;
@@ -342,7 +386,9 @@ export async function sendApplicationStatusDm(discordId: string, status: string)
   const channel = (await channelResponse.json()) as { id: string };
   const link =
     status === "ACCEPTED"
-      ? { label: "Book your Coach Interview", url: getCoachInterviewUrl() }
+      ? outreach
+        ? { label: "Book your Interview", url: getOutreachInterviewUrl() }
+        : { label: "Book your Coach Interview", url: getCoachInterviewUrl() }
       : { label: "View your application", url: `${getSiteUrl()}/careers` };
   const response = await discordFetch(`/channels/${channel.id}/messages`, {
     method: "POST",

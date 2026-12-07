@@ -249,14 +249,15 @@ model Announcement {
   updatedAt   DateTime  @updatedAt
 }
 
-// Coach applications from /careers. Identity comes from the Discord session, never the form.
+// Coach and Outreach Team applications from /careers. Identity comes from the Discord session, never the form.
 model CoachApplication {
   id               String    @id @default(cuid())
   userId           String
   discordId        String
   discordUsername  String
   email            String
-  position         String // MARKETING | STRATEGY | BOTH
+  track            String    @default("COACH") // COACH | OUTREACH
+  position         String // MARKETING | STRATEGY | BOTH | OUTREACH
   experience       String
   expertise        String
   practicalExample String
@@ -274,7 +275,7 @@ model CoachApplication {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([status, createdAt])
-  @@index([userId, createdAt])
+  @@index([userId, track, createdAt])
 }
 
 // ---------- Coach Dashboard (/coach) ----------

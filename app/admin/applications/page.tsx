@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { AdminListHeader, AdminTable, cell } from "@/components/admin/AdminTable";
 import { Badge, FilterPills } from "@/components/ui";
-import { APPLICATION_STATUSES, APPLICATION_TONE, COACH_POSITIONS } from "@/lib/careers";
+import { APPLICATION_POSITIONS, APPLICATION_STATUSES, APPLICATION_TONE, CAREER_TRACKS } from "@/lib/careers";
 import { labelFor, valuesOf } from "@/lib/constants";
 import { prisma } from "@/lib/prisma";
 
@@ -9,21 +9,31 @@ export default async function AdminApplicationsPage(props: PageProps<"/admin/app
   const searchParams = await props.searchParams;
   const statusParam = typeof searchParams.status === "string" ? searchParams.status : "";
   const status = valuesOf(APPLICATION_STATUSES).includes(statusParam) ? statusParam : "";
+  const trackParam = typeof searchParams.team === "string" ? searchParams.team : "";
+  const track = valuesOf(CAREER_TRACKS).includes(trackParam) ? trackParam : "";
   const applications = await prisma.coachApplication.findMany({
-    where: status ? { status } : {},
+    where: { ...(status ? { status } : {}), ...(track ? { track } : {}) },
     orderBy: { createdAt: "desc" },
   });
 
   return (
     <div className="space-y-6">
-      <AdminListHeader title="Coach applications" />
+      <AdminListHeader title="Applications" />
+      <FilterPills
+        label="Team"
+        param="team"
+        options={CAREER_TRACKS}
+        current={track}
+        basePath="/admin/applications"
+        searchParams={{ status: status || undefined, team: track || undefined }}
+      />
       <FilterPills
         label="Status"
         param="status"
         options={APPLICATION_STATUSES}
         current={status}
         basePath="/admin/applications"
-        searchParams={{ status: status || undefined }}
+        searchParams={{ status: status || undefined, team: track || undefined }}
       />
       <AdminTable
         headers={["Applicant", "Position", "Email", "Status", "Submitted", ""]}
@@ -32,7 +42,7 @@ export default async function AdminApplicationsPage(props: PageProps<"/admin/app
         {applications.map((application) => (
           <tr key={application.id}>
             <td className={`${cell} text-cream`}>@{application.discordUsername}</td>
-            <td className={cell}>{labelFor(COACH_POSITIONS, application.position)}</td>
+            <td className={cell}>{labelFor(APPLICATION_POSITIONS, application.position)}</td>
             <td className={cell}>{application.email}</td>
             <td className={cell}>
               <Badge tone={APPLICATION_TONE[application.status]}>

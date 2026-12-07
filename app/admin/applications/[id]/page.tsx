@@ -4,12 +4,13 @@ import { ApplicationReviewForm } from "@/components/admin/ApplicationReviewForm"
 import { Badge } from "@/components/ui";
 import { reviewCoachApplication } from "@/app/actions/careers";
 import {
+  APPLICATION_POSITIONS,
   APPLICATION_STATUSES,
   APPLICATION_TONE,
-  COACH_POSITIONS,
-  EXPERIENCE_QUESTIONS,
-  TEACHING_QUESTIONS,
+  CAREER_TRACKS,
+  TRACK_FORMS,
   getCalendlyUrl,
+  parseTrack,
 } from "@/lib/careers";
 import { labelFor } from "@/lib/constants";
 import { prisma } from "@/lib/prisma";
@@ -22,7 +23,8 @@ export default async function AdminApplicationPage(props: PageProps<"/admin/appl
     notFound();
   }
 
-  const answers = [...EXPERIENCE_QUESTIONS, ...TEACHING_QUESTIONS].map((question) => ({
+  const form = TRACK_FORMS[parseTrack(application.track)];
+  const answers = [...form.experience, ...form.secondStep].map((question) => ({
     label: question.label,
     value: application[question.name as keyof typeof application] as string,
   }));
@@ -45,8 +47,12 @@ export default async function AdminApplicationPage(props: PageProps<"/admin/appl
           </div>
           <dl className="mt-4 grid gap-2 text-sm sm:grid-cols-2">
             <div>
+              <dt className="text-xs tracking-wide text-slate uppercase">Team</dt>
+              <dd className="text-cream">{labelFor(CAREER_TRACKS, application.track)}</dd>
+            </div>
+            <div>
               <dt className="text-xs tracking-wide text-slate uppercase">Position</dt>
-              <dd className="text-cream">{labelFor(COACH_POSITIONS, application.position)}</dd>
+              <dd className="text-cream">{labelFor(APPLICATION_POSITIONS, application.position)}</dd>
             </div>
             <div>
               <dt className="text-xs tracking-wide text-slate uppercase">Email</dt>
