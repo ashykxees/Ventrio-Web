@@ -201,7 +201,7 @@ export function parseTrack(value: unknown): CareerTrack {
 }
 
 export function getCalendlyUrl(): string {
-  return process.env.CALENDLY_URL?.trim() || "https://calendly.com/dev-jake317/30min";
+  return process.env.CALENDLY_URL?.trim() || "https://calendly.com/ggriffin15/ventrio-coach-interview";
 }
 
 // Applicants who weren't selected can apply again this many days after the decision.
