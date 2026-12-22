@@ -51,7 +51,7 @@ Other scripts: `npm run build`, `npm start` (runs `prisma migrate deploy` first)
 | `DISCORD_INVITE_URL` | Optional | Discord invite used across the site. Defaults to `https://discord.gg/J5y9A8Asch` |
 | `SITE_LAUNCHED` | Yes | `false` = teaser page only; `true` = full site + one-time launch DMs |
 | `DISCORD_BOT_TOKEN` | Yes, for teaser | Bot token from the same Discord application (auto-join + launch DM) |
-| `CALENDLY_URL` | Optional | Interview booking link for coach applicants. Defaults to `https://calendly.com/dev-jake317/30min` |
+| `CALENDLY_URL` | Optional | Interview booking link for coach applicants. Defaults to `https://calendly.com/ggriffin15/ventrio-coach-interview` |
 | `DISCORD_APPLICATIONS_WEBHOOK_URL` | Optional | Discord webhook URL that receives new coach applications |
 | `COACH_ROLE_IDS` | Optional | Discord role IDs that unlock `/coach`. Defaults to `1560107594020814888,1560110258217558068,1560110027262525450` |
 | `LEADERSHIP_ROLE_IDS` | Optional | Discord role IDs that also get the leadership area (`ADMIN_DISCORD_IDS` always do) |
