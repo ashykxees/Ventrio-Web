@@ -14,13 +14,16 @@ const NAV_ITEMS = [
   { href: "/events", label: "Events" },
   { href: "/competitions", label: "Competitions" },
   { href: "/community", label: "Community" },
+  { href: "/plus", label: "Ventrio+" },
 ];
 
 export async function SiteHeader() {
   const member = await getCurrentMemberSafe();
   const profile = member?.profile;
   const coachProfile = member
-    ? await prisma.coachProfile.findUnique({ where: { userId: member.userId }, select: { status: true } }).catch(() => null)
+    ? await prisma.coachProfile
+        .findUnique({ where: { userId: member.userId }, select: { status: true } })
+        .catch(() => null)
     : null;
   const showCoach = Boolean(member?.isAdmin || coachProfile?.status === "ACTIVE");
 

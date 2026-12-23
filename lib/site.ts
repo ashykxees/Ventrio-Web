@@ -21,6 +21,8 @@ export function getSiteUrl(): string {
   return (process.env.AUTH_URL?.trim() || "http://localhost:3000").replace(/\/+$/, "");
 }
 
+export const VENTRIO_PLUS_URL = "https://www.launchpass.com/ventrio-/ventrioplus";
+
 export const DEFAULT_CONTACT_EMAIL = "ventrio267@gmail.com";
 
 export function getContactEmail(): string {
