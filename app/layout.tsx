@@ -41,7 +41,7 @@ export const metadata: Metadata = {
 };
 
 // Pages visitors may open before launch; everything else redirects to the teaser on "/".
-const PRE_LAUNCH_PATHS = ["/", "/login", "/privacy", "/terms", "/contact", "/careers"];
+const PRE_LAUNCH_PATHS = ["/", "/login", "/privacy", "/terms", "/contact", "/careers", "/plus"];
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const launched = isSiteLaunched();
