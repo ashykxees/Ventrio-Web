@@ -268,6 +268,7 @@ model CoachApplication {
   links            String    @default("")
   status           String    @default("SUBMITTED") // SUBMITTED | IN_REVIEW | INTERVIEW | ACCEPTED | NOT_SELECTED
   adminNotes       String    @default("")
+  integrity        String    @default("") // JSON typing data from the form (lib/application-integrity.ts)
   decidedAt        DateTime? // when it was marked NOT_SELECTED; reapply opens REAPPLY_DAYS later
   createdAt        DateTime  @default(now())
   updatedAt        DateTime  @updatedAt

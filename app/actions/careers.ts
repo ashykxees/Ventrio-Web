@@ -5,6 +5,7 @@ import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { getCurrentMember } from "@/lib/session";
 import { APPLICATION_STATUSES, REAPPLY_DAYS, TRACK_FORMS, parseTrack, reapplyOpensAt } from "@/lib/careers";
+import { parseIntegrity } from "@/lib/application-integrity";
 import { valuesOf } from "@/lib/constants";
 import { notifyNewCoachApplication, sendApplicationStatusDm } from "@/lib/discord-bot";
 
@@ -105,7 +106,7 @@ export async function submitCoachApplication(
     // Echo answers back so a validation error never wipes what the applicant typed.
     const values = Object.fromEntries(
       Array.from(formData.entries()).filter(
-        ([key, value]) => !key.startsWith("$") && typeof value === "string",
+        ([key, value]) => !key.startsWith("$") && key !== "integrity" && typeof value === "string",
       ),
     ) as Record<string, string>;
 
@@ -117,6 +118,7 @@ export async function submitCoachApplication(
     data: {
       ...parsed.data,
       track,
+      integrity: JSON.stringify(parseIntegrity(formData.get("integrity")) ?? {}).replace(/^\{\}$/, ""),
       userId: member.userId,
       discordId: member.profile.discordId,
       discordUsername: member.profile.discordUsername,
