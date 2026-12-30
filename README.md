@@ -3,7 +3,7 @@
 **Build Better Together.** — the website for Ventrio, a community for young entrepreneurs ages 13–19 to learn business, build ideas, compete, connect, and grow in faith.
 
 - **Stack:** Next.js 16 (App Router) · Auth.js v5 (Discord OAuth2) · Prisma 6 + SQLite · Tailwind CSS v4
-- **Brand:** Off-white `#FAFAF7` background, deep navy `#1E2A38` text, marigold `#F2A93B` buttons with navy text; the V logo stays Warm Gold `#D4AF6B`. Bricolage Grotesque for headlines, Source Sans 3 for body text. Home page photos are set in `lib/photos.ts`, member quotes in `lib/testimonials.ts`, and the founder story in `lib/founder.ts`. Logo files live in `public/brand/`.
+- **Brand:** Charcoal `#0B0B0D` background, cream `#F5F5F0` text and warm gold `#D4AF6B` for the V logo, buttons and accents. Bricolage Grotesque for headlines, Source Sans 3 for body text. Home page photos are set in `lib/photos.ts`, member quotes in `lib/testimonials.ts`, and the founder story in `lib/founder.ts`. Logo files live in `public/brand/`.
 
 ## Pages
 

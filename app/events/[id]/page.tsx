@@ -70,7 +70,7 @@ export default async function EventPage(props: PageProps<"/events/[id]">) {
             <Badge tone={badge.tone}>{badge.label}</Badge>
             <Badge>{labelFor(EVENT_TYPES, event.type)}</Badge>
           </div>
-          <h1 className="mt-6 font-display text-3xl font-semibold text-navy sm:text-4xl">{event.title}</h1>
+          <h1 className="mt-6 font-display text-3xl font-semibold text-cream sm:text-4xl">{event.title}</h1>
           <span className="gold-rule mt-8" />
 
           {timing === "cancelled" && (
@@ -95,14 +95,14 @@ export default async function EventPage(props: PageProps<"/events/[id]">) {
               <CalendarDays className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
               <div>
                 <dt className="sr-only">When</dt>
-                <dd className="text-navy">{formatRange(event.startsAt, event.endsAt, event.timezone)}</dd>
+                <dd className="text-cream">{formatRange(event.startsAt, event.endsAt, event.timezone)}</dd>
               </div>
             </div>
             <div className="flex gap-3">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
               <div>
                 <dt className="sr-only">Where</dt>
-                <dd className="text-navy">
+                <dd className="text-cream">
                   {labelFor(EVENT_FORMATS, event.format)}
                   {event.location && <span className="block text-muted">{event.location}</span>}
                 </dd>
@@ -113,7 +113,7 @@ export default async function EventPage(props: PageProps<"/events/[id]">) {
                 <UserRound className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
                 <div>
                   <dt className="sr-only">Organizer</dt>
-                  <dd className="text-navy">Hosted by {event.organizer}</dd>
+                  <dd className="text-cream">Hosted by {event.organizer}</dd>
                 </div>
               </div>
             )}
@@ -122,7 +122,7 @@ export default async function EventPage(props: PageProps<"/events/[id]">) {
                 <Users className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
                 <div>
                   <dt className="sr-only">Capacity</dt>
-                  <dd className="text-navy">
+                  <dd className="text-cream">
                     {event.registrationMode === "SITE" && spotsLeft !== null
                       ? `${spotsLeft} of ${event.capacity} spots left`
                       : `Capacity ${event.capacity}`}

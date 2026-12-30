@@ -25,8 +25,8 @@ export function NavLinks({ items }: { items: NavItem[] }) {
             href={item.href}
             className={`text-[1.0625rem] font-semibold transition-colors ${
               active
-                ? "text-navy underline decoration-marigold decoration-2 underline-offset-8"
-                : "text-muted hover:text-navy"
+                ? "text-cream underline decoration-gold decoration-2 underline-offset-8"
+                : "text-muted hover:text-cream"
             }`}
             aria-current={active ? "page" : undefined}
           >

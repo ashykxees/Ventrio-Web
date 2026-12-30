@@ -93,8 +93,8 @@ export default async function LeadershipPolicyPage(props: { params: Promise<{ id
                     key={coach.id}
                     className="flex justify-between gap-3"
                   >
-                    <span className="text-navy">{coachName(coach)}</span>
-                    <span className={ack ? "text-emerald-700" : "text-accent"}>
+                    <span className="text-cream">{coachName(coach)}</span>
+                    <span className={ack ? "text-emerald-300" : "text-accent"}>
                       {ack ? formatDateTime(ack.acknowledgedAt, ctx.timezone) : "Outstanding"}
                     </span>
                   </li>
@@ -129,7 +129,7 @@ export default async function LeadershipPolicyPage(props: { params: Promise<{ id
         <ul className="space-y-2 text-sm text-muted">
           {policy.versions.map((version) => (
             <li key={version.id}>
-              <span className="text-navy">v{version.version}</span> ·{" "}
+              <span className="text-cream">v{version.version}</span> ·{" "}
               {formatDateTime(version.publishedAt, ctx.timezone)} by {names.get(version.createdById) ?? "—"} ·{" "}
               {version.acks.length} acknowledgment{version.acks.length === 1 ? "" : "s"}
             </li>

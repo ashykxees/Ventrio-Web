@@ -75,7 +75,7 @@ export default async function LeadershipPoliciesPage() {
                   href={`/coach/leadership/policies/${policy.id}`}
                 >
                   <div>
-                    <p className="text-sm text-navy">{policy.title}</p>
+                    <p className="text-sm text-cream">{policy.title}</p>
                     <p className="text-xs text-muted">
                       {policy.category} · v{policy.currentVersion || "—"}
                       {policy.requiresAck &&

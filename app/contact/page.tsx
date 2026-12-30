@@ -25,10 +25,10 @@ export default function ContactPage() {
             className="h-6 w-6 text-accent"
             strokeWidth={1.5}
           />
-          <h2 className="mt-5 font-display text-base font-semibold text-navy">Email</h2>
+          <h2 className="mt-5 font-display text-base font-semibold text-cream">Email</h2>
           <a
             href={`mailto:${email}`}
-            className="mt-3 inline-block text-accent hover:text-navy"
+            className="mt-3 inline-block text-accent hover:text-cream"
           >
             {email}
           </a>
@@ -39,13 +39,13 @@ export default function ContactPage() {
         </div>
         <div className="card p-8">
           <DiscordIcon className="h-6 w-6 text-accent" />
-          <h2 className="mt-5 font-display text-base font-semibold text-navy">Discord</h2>
+          <h2 className="mt-5 font-display text-base font-semibold text-cream">Discord</h2>
           {invite ? (
             <a
               href={invite}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-3 inline-block text-accent hover:text-navy"
+              className="mt-3 inline-block text-accent hover:text-cream"
             >
               Join the Ventrio server
             </a>

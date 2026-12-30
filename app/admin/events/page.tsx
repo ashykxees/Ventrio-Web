@@ -27,7 +27,7 @@ export default async function AdminEventsPage(props: PageProps<"/admin/events">)
       >
         {events.map((event) => (
           <tr key={event.id}>
-            <td className={`${cell} text-navy`}>{event.title}</td>
+            <td className={`${cell} text-cream`}>{event.title}</td>
             <td className={cell}>{labelFor(EVENT_TYPES, event.type)}</td>
             <td className={cell}>{formatDateTime(event.startsAt, event.timezone)}</td>
             <td className={cell}>
@@ -46,7 +46,7 @@ export default async function AdminEventsPage(props: PageProps<"/admin/events">)
             <td className={`${cell} text-right`}>
               <Link
                 href={`/admin/events/${event.id}`}
-                className="text-accent hover:text-navy"
+                className="text-accent hover:text-cream"
               >
                 Edit
               </Link>

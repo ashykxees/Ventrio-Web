@@ -23,13 +23,13 @@ function Bar({
   return (
     <div className="grid grid-cols-[8rem_1fr_3rem] items-center gap-3 text-xs">
       <span className="truncate text-muted">{label}</span>
-      <span className="h-2 rounded-full bg-sand">
+      <span className="h-2 rounded-full bg-panel">
         <span
-          className="block h-2 rounded-full bg-marigold"
+          className="block h-2 rounded-full bg-gold"
           style={{ width: `${max ? Math.round((value / max) * 100) : 0}%` }}
         />
       </span>
-      <span className="text-right text-navy">
+      <span className="text-right text-cream">
         {value}
         {suffix}
       </span>

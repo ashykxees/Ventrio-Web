@@ -245,14 +245,14 @@ export default async function CareersPage(props: PageProps<"/careers">) {
                 href={option.value === "OUTREACH" ? "/careers?team=outreach" : "/careers"}
                 aria-current={option.value === track ? "page" : undefined}
                 className={`rounded-full px-4 py-1.5 text-sm transition-colors ${
-                  option.value === track ? "bg-marigold text-navy" : "text-muted hover:text-navy"
+                  option.value === track ? "bg-gold text-charcoal" : "text-muted hover:text-cream"
                 }`}
               >
                 {option.label}
               </Link>
             ))}
           </nav>
-          <h1 className="display mt-6 max-w-3xl text-3xl text-navy sm:text-5xl">{content.heroTitle}</h1>
+          <h1 className="display mt-6 max-w-3xl text-3xl text-cream sm:text-5xl">{content.heroTitle}</h1>
           <span className="gold-rule mt-8" />
           <p className="mt-8 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">{content.heroText}</p>
           <a
@@ -281,7 +281,7 @@ export default async function CareersPage(props: PageProps<"/careers">) {
                 className="h-6 w-6 text-accent"
                 strokeWidth={1.5}
               />
-              <h3 className="mt-5 font-display text-lg font-semibold text-navy">{title}</h3>
+              <h3 className="mt-5 font-display text-lg font-semibold text-cream">{title}</h3>
               <p className="mt-2 text-sm text-muted">{intro}</p>
               <div className="mt-5">
                 <BulletList items={topics} />
@@ -291,7 +291,7 @@ export default async function CareersPage(props: PageProps<"/careers">) {
         </div>
       </section>
 
-      <section className="border-y border-line bg-sand">
+      <section className="border-y border-line bg-panel">
         <div className="container-page grid gap-12 py-20 lg:grid-cols-2">
           <div>
             <SectionHeading
@@ -321,7 +321,7 @@ export default async function CareersPage(props: PageProps<"/careers">) {
         />
         <div className="mt-12 grid gap-4 md:grid-cols-2">
           <div className="card p-8">
-            <h3 className="font-display text-base font-semibold text-navy">Compensation</h3>
+            <h3 className="font-display text-base font-semibold text-cream">Compensation</h3>
             <p className="mt-3 text-sm leading-relaxed text-muted">
               Compensation, payment structure, and related terms will be discussed during the one-on-one
               interview. Specific payment terms are not guaranteed by submitting an application and must be
@@ -329,7 +329,7 @@ export default async function CareersPage(props: PageProps<"/careers">) {
             </p>
           </div>
           <div className="card p-8">
-            <h3 className="flex items-center gap-2 font-display text-base font-semibold text-navy">
+            <h3 className="flex items-center gap-2 font-display text-base font-semibold text-cream">
               <CalendarDays className="h-4 w-4 text-accent" />
               Interview scheduling
             </h3>
@@ -344,7 +344,7 @@ export default async function CareersPage(props: PageProps<"/careers">) {
 
       <section
         id="apply"
-        className="scroll-mt-20 border-t border-line bg-sand"
+        className="scroll-mt-20 border-t border-line bg-panel"
       >
         <div className="container-page max-w-3xl py-20">
           <SectionHeading
@@ -375,7 +375,7 @@ export default async function CareersPage(props: PageProps<"/careers">) {
                 role="status"
               >
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <h3 className="font-display text-lg font-semibold text-navy">
+                  <h3 className="font-display text-lg font-semibold text-cream">
                     {application.status === "SUBMITTED" ? "Application submitted" : "Your application"}
                   </h3>
                   <Badge tone={APPLICATION_TONE[application.status]}>
@@ -384,7 +384,7 @@ export default async function CareersPage(props: PageProps<"/careers">) {
                 </div>
                 <p className="text-sm leading-relaxed text-muted">{content.statusCopy[application.status]}</p>
                 {opensAt && (
-                  <p className="text-sm leading-relaxed text-navy">
+                  <p className="text-sm leading-relaxed text-cream">
                     You can apply again on {opensAt.toLocaleDateString("en-US", { dateStyle: "medium" })}.
                   </p>
                 )}

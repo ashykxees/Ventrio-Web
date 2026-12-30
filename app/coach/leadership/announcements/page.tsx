@@ -41,7 +41,7 @@ export default async function LeadershipAnnouncementsPage() {
                 href={`/coach/leadership/announcements/${a.id}`}
               >
                 <div>
-                  <p className="text-sm text-navy">
+                  <p className="text-sm text-cream">
                     {a.pinned && "[Pinned] "}
                     {a.title}
                   </p>

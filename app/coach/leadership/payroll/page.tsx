@@ -90,7 +90,7 @@ export default async function LeadershipPayrollPage(props: {
                 className="rounded-lg border border-line p-4"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="text-sm font-medium text-navy">
+                  <p className="text-sm font-medium text-cream">
                     {submission.assignment.project.title} · {coachName(submission.coach)}
                   </p>
                   <StatusBadge
@@ -180,7 +180,7 @@ export default async function LeadershipPayrollPage(props: {
                 className="flex flex-col gap-3 py-3 lg:flex-row lg:items-center lg:justify-between"
               >
                 <div>
-                  <p className="text-sm text-navy">
+                  <p className="text-sm text-cream">
                     {coachName(record.coach)} · {formatMoney(record.amountCents, record.currency)} ·{" "}
                     {record.assignment?.project.title ?? (record.isAdjustment ? "Adjustment" : "Payment")}
                   </p>
@@ -304,7 +304,7 @@ export default async function LeadershipPayrollPage(props: {
                 className="flex flex-col gap-2 py-3 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div>
-                  <p className="text-sm text-navy">
+                  <p className="text-sm text-cream">
                     {project.title} <span className="text-xs text-muted">{project.projectType}</span>
                   </p>
                   <p className="text-xs text-muted">

@@ -61,9 +61,9 @@ export default async function LessonPage(props: PageProps<"/academy/[id]">) {
             <Badge tone="gold">{labelFor(LESSON_CATEGORIES, lesson.category)}</Badge>
             <Badge>{labelFor(LESSON_TYPES, lesson.type)}</Badge>
           </div>
-          <h1 className="mt-6 font-display text-3xl font-semibold text-navy sm:text-4xl">{lesson.title}</h1>
+          <h1 className="mt-6 font-display text-3xl font-semibold text-cream sm:text-4xl">{lesson.title}</h1>
           <span className="gold-rule mt-8" />
-          <p className="mt-8 text-lg leading-relaxed text-navy/90">{lesson.description}</p>
+          <p className="mt-8 text-lg leading-relaxed text-cream/90">{lesson.description}</p>
           {lesson.details && (
             <div className="mt-8">
               <TextBlock text={lesson.details} />
@@ -78,7 +78,7 @@ export default async function LessonPage(props: PageProps<"/academy/[id]">) {
                 <UserRound className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
                 <div>
                   <dt className="sr-only">Instructor</dt>
-                  <dd className="text-navy">{lesson.instructor}</dd>
+                  <dd className="text-cream">{lesson.instructor}</dd>
                 </div>
               </div>
             )}
@@ -87,7 +87,7 @@ export default async function LessonPage(props: PageProps<"/academy/[id]">) {
                 <CalendarDays className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
                 <div>
                   <dt className="sr-only">When</dt>
-                  <dd className="text-navy">
+                  <dd className="text-cream">
                     {formatRange(lesson.startsAt, lesson.endsAt, lesson.timezone)}
                   </dd>
                 </div>
@@ -98,7 +98,7 @@ export default async function LessonPage(props: PageProps<"/academy/[id]">) {
                 <Users className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
                 <div>
                   <dt className="sr-only">Spots</dt>
-                  <dd className="text-navy">
+                  <dd className="text-cream">
                     {spotsLeft} of {lesson.capacity} spots left
                   </dd>
                 </div>

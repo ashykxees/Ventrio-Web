@@ -46,9 +46,9 @@ export default async function NotificationsPage() {
                 className="flex flex-col gap-2 py-3 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div className="min-w-0">
-                  <p className={`text-sm ${notification.readAt ? "text-muted" : "font-medium text-navy"}`}>
+                  <p className={`text-sm ${notification.readAt ? "text-muted" : "font-medium text-cream"}`}>
                     {!notification.readAt && (
-                      <span className="mr-2 inline-block h-2 w-2 rounded-full bg-marigold" />
+                      <span className="mr-2 inline-block h-2 w-2 rounded-full bg-gold" />
                     )}
                     {notification.href ? (
                       <Link

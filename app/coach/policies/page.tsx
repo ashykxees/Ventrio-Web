@@ -67,7 +67,7 @@ export default async function CoachPoliciesPage(props: {
               {needsAck && <Badge tone="gold">Acknowledgment required</Badge>}
               {acknowledged && <Badge tone="green">Acknowledged</Badge>}
             </div>
-            <h2 className="mt-3 font-display text-lg font-semibold text-navy">{policy.title}</h2>
+            <h2 className="mt-3 font-display text-lg font-semibold text-cream">{policy.title}</h2>
             <details
               className="mt-3"
               open={needsAck}
@@ -98,7 +98,7 @@ export default async function CoachPoliciesPage(props: {
           <ul className="space-y-2 text-sm text-muted">
             {history.map((entry) => (
               <li key={entry.id}>
-                <span className="text-navy">{entry.title}</span> v{entry.version} ·{" "}
+                <span className="text-cream">{entry.title}</span> v{entry.version} ·{" "}
                 {formatDate(entry.at, ctx.timezone)}
                 {!entry.current && " · superseded"}
               </li>

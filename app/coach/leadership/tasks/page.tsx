@@ -111,8 +111,8 @@ export default async function LeadershipTasksPage() {
                   href={`/coach/leadership/tasks/${task.id}`}
                 >
                   <div>
-                    <p className="text-sm text-navy">{task.title}</p>
-                    <p className={`text-xs ${overdue ? "text-red-700" : "text-muted"}`}>
+                    <p className="text-sm text-cream">{task.title}</p>
+                    <p className={`text-xs ${overdue ? "text-red-300" : "text-muted"}`}>
                       {done}/{task.assignments.length} completed · {toReview} to review ·{" "}
                       {task.dueAt
                         ? `${overdue ? "Overdue · " : "Due "}${formatDateTime(task.dueAt, ctx.timezone)}`

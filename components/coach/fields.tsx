@@ -135,7 +135,7 @@ export function Checkbox({
   value?: string;
 }) {
   return (
-    <label className="flex items-start gap-3 text-sm text-navy">
+    <label className="flex items-start gap-3 text-sm text-cream">
       <input
         type="checkbox"
         name={name}

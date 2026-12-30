@@ -15,7 +15,7 @@ export function PageHeader({
     <section className="border-b border-line">
       <div className="container-page py-16 sm:py-24">
         <p className="eyebrow">{eyebrow}</p>
-        <h1 className="display mt-5 max-w-3xl text-3xl text-navy sm:text-5xl">{title}</h1>
+        <h1 className="display mt-5 max-w-3xl text-3xl text-cream sm:text-5xl">{title}</h1>
         <span className="gold-rule mt-8" />
         {description && (
           <p className="mt-8 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">{description}</p>
@@ -42,7 +42,7 @@ export function SectionHeading({
   return (
     <div className={centered ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
       <p className="eyebrow">{eyebrow}</p>
-      <h2 className="display mt-4 text-2xl text-navy sm:text-3xl">{title}</h2>
+      <h2 className="display mt-4 text-2xl text-cream sm:text-3xl">{title}</h2>
       <span className={`gold-rule mt-6 ${centered ? "mx-auto" : ""}`} />
       {description && <p className="mt-6 leading-relaxed text-muted">{description}</p>}
     </div>
@@ -50,11 +50,11 @@ export function SectionHeading({
 }
 
 const BADGE_TONES = {
-  gold: "border-marigold/40 text-accent",
+  gold: "border-gold/40 text-accent",
   neutral: "border-line-strong text-muted",
-  green: "border-emerald-600/30 text-emerald-700",
-  red: "border-red-600/30 text-red-700",
-  blue: "border-sky-600/30 text-sky-700",
+  green: "border-emerald-400/30 text-emerald-300",
+  red: "border-red-400/30 text-red-300",
+  blue: "border-sky-400/30 text-sky-300",
 };
 
 export type BadgeTone = keyof typeof BADGE_TONES;
@@ -81,7 +81,7 @@ export function EmptyState({
   return (
     <div className="card flex flex-col items-center px-6 py-16 text-center">
       <span className="gold-rule" />
-      <h3 className="display mt-6 text-lg text-navy">{title}</h3>
+      <h3 className="display mt-6 text-lg text-cream">{title}</h3>
       <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">{description}</p>
       {action && <div className="mt-8">{action}</div>}
     </div>
@@ -98,10 +98,10 @@ export function Notice({
   children: React.ReactNode;
 }) {
   const tones = {
-    info: "border-line-strong bg-sand text-navy",
-    success: "border-emerald-600/30 bg-emerald-600/5 text-emerald-800",
-    error: "border-red-600/30 bg-red-600/5 text-red-800",
-    warning: "border-marigold/40 bg-marigold/5 text-navy",
+    info: "border-line-strong bg-panel text-cream",
+    success: "border-emerald-400/30 bg-emerald-400/10 text-emerald-200",
+    error: "border-red-400/30 bg-red-400/10 text-red-200",
+    warning: "border-gold/40 bg-gold/5 text-cream",
   };
 
   return (
@@ -168,8 +168,8 @@ export function FilterPills({
             aria-current={active ? "true" : undefined}
             className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
               active
-                ? "border-marigold bg-marigold text-navy"
-                : "border-line-strong text-muted hover:border-marigold hover:text-navy"
+                ? "border-gold bg-gold text-charcoal"
+                : "border-line-strong text-muted hover:border-gold hover:text-cream"
             }`}
           >
             {option.label}

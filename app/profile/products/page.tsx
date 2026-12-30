@@ -44,7 +44,7 @@ export default async function ProductsPage({
       {removed && (
         <p
           role="status"
-          className="mt-4 text-sm text-emerald-700"
+          className="mt-4 text-sm text-emerald-300"
         >
           Removed from your profile.
         </p>

@@ -99,7 +99,7 @@ export default async function LeadershipSettingsPage() {
             <ul className="space-y-2 text-sm text-muted">
               {logs.map((log) => (
                 <li key={log.id}>
-                  <span className="text-navy">{names.get(log.actorId) ?? log.actorId}</span> ·{" "}
+                  <span className="text-cream">{names.get(log.actorId) ?? log.actorId}</span> ·{" "}
                   {log.action.replace(/_/g, " ").toLowerCase()} · {log.entityType} ·{" "}
                   {formatDateTime(log.createdAt, ctx.timezone)}
                 </li>

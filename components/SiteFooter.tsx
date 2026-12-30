@@ -37,7 +37,7 @@ export function SiteFooter() {
   const invite = getDiscordInviteUrl();
 
   return (
-    <footer className="border-t border-line bg-paper">
+    <footer className="border-t border-line bg-charcoal">
       <div className="container-page grid gap-12 py-16 md:grid-cols-[1.4fr_repeat(3,1fr)]">
         <div>
           <Link
@@ -46,7 +46,7 @@ export function SiteFooter() {
             aria-label="Ventrio home"
           >
             <VMark className="h-9 w-auto text-gold" />
-            <span className="font-display text-2xl font-bold tracking-tight text-navy">Ventrio</span>
+            <span className="font-display text-2xl font-bold tracking-tight text-cream">Ventrio</span>
           </Link>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">
             {site.tagline} A community for young entrepreneurs ages 13–19.
@@ -54,7 +54,7 @@ export function SiteFooter() {
           <p className="mt-6 text-sm text-muted">
             <a
               href={`mailto:${email}`}
-              className="text-navy hover:text-accent"
+              className="text-cream hover:text-accent"
             >
               {email}
             </a>
@@ -79,7 +79,7 @@ export function SiteFooter() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-muted transition-colors hover:text-navy"
+                    className="text-sm text-muted transition-colors hover:text-cream"
                   >
                     {link.label}
                   </Link>

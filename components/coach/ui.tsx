@@ -25,7 +25,7 @@ export function PageTitle({
   return (
     <div className="flex flex-col gap-4 border-b border-line pb-6 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <h1 className="font-display text-2xl font-semibold text-navy">{title}</h1>
+        <h1 className="font-display text-2xl font-semibold text-cream">{title}</h1>
         {description && <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">{description}</p>}
       </div>
       {children && <div className="flex flex-wrap gap-2">{children}</div>}
@@ -48,7 +48,7 @@ export function Panel({
     <section className={`card p-5 sm:p-6 ${className}`}>
       {(title || action) && (
         <div className="mb-4 flex items-center justify-between gap-3">
-          {title && <h2 className="font-display text-sm font-semibold text-navy">{title}</h2>}
+          {title && <h2 className="font-display text-sm font-semibold text-cream">{title}</h2>}
           {action}
         </div>
       )}
@@ -71,7 +71,7 @@ export function Stat({
   const content = (
     <>
       <p className="text-xs text-muted">{label}</p>
-      <p className="mt-2 font-display text-2xl font-semibold text-navy">{value}</p>
+      <p className="mt-2 font-display text-2xl font-semibold text-cream">{value}</p>
       {note && <p className="mt-1 text-xs text-muted">{note}</p>}
     </>
   );
@@ -102,7 +102,7 @@ export function Row({ href, children }: { href?: string; children: React.ReactNo
   return href ? (
     <Link
       href={href}
-      className={`${className} -mx-2 rounded-md px-2 hover:bg-sand`}
+      className={`${className} -mx-2 rounded-md px-2 hover:bg-panel`}
     >
       {children}
     </Link>
@@ -119,7 +119,7 @@ export function Detail({ label, children }: { label: string; children: React.Rea
   return (
     <div>
       <dt className="text-xs text-muted">{label}</dt>
-      <dd className="mt-1 text-sm whitespace-pre-line text-navy">{children || "—"}</dd>
+      <dd className="mt-1 text-sm whitespace-pre-line text-cream">{children || "—"}</dd>
     </div>
   );
 }
@@ -139,7 +139,7 @@ export function LinkList({ text }: { text: string }) {
             href={link}
             target="_blank"
             rel="noopener noreferrer"
-            className="break-all text-accent hover:text-navy"
+            className="break-all text-accent hover:text-cream"
           >
             {link}
           </a>

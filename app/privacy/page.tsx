@@ -60,7 +60,7 @@ export default function PrivacyPage() {
         <div className="mt-12 space-y-12">
           {SECTIONS.map((section) => (
             <div key={section.title}>
-              <h2 className="font-display text-lg font-semibold text-navy">{section.title}</h2>
+              <h2 className="font-display text-lg font-semibold text-cream">{section.title}</h2>
               <div className="mt-4 space-y-4 leading-relaxed text-muted">
                 {section.body.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
@@ -72,7 +72,7 @@ export default function PrivacyPage() {
             Questions?{" "}
             <Link
               href="/contact"
-              className="text-accent hover:text-navy"
+              className="text-accent hover:text-cream"
             >
               Contact us
             </Link>

@@ -68,7 +68,7 @@ function Field({
       {error ? (
         <p
           id={`${name}-error`}
-          className="mt-1.5 text-sm text-red-700"
+          className="mt-1.5 text-sm text-red-300"
         >
           {error}
         </p>
@@ -150,7 +150,7 @@ export function ProfileEditor({ profile, avatarUrl, action }: Props) {
             className="h-16 w-16 rounded-full border border-line-strong"
           />
           <div>
-            <p className="text-sm font-medium text-navy">Photo from Discord</p>
+            <p className="text-sm font-medium text-cream">Photo from Discord</p>
             <p className="mt-0.5 text-xs text-muted">
               Change it on Discord. It updates the next time you sign in.
             </p>
@@ -270,7 +270,7 @@ export function ProfileEditor({ profile, avatarUrl, action }: Props) {
             {values.links.map((link) => (
               <li
                 key={link}
-                className="inline-flex max-w-full items-center gap-2 rounded-md border border-line-strong bg-sand py-1.5 pr-1.5 pl-3 text-sm text-navy"
+                className="inline-flex max-w-full items-center gap-2 rounded-md border border-line-strong bg-panel py-1.5 pr-1.5 pl-3 text-sm text-cream"
               >
                 <Globe className="h-3.5 w-3.5 shrink-0 text-accent" />
                 <span className="truncate">{linkLabel(link)}</span>
@@ -282,7 +282,7 @@ export function ProfileEditor({ profile, avatarUrl, action }: Props) {
                       links: current.links.filter((item) => item !== link),
                     }))
                   }
-                  className="rounded p-0.5 text-muted hover:bg-navy/10 hover:text-navy"
+                  className="rounded p-0.5 text-muted hover:bg-cream/10 hover:text-cream"
                   aria-label={`Remove ${linkLabel(link)}`}
                 >
                   <X className="h-3.5 w-3.5" />
@@ -324,7 +324,7 @@ export function ProfileEditor({ profile, avatarUrl, action }: Props) {
             Add link
           </button>
         </div>
-        <p className={`mt-1.5 text-xs ${linkError || errors.links ? "text-red-700" : "text-muted"}`}>
+        <p className={`mt-1.5 text-xs ${linkError || errors.links ? "text-red-300" : "text-muted"}`}>
           {linkError ||
             errors.links ||
             `Up to ${MAX_LINKS} links. Choose who sees them in Privacy & account.`}

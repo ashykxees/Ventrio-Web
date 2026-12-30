@@ -53,7 +53,7 @@ export function AdminForm({ fields, action, submitLabel }: Props) {
               key={field.name}
               className="sm:col-span-2"
             >
-              <label className="flex items-start gap-3 text-sm text-navy">
+              <label className="flex items-start gap-3 text-sm text-cream">
                 <input
                   type="checkbox"
                   name={field.name}
@@ -114,7 +114,7 @@ export function AdminForm({ fields, action, submitLabel }: Props) {
             {error ? (
               <p
                 id={`${field.name}-error`}
-                className="mt-1.5 text-sm text-red-700"
+                className="mt-1.5 text-sm text-red-300"
               >
                 {error}
               </p>

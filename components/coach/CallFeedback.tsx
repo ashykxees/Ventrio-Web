@@ -33,7 +33,7 @@ export async function CallFeedbackPanel({ coachId, timezone }: { coachId: string
       ) : (
         <div className="grid gap-6 lg:grid-cols-[14rem_1fr]">
           <div>
-            <p className="font-display text-4xl font-semibold text-navy">{average!.toFixed(1)}</p>
+            <p className="font-display text-4xl font-semibold text-cream">{average!.toFixed(1)}</p>
             <p className="mt-1 text-accent">{stars(Math.round(average!))}</p>
             <p className="mt-1 text-xs text-muted">
               {feedback.length} rating{feedback.length === 1 ? "" : "s"} across {calls} tracked call
@@ -46,13 +46,13 @@ export async function CallFeedbackPanel({ coachId, timezone }: { coachId: string
                   className="grid grid-cols-[2.5rem_1fr_2rem] items-center gap-2 text-xs"
                 >
                   <span className="text-muted">{rating}★</span>
-                  <span className="h-1.5 rounded-full bg-sand">
+                  <span className="h-1.5 rounded-full bg-panel">
                     <span
-                      className="block h-1.5 rounded-full bg-marigold"
+                      className="block h-1.5 rounded-full bg-gold"
                       style={{ width: `${Math.round((count / feedback.length) * 100)}%` }}
                     />
                   </span>
-                  <span className="text-right text-navy">{count}</span>
+                  <span className="text-right text-cream">{count}</span>
                 </div>
               ))}
             </div>
@@ -64,7 +64,7 @@ export async function CallFeedbackPanel({ coachId, timezone }: { coachId: string
                 className="border-b border-line pb-4 last:border-0"
               >
                 <p className="text-sm text-accent">{stars(entry.rating)}</p>
-                <p className="mt-1 text-sm whitespace-pre-line text-navy">{entry.comment}</p>
+                <p className="mt-1 text-sm whitespace-pre-line text-cream">{entry.comment}</p>
                 <p className="mt-1 text-xs text-muted">
                   {entry.call.session?.title ?? "Coaching call"} · {formatDate(entry.createdAt, timezone)}
                 </p>

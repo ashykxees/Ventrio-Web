@@ -66,7 +66,7 @@ export default async function CompetitionsPage() {
               <p className="font-display text-sm font-semibold text-accent">
                 {String(index + 1).padStart(2, "0")}
               </p>
-              <h3 className="mt-4 font-display text-sm font-semibold text-navy">{step.title}</h3>
+              <h3 className="mt-4 font-display text-sm font-semibold text-cream">{step.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted">{step.text}</p>
             </li>
           ))}
@@ -74,14 +74,14 @@ export default async function CompetitionsPage() {
         <dl className="mt-10 grid gap-x-8 gap-y-4 border-t border-line pt-8 text-sm sm:grid-cols-2 lg:grid-cols-4">
           {PHASES.map((phase) => (
             <div key={phase.label}>
-              <dt className="font-display text-xs font-semibold text-navy">{phase.label}</dt>
+              <dt className="font-display text-xs font-semibold text-cream">{phase.label}</dt>
               <dd className="mt-1 text-muted">{phase.text}</dd>
             </div>
           ))}
         </dl>
       </section>
 
-      <section className="border-t border-line bg-sand">
+      <section className="border-t border-line bg-panel">
         <div className="container-page py-16 sm:py-20">
           <SectionHeading
             eyebrow="Competitions"

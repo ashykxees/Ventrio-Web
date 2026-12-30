@@ -25,7 +25,7 @@ export default async function AdminAnnouncementPage(props: PageProps<"/admin/ann
           >
             ← Announcements
           </Link>
-          <h1 className="mt-2 font-display text-xl font-semibold text-navy">
+          <h1 className="mt-2 font-display text-xl font-semibold text-cream">
             {isNew ? "New announcement" : "Edit announcement"}
           </h1>
         </div>

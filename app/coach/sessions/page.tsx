@@ -32,17 +32,17 @@ export default async function CoachSessionsPage() {
       <div className="grid gap-4 sm:grid-cols-3">
         <div className="card p-5">
           <p className="text-xs text-muted">This week</p>
-          <p className="mt-2 text-sm text-navy">Week of {formatDate(weekStartUtc(weekKey), "UTC")}</p>
+          <p className="mt-2 text-sm text-cream">Week of {formatDate(weekStartUtc(weekKey), "UTC")}</p>
         </div>
         <div className="card p-5">
           <p className="text-xs text-muted">Weekly call</p>
-          <p className={`mt-2 text-sm ${weekly ? "text-emerald-700" : "text-accent"}`}>
+          <p className={`mt-2 text-sm ${weekly ? "text-emerald-300" : "text-accent"}`}>
             {weekly ? `Scheduled · ${formatDateTime(weekly.startAt, tz)}` : "Not scheduled yet"}
           </p>
         </div>
         <div className="card p-5">
           <p className="text-xs text-muted">Scheduling deadline</p>
-          <p className="mt-2 text-sm text-navy">{notConfigured(config.schedulingDeadline)}</p>
+          <p className="mt-2 text-sm text-cream">{notConfigured(config.schedulingDeadline)}</p>
         </div>
       </div>
       {!weekly && (
@@ -106,7 +106,7 @@ function SessionList({
           href={`/coach/sessions/${session.id}`}
         >
           <div>
-            <p className="text-sm text-navy">
+            <p className="text-sm text-cream">
               {session.title}
               {session.weekKey && <span className="ml-2 text-xs text-accent">Weekly call</span>}
             </p>

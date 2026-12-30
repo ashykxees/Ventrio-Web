@@ -161,7 +161,7 @@ export default async function LeadershipCoachPage(props: { params: Promise<{ id:
           <List>
             {coach.sessions.map((s) => (
               <Row key={s.id}>
-                <span className="text-sm text-navy">
+                <span className="text-sm text-cream">
                   {s.title} <span className="text-xs text-muted">{formatDateTime(s.startAt, tz)}</span>
                 </span>
                 <StatusBadge
@@ -180,7 +180,7 @@ export default async function LeadershipCoachPage(props: { params: Promise<{ id:
                 key={r.id}
                 href={`/coach/leadership/requests/${r.id}`}
               >
-                <span className="text-sm text-navy">{r.title}</span>
+                <span className="text-sm text-cream">{r.title}</span>
                 <StatusBadge
                   status={r.status}
                   options={REQUEST_STATUSES}
@@ -197,7 +197,7 @@ export default async function LeadershipCoachPage(props: { params: Promise<{ id:
                 key={a.id}
                 href={`/coach/leadership/tasks/${a.taskId}`}
               >
-                <span className="text-sm text-navy">{a.task.title}</span>
+                <span className="text-sm text-cream">{a.task.title}</span>
                 <StatusBadge
                   status={a.status}
                   options={TASK_STATUSES}

@@ -21,7 +21,7 @@ function FieldError({ name, error }: { name: string; error?: string }) {
   return (
     <p
       id={`${name}-error`}
-      className="mt-1.5 text-sm text-red-700"
+      className="mt-1.5 text-sm text-red-300"
     >
       {error}
     </p>
@@ -139,8 +139,8 @@ export function CoachApplicationForm({ track, discordUsername, action }: Props) 
             key={item.title}
             aria-current={index === step ? "step" : undefined}
           >
-            <span className={`block h-1 rounded-full ${index <= step ? "bg-marigold" : "bg-line-strong"}`} />
-            <span className={`mt-2 block text-xs ${index === step ? "text-navy" : "text-muted"}`}>
+            <span className={`block h-1 rounded-full ${index <= step ? "bg-gold" : "bg-line-strong"}`} />
+            <span className={`mt-2 block text-xs ${index === step ? "text-cream" : "text-muted"}`}>
               <span className="hidden sm:inline">
                 {index + 1}. {item.title}
               </span>
@@ -156,7 +156,7 @@ export function CoachApplicationForm({ track, discordUsername, action }: Props) 
         }}
         className={`space-y-6 ${step === 0 ? "" : "hidden"}`}
       >
-        <legend className="font-display text-lg font-semibold text-navy">Applicant information</legend>
+        <legend className="font-display text-lg font-semibold text-cream">Applicant information</legend>
 
         <div>
           <label
@@ -218,7 +218,7 @@ export function CoachApplicationForm({ track, discordUsername, action }: Props) 
         {form.positions.length === 1 ? (
           <div>
             <p className="field-label">Position</p>
-            <p className="rounded-lg border border-marigold bg-marigold/5 px-4 py-3 text-sm text-navy">
+            <p className="rounded-lg border border-gold bg-gold/5 px-4 py-3 text-sm text-cream">
               {form.positions[0].label}
             </p>
             <input
@@ -243,7 +243,7 @@ export function CoachApplicationForm({ track, discordUsername, action }: Props) 
               {form.positions.map((position) => (
                 <label
                   key={position.value}
-                  className="flex cursor-pointer items-center gap-3 rounded-lg border border-line-strong px-4 py-3 text-sm text-navy transition-colors has-[:checked]:border-marigold has-[:checked]:bg-marigold/5 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-navy"
+                  className="flex cursor-pointer items-center gap-3 rounded-lg border border-line-strong px-4 py-3 text-sm text-cream transition-colors has-[:checked]:border-gold has-[:checked]:bg-gold/5 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-cream"
                 >
                   <input
                     type="radio"
@@ -271,7 +271,7 @@ export function CoachApplicationForm({ track, discordUsername, action }: Props) 
         }}
         className={`space-y-6 ${step === 1 ? "" : "hidden"}`}
       >
-        <legend className="font-display text-lg font-semibold text-navy">Experience & skills</legend>
+        <legend className="font-display text-lg font-semibold text-cream">Experience & skills</legend>
         {form.experience.map((question) => (
           <Question
             key={question.name}
@@ -288,7 +288,7 @@ export function CoachApplicationForm({ track, discordUsername, action }: Props) 
         }}
         className={`space-y-6 ${step === 2 ? "" : "hidden"}`}
       >
-        <legend className="font-display text-lg font-semibold text-navy">{form.secondStepTitle}</legend>
+        <legend className="font-display text-lg font-semibold text-cream">{form.secondStepTitle}</legend>
         {form.secondStep.map((question) => (
           <Question
             key={question.name}
@@ -325,7 +325,7 @@ export function CoachApplicationForm({ track, discordUsername, action }: Props) 
         <div className="space-y-3 border-t border-line pt-6">
           {form.agreements.map((agreement) => (
             <div key={agreement.name}>
-              <label className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-navy">
+              <label className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-cream">
                 <input
                   type="checkbox"
                   name={agreement.name}

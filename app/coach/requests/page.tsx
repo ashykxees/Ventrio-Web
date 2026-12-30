@@ -35,7 +35,7 @@ export default async function CoachRequestsPage() {
                 href={`/coach/requests/${request.id}`}
               >
                 <div>
-                  <p className="text-sm text-navy">{request.title}</p>
+                  <p className="text-sm text-cream">{request.title}</p>
                   <p className="text-xs text-muted">
                     {request.category} · {formatDate(request.createdAt, ctx.timezone)}
                   </p>

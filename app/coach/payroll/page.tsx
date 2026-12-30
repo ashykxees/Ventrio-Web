@@ -100,7 +100,7 @@ export default async function CoachPayrollPage(props: {
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <p className="text-sm font-medium text-navy">{assignment.project.title}</p>
+                      <p className="text-sm font-medium text-cream">{assignment.project.title}</p>
                       <p className="text-xs text-muted">
                         Agreed fee {formatMoney(assignment.amountCents, assignment.currency)} · Assigned{" "}
                         {formatDate(assignment.assignedAt, tz)}
@@ -203,7 +203,7 @@ export default async function CoachPayrollPage(props: {
                 className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div>
-                  <p className="text-sm text-navy">
+                  <p className="text-sm text-cream">
                     {record.assignment?.project.title ?? (record.isAdjustment ? "Adjustment" : "Payment")} ·{" "}
                     {formatMoney(record.amountCents, record.currency)}
                   </p>

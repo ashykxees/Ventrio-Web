@@ -58,13 +58,13 @@ export default async function CoachPerformancePage() {
                 {Object.entries(content).map(([category, text]) => (
                   <div key={category}>
                     <dt className="text-xs text-accent">{category}</dt>
-                    <dd className="mt-1 text-sm whitespace-pre-line text-navy">{text}</dd>
+                    <dd className="mt-1 text-sm whitespace-pre-line text-cream">{text}</dd>
                   </div>
                 ))}
               </dl>
               <div className="mt-6">
                 {review.acknowledgedAt ? (
-                  <p className="text-sm text-emerald-700">
+                  <p className="text-sm text-emerald-300">
                     Read on {formatDate(review.acknowledgedAt, ctx.timezone)}
                   </p>
                 ) : (

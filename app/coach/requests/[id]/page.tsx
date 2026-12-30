@@ -114,7 +114,7 @@ export default async function CoachRequestPage(props: { params: Promise<{ id: st
               key={entry.id}
               className="text-muted"
             >
-              <span className="text-navy">{labelFor(REQUEST_STATUSES, entry.newStatus)}</span> by{" "}
+              <span className="text-cream">{labelFor(REQUEST_STATUSES, entry.newStatus)}</span> by{" "}
               {names.get(entry.actorId) ?? "Ventrio"} · {formatDateTime(entry.createdAt, ctx.timezone)}
               {entry.comment && <p className="mt-1 whitespace-pre-line">{entry.comment}</p>}
             </li>

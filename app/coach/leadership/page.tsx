@@ -160,7 +160,7 @@ export default async function LeadershipOverviewPage(props: {
         </form>
         <p className="mt-4 text-sm text-muted">
           Approved {range.fromText} to {range.toText}:{" "}
-          <span className="font-display text-lg text-navy">{formatMoney(sumCents(approved), currency)}</span>{" "}
+          <span className="font-display text-lg text-cream">{formatMoney(sumCents(approved), currency)}</span>{" "}
           across {approved.length} record
           {approved.length === 1 ? "" : "s"}. Approved ≠ paid.
         </p>
@@ -176,7 +176,7 @@ export default async function LeadershipOverviewPage(props: {
                 <Link
                   key={coach.id}
                   href={`/coach/leadership/coaches/${coach.id}`}
-                  className="block py-2 text-sm text-navy hover:text-accent"
+                  className="block py-2 text-sm text-cream hover:text-accent"
                 >
                   {coach.user.profile?.displayName ?? "Coach"}
                 </Link>
@@ -201,7 +201,7 @@ export default async function LeadershipOverviewPage(props: {
             <ul className="space-y-2 text-sm text-muted">
               {recent.map((entry) => (
                 <li key={entry.id}>
-                  <span className="text-navy">{names.get(entry.actorId) ?? "Someone"}</span>{" "}
+                  <span className="text-cream">{names.get(entry.actorId) ?? "Someone"}</span>{" "}
                   {entry.action.replace(/_/g, " ").toLowerCase()} · {formatDateTime(entry.createdAt, tz)}
                 </li>
               ))}

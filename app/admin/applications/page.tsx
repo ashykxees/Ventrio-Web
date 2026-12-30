@@ -41,7 +41,7 @@ export default async function AdminApplicationsPage(props: PageProps<"/admin/app
       >
         {applications.map((application) => (
           <tr key={application.id}>
-            <td className={`${cell} text-navy`}>@{application.discordUsername}</td>
+            <td className={`${cell} text-cream`}>@{application.discordUsername}</td>
             <td className={cell}>{labelFor(APPLICATION_POSITIONS, application.position)}</td>
             <td className={cell}>{application.email}</td>
             <td className={cell}>
@@ -53,7 +53,7 @@ export default async function AdminApplicationsPage(props: PageProps<"/admin/app
             <td className={`${cell} text-right`}>
               <Link
                 href={`/admin/applications/${application.id}`}
-                className="text-accent hover:text-navy"
+                className="text-accent hover:text-cream"
               >
                 Review
               </Link>

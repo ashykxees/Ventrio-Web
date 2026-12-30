@@ -84,7 +84,7 @@ export default async function CommunityPage() {
               className="card p-8"
             >
               <p className="font-display text-sm font-semibold text-accent">{way.step}</p>
-              <h3 className="mt-5 font-display text-base font-semibold text-navy">{way.title}</h3>
+              <h3 className="mt-5 font-display text-base font-semibold text-cream">{way.title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-muted">{way.text}</p>
             </div>
           ))}
@@ -99,7 +99,7 @@ export default async function CommunityPage() {
         </div>
       </section>
 
-      <section className="border-y border-line bg-sand">
+      <section className="border-y border-line bg-panel">
         <div className="container-page grid gap-12 py-20 lg:grid-cols-[1fr_1.4fr]">
           <SectionHeading
             eyebrow="Community guidelines"
@@ -112,7 +112,7 @@ export default async function CommunityPage() {
                 className="flex gap-4 border-b border-line pb-4 text-muted"
               >
                 <span
-                  className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-marigold"
+                  className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold"
                   aria-hidden="true"
                 />
                 {rule}
@@ -134,7 +134,7 @@ export default async function CommunityPage() {
                 key={announcement.id}
                 className="card p-6"
               >
-                <h3 className="font-display text-base font-semibold text-navy">{announcement.title}</h3>
+                <h3 className="font-display text-base font-semibold text-cream">{announcement.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed whitespace-pre-line text-muted">
                   {announcement.body}
                 </p>
