@@ -144,6 +144,10 @@
     background: #26262b;
   }
 
+  .btn-dark:focus-visible {
+    outline-color: var(--color-charcoal);
+  }
+
   .btn-ghost {
     color: var(--color-muted);
   }
