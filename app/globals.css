@@ -1,5 +1,12 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Ventrio Ampersand";
+  src: local("Helvetica Neue"), local("HelveticaNeue"), local("Helvetica"), local("Arial"), local("Liberation Sans"), local("Roboto");
+  font-weight: 100 900;
+  unicode-range: U+0026;
+}
+
 @theme {
   --color-charcoal: #0b0b0d;
   --color-panel: #121215;
@@ -13,7 +20,7 @@
   --color-line-strong: rgb(245 245 240 / 0.2);
 
   --font-sans: var(--font-source-sans), Arial, system-ui, sans-serif;
-  --font-display: var(--font-bricolage), Arial, system-ui, sans-serif;
+  --font-display: "Ventrio Ampersand", var(--font-bricolage), Arial, system-ui, sans-serif;
 
   --text-xs: 0.8125rem;
   --text-xs--line-height: 1.45;
@@ -44,7 +51,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-cream);
+    outline: 2px solid #fff;
     outline-offset: 3px;
   }
 
@@ -124,13 +131,28 @@
   }
 
   .btn-outline {
-    border: 1px solid var(--color-line-strong);
-    background: var(--color-surface);
-    color: var(--color-cream);
+    border: 1px solid rgb(255 255 255 / 0.55);
+    background: transparent;
+    color: #fff;
   }
 
   .btn-outline:hover:not(:disabled) {
-    background: var(--color-panel);
+    border-color: #fff;
+    background: #fff;
+    color: var(--color-charcoal);
+  }
+
+  .btn-dark {
+    background: var(--color-charcoal);
+    color: #fff;
+  }
+
+  .btn-dark:hover:not(:disabled) {
+    background: #26262b;
+  }
+
+  .btn-dark:focus-visible {
+    outline-color: var(--color-charcoal);
   }
 
   .btn-ghost {
@@ -167,7 +189,7 @@
   }
 
   .card-hover:hover {
-    border-color: var(--color-line-strong);
+    border-color: rgb(255 255 255 / 0.45);
   }
 
   .field-label {

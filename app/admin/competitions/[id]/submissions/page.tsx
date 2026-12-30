@@ -35,7 +35,7 @@ export default async function AdminSubmissionsPage(props: PageProps<"/admin/comp
         >
           ← Competitions
         </Link>
-        <h1 className="mt-2 font-display text-xl font-semibold text-cream">
+        <h1 className="mt-2 font-display text-xl font-semibold text-white">
           {competition.title} — submissions
         </h1>
         <p className="mt-2 text-sm text-muted">
@@ -60,7 +60,7 @@ export default async function AdminSubmissionsPage(props: PageProps<"/admin/comp
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
-                      <p className="font-display font-semibold text-cream">
+                      <p className="font-display font-semibold text-white">
                         {profile?.displayName ?? "Member"}
                       </p>
                       <p className="text-xs text-muted">

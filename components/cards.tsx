@@ -34,7 +34,7 @@ export function EventCard({ event, spotsLeft }: { event: Event; spotsLeft?: numb
           <Badge>{labelFor(EVENT_TYPES, event.type)}</Badge>
           {spotsLeft === 0 && <Badge tone="red">Full</Badge>}
         </div>
-        <h3 className="mt-3 font-display text-base font-semibold text-cream group-hover:text-accent">
+        <h3 className="mt-3 font-display text-base font-semibold text-white group-hover:text-accent">
           {event.title}
         </h3>
         <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">{event.description}</p>
@@ -64,7 +64,7 @@ export function LessonCard({ lesson }: { lesson: Lesson }) {
         <Badge tone="gold">{labelFor(LESSON_CATEGORIES, lesson.category)}</Badge>
         <Badge>{labelFor(LESSON_TYPES, lesson.type)}</Badge>
       </div>
-      <h3 className="mt-4 font-display text-base font-semibold text-cream group-hover:text-accent">
+      <h3 className="mt-4 font-display text-base font-semibold text-white group-hover:text-accent">
         {lesson.title}
       </h3>
       <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-muted">{lesson.description}</p>
@@ -99,7 +99,7 @@ export function CompetitionCard({ competition }: { competition: Competition }) {
       <Badge tone={PHASE_TONE[competition.phase] ?? "neutral"}>
         {labelFor(COMPETITION_PHASES, competition.phase)}
       </Badge>
-      <h3 className="mt-4 font-display text-lg font-semibold text-cream group-hover:text-accent">
+      <h3 className="mt-4 font-display text-lg font-semibold text-white group-hover:text-accent">
         {competition.title}
       </h3>
       <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{competition.summary}</p>

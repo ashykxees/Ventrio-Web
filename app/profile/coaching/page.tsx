@@ -105,7 +105,7 @@ export default async function CoachingProfilePage() {
             <BadgeCheck className="h-3.5 w-3.5" />
             {coach.coachRole || "Ventrio Coach"}
           </p>
-          <p className="mt-3 font-display text-base font-semibold text-cream">{profile.displayName}</p>
+          <p className="mt-3 font-display text-base font-semibold text-white">{profile.displayName}</p>
           {coach.headline && <p className="mt-1 text-sm text-muted">{coach.headline}</p>}
           {expertise.length > 0 && (
             <div className="mt-4 flex flex-wrap gap-1.5">

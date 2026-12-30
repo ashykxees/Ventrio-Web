@@ -70,7 +70,7 @@ export default async function HomePage() {
     <>
       <section className="container-page grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:py-28">
         <div>
-          <h1 className="display text-5xl text-cream sm:text-6xl lg:text-7xl">
+          <h1 className="display text-5xl text-white sm:text-6xl lg:text-7xl">
             You&apos;re young. Build it anyway.
           </h1>
           <p className="mt-6 max-w-xl text-xl leading-relaxed text-muted">
@@ -104,7 +104,7 @@ export default async function HomePage() {
           />
           <article className="max-w-2xl">
             <p className="eyebrow">{FOUNDER_STORY.label}</p>
-            <h2 className="display mt-3 text-3xl text-cream sm:text-4xl">{FOUNDER_STORY.title}</h2>
+            <h2 className="display mt-3 text-3xl text-white sm:text-4xl">{FOUNDER_STORY.title}</h2>
             <div className="mt-8 space-y-5 text-lg leading-relaxed text-cream">
               {FOUNDER_STORY.paragraphs.map((paragraph) => (
                 <p key={paragraph.text}>
@@ -112,13 +112,13 @@ export default async function HomePage() {
                   {"highlight" in paragraph && (
                     <>
                       {" "}
-                      <strong className="font-semibold">{paragraph.highlight}</strong>
+                      <strong className="font-semibold text-white">{paragraph.highlight}</strong>
                     </>
                   )}
                 </p>
               ))}
             </div>
-            <p className="mt-10 font-display text-2xl font-semibold text-cream">{FOUNDER_STORY.name}</p>
+            <p className="mt-10 font-display text-2xl font-semibold text-white">{FOUNDER_STORY.name}</p>
             <p className="text-muted">{FOUNDER_STORY.role}</p>
           </article>
         </div>
@@ -130,19 +130,19 @@ export default async function HomePage() {
           title="Everything you need to start building"
           description="Practical lessons, real feedback, friendly competition and people who share your faith, all in one place."
         />
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 flex flex-wrap justify-center gap-5">
           {FEATURES.map(({ icon: Icon, title, text }) => (
             <div
               key={title}
-              className="card p-7"
+              className="card w-full p-7 sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)]"
             >
-              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-gold/20 text-accent">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full border border-gold/60 text-accent">
                 <Icon
                   className="h-5 w-5"
                   strokeWidth={1.75}
                 />
               </span>
-              <h3 className="mt-5 font-display text-xl font-semibold text-cream">{title}</h3>
+              <h3 className="mt-5 font-display text-xl font-semibold text-white">{title}</h3>
               <p className="mt-2 leading-relaxed text-muted">{text}</p>
             </div>
           ))}
@@ -232,7 +232,7 @@ export default async function HomePage() {
                   key={announcement.id}
                   className="card p-7"
                 >
-                  <h3 className="font-display text-xl font-semibold text-cream">{announcement.title}</h3>
+                  <h3 className="font-display text-xl font-semibold text-white">{announcement.title}</h3>
                   <p className="mt-3 leading-relaxed whitespace-pre-line text-muted">{announcement.body}</p>
                 </article>
               ))}
@@ -241,17 +241,17 @@ export default async function HomePage() {
         </section>
       )}
 
-      <section className="border-t border-line">
+      <section className="bg-white text-charcoal">
         <div className="container-page py-20 text-center sm:py-28">
-          <h2 className="display text-4xl text-cream sm:text-5xl">Build better together.</h2>
-          <p className="mx-auto mt-6 max-w-xl text-lg text-muted">
+          <h2 className="display text-4xl text-charcoal sm:text-5xl">Build better together.</h2>
+          <p className="mx-auto mt-6 max-w-xl text-lg text-charcoal/70">
             Free to join for young entrepreneurs ages 13–19. Sign in with Discord to create your member
             profile.
           </p>
           <div className="mt-10">
             <Link
               href={joinHref}
-              className="btn btn-gold"
+              className="btn btn-dark"
             >
               Join Ventrio
             </Link>

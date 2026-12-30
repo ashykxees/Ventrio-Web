@@ -48,7 +48,7 @@ export function ProductCard({ product, children }: { product: ProductCardData; c
               }
             />
             <div className="min-w-0">
-              <p className="truncate font-display text-sm font-semibold text-cream group-hover:text-accent">
+              <p className="truncate font-display text-sm font-semibold text-white group-hover:text-accent">
                 {product.title}
               </p>
               <p className="flex items-center gap-1 truncate text-xs text-muted">

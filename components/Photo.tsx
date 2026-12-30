@@ -26,10 +26,10 @@ export function Photo({
         />
       ) : (
         <div
-          className="flex h-full w-full items-center justify-center bg-gradient-to-br from-gold/15 via-panel to-charcoal"
+          className="flex h-full w-full items-center justify-center border border-line rounded-3xl bg-surface"
           aria-hidden="true"
         >
-          <VMark className="h-auto w-1/4 max-w-24 text-gold opacity-60" />
+          <VMark className="h-auto w-1/4 max-w-24 text-gold" />
         </div>
       )}
     </div>

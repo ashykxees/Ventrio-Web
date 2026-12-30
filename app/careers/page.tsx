@@ -252,7 +252,7 @@ export default async function CareersPage(props: PageProps<"/careers">) {
               </Link>
             ))}
           </nav>
-          <h1 className="display mt-6 max-w-3xl text-3xl text-cream sm:text-5xl">{content.heroTitle}</h1>
+          <h1 className="display mt-6 max-w-3xl text-3xl text-white sm:text-5xl">{content.heroTitle}</h1>
           <span className="gold-rule mt-8" />
           <p className="mt-8 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">{content.heroText}</p>
           <a
@@ -281,7 +281,7 @@ export default async function CareersPage(props: PageProps<"/careers">) {
                 className="h-6 w-6 text-accent"
                 strokeWidth={1.5}
               />
-              <h3 className="mt-5 font-display text-lg font-semibold text-cream">{title}</h3>
+              <h3 className="mt-5 font-display text-lg font-semibold text-white">{title}</h3>
               <p className="mt-2 text-sm text-muted">{intro}</p>
               <div className="mt-5">
                 <BulletList items={topics} />
@@ -321,7 +321,7 @@ export default async function CareersPage(props: PageProps<"/careers">) {
         />
         <div className="mt-12 grid gap-4 md:grid-cols-2">
           <div className="card p-8">
-            <h3 className="font-display text-base font-semibold text-cream">Compensation</h3>
+            <h3 className="font-display text-base font-semibold text-white">Compensation</h3>
             <p className="mt-3 text-sm leading-relaxed text-muted">
               Compensation, payment structure, and related terms will be discussed during the one-on-one
               interview. Specific payment terms are not guaranteed by submitting an application and must be
@@ -329,7 +329,7 @@ export default async function CareersPage(props: PageProps<"/careers">) {
             </p>
           </div>
           <div className="card p-8">
-            <h3 className="flex items-center gap-2 font-display text-base font-semibold text-cream">
+            <h3 className="flex items-center gap-2 font-display text-base font-semibold text-white">
               <CalendarDays className="h-4 w-4 text-accent" />
               Interview scheduling
             </h3>
@@ -375,7 +375,7 @@ export default async function CareersPage(props: PageProps<"/careers">) {
                 role="status"
               >
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <h3 className="font-display text-lg font-semibold text-cream">
+                  <h3 className="font-display text-lg font-semibold text-white">
                     {application.status === "SUBMITTED" ? "Application submitted" : "Your application"}
                   </h3>
                   <Badge tone={APPLICATION_TONE[application.status]}>

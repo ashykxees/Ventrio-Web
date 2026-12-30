@@ -33,7 +33,7 @@ export async function CallFeedbackPanel({ coachId, timezone }: { coachId: string
       ) : (
         <div className="grid gap-6 lg:grid-cols-[14rem_1fr]">
           <div>
-            <p className="font-display text-4xl font-semibold text-cream">{average!.toFixed(1)}</p>
+            <p className="font-display text-4xl font-semibold text-white">{average!.toFixed(1)}</p>
             <p className="mt-1 text-accent">{stars(Math.round(average!))}</p>
             <p className="mt-1 text-xs text-muted">
               {feedback.length} rating{feedback.length === 1 ? "" : "s"} across {calls} tracked call

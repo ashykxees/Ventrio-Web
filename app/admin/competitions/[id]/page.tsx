@@ -25,7 +25,7 @@ export default async function AdminCompetitionPage(props: PageProps<"/admin/comp
           >
             ← Competitions
           </Link>
-          <h1 className="mt-2 font-display text-xl font-semibold text-cream">
+          <h1 className="mt-2 font-display text-xl font-semibold text-white">
             {isNew ? "New competition" : "Edit competition"}
           </h1>
         </div>

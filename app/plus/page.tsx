@@ -90,7 +90,7 @@ export default function PlusPage() {
                 className="h-6 w-6 text-accent"
                 strokeWidth={1.5}
               />
-              <h3 className="mt-6 font-display text-sm font-semibold text-cream">{title}</h3>
+              <h3 className="mt-6 font-display text-sm font-semibold text-white">{title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-muted">{text}</p>
             </div>
           ))}
@@ -110,7 +110,7 @@ export default function PlusPage() {
                 className="card p-8"
               >
                 <p className="font-display text-sm font-semibold text-accent">{item.step}</p>
-                <h3 className="mt-5 font-display text-base font-semibold text-cream">{item.title}</h3>
+                <h3 className="mt-5 font-display text-base font-semibold text-white">{item.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted">{item.text}</p>
               </div>
             ))}

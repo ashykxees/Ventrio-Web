@@ -84,7 +84,7 @@ export default async function CommunityPage() {
               className="card p-8"
             >
               <p className="font-display text-sm font-semibold text-accent">{way.step}</p>
-              <h3 className="mt-5 font-display text-base font-semibold text-cream">{way.title}</h3>
+              <h3 className="mt-5 font-display text-base font-semibold text-white">{way.title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-muted">{way.text}</p>
             </div>
           ))}
@@ -134,7 +134,7 @@ export default async function CommunityPage() {
                 key={announcement.id}
                 className="card p-6"
               >
-                <h3 className="font-display text-base font-semibold text-cream">{announcement.title}</h3>
+                <h3 className="font-display text-base font-semibold text-white">{announcement.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed whitespace-pre-line text-muted">
                   {announcement.body}
                 </p>
