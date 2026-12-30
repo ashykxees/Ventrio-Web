@@ -10,7 +10,9 @@ import { prisma } from "@/lib/prisma";
 
 export const metadata = { title: "Request Queue" };
 
-export default async function LeadershipRequestsPage(props: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+export default async function LeadershipRequestsPage(props: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   const sp = await props.searchParams;
   const ctx = await requireLeadership();
   const param = (key: string) => (typeof sp[key] === "string" ? String(sp[key]).slice(0, 80) : "");
@@ -39,7 +41,11 @@ export default async function LeadershipRequestsPage(props: { searchParams: Prom
   const unresolved = requests.filter((r) => ["SUBMITTED", "UNDER_REVIEW", "MORE_INFO"].includes(r.status));
   const reviewed = requests.filter((r) => r.reviewedAt);
   const avgHours = reviewed.length
-    ? Math.round(reviewed.reduce((t, r) => t + (r.reviewedAt!.getTime() - r.createdAt.getTime()), 0) / reviewed.length / 3600000)
+    ? Math.round(
+        reviewed.reduce((t, r) => t + (r.reviewedAt!.getTime() - r.createdAt.getTime()), 0) /
+          reviewed.length /
+          3600000,
+      )
     : null;
 
   return (
@@ -100,7 +106,7 @@ export default async function LeadershipRequestsPage(props: { searchParams: Prom
       >
         {requests.map((request) => (
           <tr key={request.id}>
-            <td className={`${cell} text-cream`}>{request.title}</td>
+            <td className={`${cell} text-navy`}>{request.title}</td>
             <td className={cell}>{coachName(request.coach)}</td>
             <td className={cell}>{request.category}</td>
             <td className={cell}>
@@ -113,7 +119,7 @@ export default async function LeadershipRequestsPage(props: { searchParams: Prom
             <td className={`${cell} text-right`}>
               <Link
                 href={`/coach/leadership/requests/${request.id}`}
-                className="text-gold"
+                className="text-accent"
               >
                 Review
               </Link>

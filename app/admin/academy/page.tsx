@@ -26,7 +26,7 @@ export default async function AdminAcademyPage(props: PageProps<"/admin/academy"
       >
         {lessons.map((lesson) => (
           <tr key={lesson.id}>
-            <td className={`${cell} text-cream`}>{lesson.title}</td>
+            <td className={`${cell} text-navy`}>{lesson.title}</td>
             <td className={cell}>{labelFor(LESSON_CATEGORIES, lesson.category)}</td>
             <td className={cell}>{labelFor(LESSON_TYPES, lesson.type)}</td>
             <td className={cell}>
@@ -38,7 +38,7 @@ export default async function AdminAcademyPage(props: PageProps<"/admin/academy"
             <td className={`${cell} text-right`}>
               <Link
                 href={`/admin/academy/${lesson.id}`}
-                className="text-gold hover:text-gold-soft"
+                className="text-accent hover:text-navy"
               >
                 Edit
               </Link>

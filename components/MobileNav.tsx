@@ -38,7 +38,7 @@ export function MobileNav({ items, children }: { items: NavItem[]; children: Rea
     <div className="lg:hidden">
       <button
         type="button"
-        className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-line-strong text-cream"
+        className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-line-strong text-navy"
         aria-expanded={open}
         aria-controls="mobile-menu"
         aria-label={open ? "Close menu" : "Open menu"}
@@ -50,7 +50,7 @@ export function MobileNav({ items, children }: { items: NavItem[]; children: Rea
       {open && (
         <div
           id="mobile-menu"
-          className="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto border-t border-line bg-charcoal"
+          className="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto border-t border-line bg-paper"
         >
           <nav
             className="container-page flex flex-col py-6"
@@ -68,8 +68,8 @@ export function MobileNav({ items, children }: { items: NavItem[]; children: Rea
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`border-b border-line py-4 font-display text-sm font-semibold tracking-[0.24em] uppercase ${
-                    active ? "text-gold" : "text-cream"
+                  className={`border-b border-line py-4 font-display text-sm font-semibold ${
+                    active ? "text-accent" : "text-navy"
                   }`}
                   aria-current={active ? "page" : undefined}
                 >

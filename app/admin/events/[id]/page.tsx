@@ -29,11 +29,11 @@ export default async function AdminEventPage(props: PageProps<"/admin/events/[id
         <div>
           <Link
             href="/admin/events"
-            className="text-sm text-slate hover:text-gold"
+            className="text-sm text-muted hover:text-accent"
           >
             ← Events
           </Link>
-          <h1 className="mt-2 font-display text-xl font-semibold text-cream">
+          <h1 className="mt-2 font-display text-xl font-semibold text-navy">
             {isNew ? "New event" : "Edit event"}
           </h1>
         </div>
@@ -60,11 +60,11 @@ export default async function AdminEventPage(props: PageProps<"/admin/events/[id
 
       {event && (
         <section className="border-t border-line pt-8">
-          <h2 className="font-display text-base font-semibold text-cream">
+          <h2 className="font-display text-base font-semibold text-navy">
             Registrations ({registrations.length})
           </h2>
           {registrations.length === 0 ? (
-            <p className="mt-3 text-sm text-slate">No registrations yet.</p>
+            <p className="mt-3 text-sm text-muted">No registrations yet.</p>
           ) : (
             <ul className="mt-4 divide-y divide-line text-sm">
               {registrations.map((registration) => (
@@ -72,8 +72,8 @@ export default async function AdminEventPage(props: PageProps<"/admin/events/[id
                   key={registration.id}
                   className="flex justify-between gap-4 py-2"
                 >
-                  <span className="text-cream">{registration.user.profile?.displayName ?? "Member"}</span>
-                  <span className="text-slate">
+                  <span className="text-navy">{registration.user.profile?.displayName ?? "Member"}</span>
+                  <span className="text-muted">
                     @{registration.user.profile?.discordUsername ?? "unknown"}
                   </span>
                 </li>

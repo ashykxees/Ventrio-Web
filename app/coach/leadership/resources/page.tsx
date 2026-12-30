@@ -12,7 +12,9 @@ import { prisma } from "@/lib/prisma";
 
 export const metadata = { title: "Lessons & Resources" };
 
-export default async function LeadershipResourcesPage(props: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+export default async function LeadershipResourcesPage(props: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   const sp = await props.searchParams;
   const ctx = await requireLeadership();
   const status = typeof sp.status === "string" ? sp.status : "SUBMITTED";
@@ -51,11 +53,12 @@ export default async function LeadershipResourcesPage(props: { searchParams: Pro
                 href={`/coach/leadership/resources/${resource.id}`}
               >
                 <div>
-                  <p className="text-sm text-cream">
-                    {resource.title} <span className="text-xs text-slate">v{resource.version}</span>
+                  <p className="text-sm text-navy">
+                    {resource.title} <span className="text-xs text-muted">v{resource.version}</span>
                   </p>
-                  <p className="text-xs text-slate">
-                    {resource.category} · {names.get(resource.authorId) ?? "—"} · {formatDate(resource.updatedAt, ctx.timezone)}
+                  <p className="text-xs text-muted">
+                    {resource.category} · {names.get(resource.authorId) ?? "—"} ·{" "}
+                    {formatDate(resource.updatedAt, ctx.timezone)}
                   </p>
                 </div>
                 <StatusBadge
@@ -102,8 +105,14 @@ export default async function LeadershipResourcesPage(props: { searchParams: Pro
             maxLength={20000}
           />
         </ActionForm>
-        <p className="mt-4 text-xs text-slate">
-          Files are shared as links (e.g. Google Drive). <Link href="/coach/resources" className="text-gold">View the coach library</Link>
+        <p className="mt-4 text-xs text-muted">
+          Files are shared as links (e.g. Google Drive).{" "}
+          <Link
+            href="/coach/resources"
+            className="text-accent"
+          >
+            View the coach library
+          </Link>
         </p>
       </Panel>
     </>

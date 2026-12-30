@@ -10,11 +10,16 @@ import { prisma } from "@/lib/prisma";
 
 export const metadata = { title: "Session Management" };
 
-export default async function LeadershipSessionsPage(props: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+export default async function LeadershipSessionsPage(props: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   const searchParams = await props.searchParams;
   const ctx = await requireLeadership();
   const tz = ctx.timezone;
-  const week = typeof searchParams.week === "string" && /^\d{4}-W\d{2}$/.test(searchParams.week) ? searchParams.week : isoWeekKey(new Date(), tz);
+  const week =
+    typeof searchParams.week === "string" && /^\d{4}-W\d{2}$/.test(searchParams.week)
+      ? searchParams.week
+      : isoWeekKey(new Date(), tz);
   const coachId = typeof searchParams.coach === "string" ? searchParams.coach : "";
   const status = typeof searchParams.status === "string" ? searchParams.status : "";
   const start = weekStartUtc(week);
@@ -67,8 +72,10 @@ export default async function LeadershipSessionsPage(props: { searchParams: Prom
                 key={coach.id}
                 className="flex items-center justify-between rounded-md border border-line px-3 py-2 text-sm"
               >
-                <span className="text-cream">{coachName(coach)}</span>
-                <span className={booked.has(coach.id) ? "text-emerald-300" : "text-red-300"}>{booked.has(coach.id) ? "Booked" : "Missing"}</span>
+                <span className="text-navy">{coachName(coach)}</span>
+                <span className={booked.has(coach.id) ? "text-emerald-700" : "text-red-700"}>
+                  {booked.has(coach.id) ? "Booked" : "Missing"}
+                </span>
               </li>
             ))}
           </ul>
@@ -110,16 +117,18 @@ export default async function LeadershipSessionsPage(props: { searchParams: Prom
           <Panel key={session.id}>
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <p className="font-medium text-cream">
+                <p className="font-medium text-navy">
                   {session.title}
-                  {session.weekKey && <span className="ml-2 text-xs text-gold">Weekly call</span>}
-                  {session.hiddenFromBoard && <span className="ml-2 text-xs text-slate">Hidden from Discord embed</span>}
+                  {session.weekKey && <span className="ml-2 text-xs text-accent">Weekly call</span>}
+                  {session.hiddenFromBoard && (
+                    <span className="ml-2 text-xs text-muted">Hidden from Discord embed</span>
+                  )}
                 </p>
-                <p className="mt-1 text-xs text-slate">
-                  {coachName(session.coach)} · {session.sessionType} · {formatDateTime(session.startAt, tz)} · {session.durationMinutes} min · booked
-                  in {session.timezone}
+                <p className="mt-1 text-xs text-muted">
+                  {coachName(session.coach)} · {session.sessionType} · {formatDateTime(session.startAt, tz)} ·{" "}
+                  {session.durationMinutes} min · booked in {session.timezone}
                 </p>
-                <p className="mt-1 text-xs text-slate">
+                <p className="mt-1 text-xs text-muted">
                   {session.topic} · {session.platform}
                 </p>
               </div>
@@ -131,9 +140,11 @@ export default async function LeadershipSessionsPage(props: { searchParams: Prom
             <div className="mt-2 text-sm">
               <LinkList text={session.meetingUrl} />
             </div>
-            {session.notesForLeadership && <p className="mt-2 text-sm text-slate">Coach note: {session.notesForLeadership}</p>}
+            {session.notesForLeadership && (
+              <p className="mt-2 text-sm text-muted">Coach note: {session.notesForLeadership}</p>
+            )}
             {session.report && (
-              <p className="mt-2 text-sm text-slate">
+              <p className="mt-2 text-sm text-muted">
                 Report: {session.report.occurred ? "held" : "did not happen"}
                 {session.report.attendance !== null && ` · ${session.report.attendance} attended`}
                 {session.report.topicsCovered && ` · ${session.report.topicsCovered}`}
@@ -151,7 +162,8 @@ export default async function LeadershipSessionsPage(props: { searchParams: Prom
                           value: "HIDE",
                           label: "Remove from schedule embed",
                           variant: "outline",
-                          confirm: "Remove this session from the Discord schedule embed? It stays on the dashboard.",
+                          confirm:
+                            "Remove this session from the Discord schedule embed? It stays on the dashboard.",
                         },
                   ]}
                 >
@@ -164,7 +176,7 @@ export default async function LeadershipSessionsPage(props: { searchParams: Prom
             )}
             {!["CANCELLED", "COMPLETED"].includes(session.status) && (
               <details className="mt-3">
-                <summary className="cursor-pointer text-sm text-red-300">Cancel session</summary>
+                <summary className="cursor-pointer text-sm text-red-700">Cancel session</summary>
                 <div className="mt-3">
                   <ActionForm
                     action={leadershipCancelSession}
@@ -173,7 +185,8 @@ export default async function LeadershipSessionsPage(props: { searchParams: Prom
                         value: "cancel",
                         label: "Cancel session",
                         variant: "danger",
-                        confirm: "Cancel this session? The coach is notified and it's removed from the schedule embed.",
+                        confirm:
+                          "Cancel this session? The coach is notified and it's removed from the schedule embed.",
                       },
                     ]}
                   >
@@ -193,7 +206,7 @@ export default async function LeadershipSessionsPage(props: { searchParams: Prom
             )}
             {session.status !== "CANCELLED" && (
               <details className="mt-3">
-                <summary className="cursor-pointer text-sm text-gold">Review or request a change</summary>
+                <summary className="cursor-pointer text-sm text-accent">Review or request a change</summary>
                 <div className="mt-3">
                   <ActionForm action={reviewSession}>
                     <Hidden
@@ -203,8 +216,14 @@ export default async function LeadershipSessionsPage(props: { searchParams: Prom
                     <Select
                       label="Status"
                       name="status"
-                      options={SESSION_STATUSES.filter((s) => ["SCHEDULED", "NEEDS_ATTENTION", "COMPLETED"].includes(s.value))}
-                      defaultValue={["SCHEDULED", "NEEDS_ATTENTION", "COMPLETED"].includes(session.status) ? session.status : "SCHEDULED"}
+                      options={SESSION_STATUSES.filter((s) =>
+                        ["SCHEDULED", "NEEDS_ATTENTION", "COMPLETED"].includes(s.value),
+                      )}
+                      defaultValue={
+                        ["SCHEDULED", "NEEDS_ATTENTION", "COMPLETED"].includes(session.status)
+                          ? session.status
+                          : "SCHEDULED"
+                      }
                     />
                     <TextArea
                       label="Feedback to the coach"

@@ -21,11 +21,11 @@ export default async function AdminLessonPage(props: PageProps<"/admin/academy/[
         <div>
           <Link
             href="/admin/academy"
-            className="text-sm text-slate hover:text-gold"
+            className="text-sm text-muted hover:text-accent"
           >
             ← Academy
           </Link>
-          <h1 className="mt-2 font-display text-xl font-semibold text-cream">
+          <h1 className="mt-2 font-display text-xl font-semibold text-navy">
             {isNew ? "New lesson" : "Edit lesson"}
           </h1>
         </div>

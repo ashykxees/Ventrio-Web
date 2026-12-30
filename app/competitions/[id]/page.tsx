@@ -70,7 +70,7 @@ export default async function CompetitionPage(props: PageProps<"/competitions/[i
     <article className="container-page py-12 sm:py-16">
       <Link
         href="/competitions"
-        className="inline-flex items-center gap-2 text-sm text-slate hover:text-gold"
+        className="inline-flex items-center gap-2 text-sm text-muted hover:text-accent"
       >
         <ArrowLeft className="h-4 w-4" />
         All competitions
@@ -82,11 +82,11 @@ export default async function CompetitionPage(props: PageProps<"/competitions/[i
             <Badge tone={PHASE_TONE[competition.phase]}>
               {labelFor(COMPETITION_PHASES, competition.phase)}
             </Badge>
-            <h1 className="mt-6 font-display text-3xl font-semibold text-cream sm:text-4xl">
+            <h1 className="mt-6 font-display text-3xl font-semibold text-navy sm:text-4xl">
               {competition.title}
             </h1>
             <span className="gold-rule mt-8" />
-            <p className="mt-8 text-lg leading-relaxed text-cream/90">{competition.summary}</p>
+            <p className="mt-8 text-lg leading-relaxed text-navy/90">{competition.summary}</p>
             {competition.description && (
               <div className="mt-6">
                 <TextBlock text={competition.description} />
@@ -121,7 +121,7 @@ export default async function CompetitionPage(props: PageProps<"/competitions/[i
             <div className="mt-6">
               {!member ? (
                 <div className="card space-y-4 p-6">
-                  <p className="text-sm text-slate">
+                  <p className="text-sm text-muted">
                     {accepting
                       ? "Sign in with Discord to submit your entry."
                       : "Sign in to see your submission and feedback."}
@@ -133,7 +133,7 @@ export default async function CompetitionPage(props: PageProps<"/competitions/[i
                   {submission && (
                     <div className="card space-y-4 p-6">
                       <div className="flex flex-wrap items-center justify-between gap-3">
-                        <p className="text-sm text-slate">
+                        <p className="text-sm text-muted">
                           Last updated {formatDateTime(submission.updatedAt, competition.timezone)}
                         </p>
                         <Badge tone={SUBMISSION_TONE[submission.status]}>
@@ -141,16 +141,14 @@ export default async function CompetitionPage(props: PageProps<"/competitions/[i
                         </Badge>
                       </div>
                       {submission.score !== null && (
-                        <p className="text-sm text-cream">
-                          Score: <span className="text-gold">{submission.score} / 100</span>
+                        <p className="text-sm text-navy">
+                          Score: <span className="text-accent">{submission.score} / 100</span>
                         </p>
                       )}
                       {submission.feedback && (
                         <div>
-                          <p className="text-xs font-medium tracking-wide text-slate uppercase">
-                            Judge feedback
-                          </p>
-                          <p className="mt-2 text-sm leading-relaxed whitespace-pre-line text-cream">
+                          <p className="text-xs font-medium text-muted">Judge feedback</p>
+                          <p className="mt-2 text-sm leading-relaxed whitespace-pre-line text-navy">
                             {submission.feedback}
                           </p>
                         </div>
@@ -183,7 +181,7 @@ export default async function CompetitionPage(props: PageProps<"/competitions/[i
                     )
                   ) : (
                     !submission && (
-                      <p className="text-sm text-slate">
+                      <p className="text-sm text-muted">
                         {competition.phase === "UPCOMING"
                           ? "Submissions haven't opened yet."
                           : "Submissions are closed for this competition."}
@@ -199,29 +197,27 @@ export default async function CompetitionPage(props: PageProps<"/competitions/[i
         <aside className="card h-fit space-y-5 p-6 text-sm lg:sticky lg:top-24">
           {competition.opensAt && (
             <div className="flex gap-3">
-              <CalendarDays className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+              <CalendarDays className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
               <div>
-                <p className="text-xs tracking-wide text-slate uppercase">Opens</p>
-                <p className="mt-1 text-cream">{formatDateTime(competition.opensAt, competition.timezone)}</p>
+                <p className="text-xs text-muted">Opens</p>
+                <p className="mt-1 text-navy">{formatDateTime(competition.opensAt, competition.timezone)}</p>
               </div>
             </div>
           )}
           {competition.deadline && (
             <div className="flex gap-3">
-              <CalendarDays className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+              <CalendarDays className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
               <div>
-                <p className="text-xs tracking-wide text-slate uppercase">Deadline</p>
-                <p className="mt-1 text-cream">
-                  {formatDateTime(competition.deadline, competition.timezone)}
-                </p>
+                <p className="text-xs text-muted">Deadline</p>
+                <p className="mt-1 text-navy">{formatDateTime(competition.deadline, competition.timezone)}</p>
               </div>
             </div>
           )}
           <div className="flex gap-3">
-            <Trophy className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+            <Trophy className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
             <div>
-              <p className="text-xs tracking-wide text-slate uppercase">Prizes</p>
-              <p className="mt-1 text-cream">
+              <p className="text-xs text-muted">Prizes</p>
+              <p className="mt-1 text-navy">
                 {competition.prizesVerified && competition.prizes ? "See prize details" : "To be announced"}
               </p>
             </div>

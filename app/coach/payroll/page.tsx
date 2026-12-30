@@ -12,12 +12,16 @@ import { prisma } from "@/lib/prisma";
 
 export const metadata = { title: "Payroll" };
 
-export default async function CoachPayrollPage(props: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+export default async function CoachPayrollPage(props: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   const searchParams = await props.searchParams;
   const ctx = await requireCoach();
   const tz = ctx.timezone;
-  const from = typeof searchParams.from === "string" && /^\d{4}-\d{2}$/.test(searchParams.from) ? searchParams.from : "";
-  const to = typeof searchParams.to === "string" && /^\d{4}-\d{2}$/.test(searchParams.to) ? searchParams.to : "";
+  const from =
+    typeof searchParams.from === "string" && /^\d{4}-\d{2}$/.test(searchParams.from) ? searchParams.from : "";
+  const to =
+    typeof searchParams.to === "string" && /^\d{4}-\d{2}$/.test(searchParams.to) ? searchParams.to : "";
   const [config, assignments, records] = await Promise.all([
     getCoachConfig(),
     prisma.projectAssignment.findMany({
@@ -36,7 +40,9 @@ export default async function CoachPayrollPage(props: { searchParams: Promise<Re
   const live = records.filter((r) => r.status !== "VOID");
   const month = periodKey(new Date());
   const filtered = records.filter((r) => (!from || r.period >= from) && (!to || r.period <= to));
-  const awaitingReview = assignments.filter((a) => ["SUBMITTED", "UNDER_REVIEW"].includes(a.submissions[0]?.status ?? ""));
+  const awaitingReview = assignments.filter((a) =>
+    ["SUBMITTED", "UNDER_REVIEW"].includes(a.submissions[0]?.status ?? ""),
+  );
 
   return (
     <>
@@ -73,7 +79,9 @@ export default async function CoachPayrollPage(props: { searchParams: Promise<Re
           <Detail label="Payment date">{notConfigured(config.paymentDate)}</Detail>
           <Detail label="Payment method">{notConfigured(config.paymentMethods)}</Detail>
         </dl>
-        <p className="mt-4 text-xs text-slate">The exact fee for each project is agreed when it&apos;s assigned and shown below.</p>
+        <p className="mt-4 text-xs text-muted">
+          The exact fee for each project is agreed when it&apos;s assigned and shown below.
+        </p>
       </Panel>
 
       <Panel title="Your projects">
@@ -92,9 +100,10 @@ export default async function CoachPayrollPage(props: { searchParams: Promise<Re
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <p className="text-sm font-medium text-cream">{assignment.project.title}</p>
-                      <p className="text-xs text-slate">
-                        Agreed fee {formatMoney(assignment.amountCents, assignment.currency)} · Assigned {formatDate(assignment.assignedAt, tz)}
+                      <p className="text-sm font-medium text-navy">{assignment.project.title}</p>
+                      <p className="text-xs text-muted">
+                        Agreed fee {formatMoney(assignment.amountCents, assignment.currency)} · Assigned{" "}
+                        {formatDate(assignment.assignedAt, tz)}
                       </p>
                     </div>
                     {latest ? (
@@ -103,14 +112,20 @@ export default async function CoachPayrollPage(props: { searchParams: Promise<Re
                         options={WORK_STATUSES}
                       />
                     ) : (
-                      <span className="text-xs text-slate">Not submitted</span>
+                      <span className="text-xs text-muted">Not submitted</span>
                     )}
                   </div>
-                  {assignment.project.description && <p className="mt-2 text-sm whitespace-pre-line text-slate">{assignment.project.description}</p>}
-                  {latest?.feedback && <p className="mt-2 text-sm text-gold">Feedback: {latest.feedback}</p>}
+                  {assignment.project.description && (
+                    <p className="mt-2 text-sm whitespace-pre-line text-muted">
+                      {assignment.project.description}
+                    </p>
+                  )}
+                  {latest?.feedback && (
+                    <p className="mt-2 text-sm text-accent">Feedback: {latest.feedback}</p>
+                  )}
                   {canSubmit && assignment.project.status === "OPEN" && (
                     <details className="mt-3">
-                      <summary className="cursor-pointer text-sm text-gold">
+                      <summary className="cursor-pointer text-sm text-accent">
                         {latest?.status === "REVISION" ? "Resubmit work" : "Submit completed work"}
                       </summary>
                       <div className="mt-4">
@@ -188,11 +203,11 @@ export default async function CoachPayrollPage(props: { searchParams: Promise<Re
                 className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div>
-                  <p className="text-sm text-cream">
+                  <p className="text-sm text-navy">
                     {record.assignment?.project.title ?? (record.isAdjustment ? "Adjustment" : "Payment")} ·{" "}
                     {formatMoney(record.amountCents, record.currency)}
                   </p>
-                  <p className="text-xs text-slate">
+                  <p className="text-xs text-muted">
                     Period {record.period} · Approved {formatDate(record.approvedAt, tz)}
                     {record.paidAt && ` · Paid ${formatDate(record.paidAt, tz)}`}
                     {record.adminNotes && ` · ${record.adminNotes}`}

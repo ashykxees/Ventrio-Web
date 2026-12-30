@@ -23,31 +23,49 @@ export default async function CoachOverviewPage() {
   const now = new Date();
   const weekKey = isoWeekKey(now, tz);
   const soon = new Date(now.getTime() + 7 * 86400000);
-  const [config, upcoming, weekly, requests, payroll, awaitingWork, tasks, resources, review, announcements, policies] =
-    await Promise.all([
-      getCoachConfig(),
-      prisma.coachSession.findMany({
-        where: { coachId: coach.id, startAt: { gte: now }, status: { not: "CANCELLED" } },
-        orderBy: { startAt: "asc" },
-        take: 5,
-      }),
-      prisma.coachSession.findFirst({ where: { coachId: coach.id, weekKey } }),
-      prisma.coachRequest.findMany({
-        where: { coachId: coach.id, status: { in: ["DRAFT", "SUBMITTED", "UNDER_REVIEW", "MORE_INFO"] } },
-        orderBy: { updatedAt: "desc" },
-        take: 5,
-      }),
-      prisma.payrollRecord.findMany({ where: { coachId: coach.id, status: { not: "VOID" } } }),
-      prisma.projectSubmission.count({ where: { coachId: coach.id, status: { in: ["SUBMITTED", "UNDER_REVIEW"] } } }),
-      prisma.taskAssignment.findMany({
-        where: { coachId: coach.id, status: { in: ["NOT_STARTED", "IN_PROGRESS", "REVISION"] } },
-        include: { task: true },
-      }),
-      prisma.coachResource.count({ where: { authorId: ctx.userId, status: { in: ["SUBMITTED", "REVISION"] } } }),
-      prisma.performanceReview.findFirst({ where: { coachId: coach.id, status: "FINAL" }, orderBy: { finalizedAt: "desc" } }),
-      getVisibleAnnouncements(ctx),
-      getPolicyStatus(ctx.userId),
-    ]);
+  const [
+    config,
+    upcoming,
+    weekly,
+    requests,
+    payroll,
+    awaitingWork,
+    tasks,
+    resources,
+    review,
+    announcements,
+    policies,
+  ] = await Promise.all([
+    getCoachConfig(),
+    prisma.coachSession.findMany({
+      where: { coachId: coach.id, startAt: { gte: now }, status: { not: "CANCELLED" } },
+      orderBy: { startAt: "asc" },
+      take: 5,
+    }),
+    prisma.coachSession.findFirst({ where: { coachId: coach.id, weekKey } }),
+    prisma.coachRequest.findMany({
+      where: { coachId: coach.id, status: { in: ["DRAFT", "SUBMITTED", "UNDER_REVIEW", "MORE_INFO"] } },
+      orderBy: { updatedAt: "desc" },
+      take: 5,
+    }),
+    prisma.payrollRecord.findMany({ where: { coachId: coach.id, status: { not: "VOID" } } }),
+    prisma.projectSubmission.count({
+      where: { coachId: coach.id, status: { in: ["SUBMITTED", "UNDER_REVIEW"] } },
+    }),
+    prisma.taskAssignment.findMany({
+      where: { coachId: coach.id, status: { in: ["NOT_STARTED", "IN_PROGRESS", "REVISION"] } },
+      include: { task: true },
+    }),
+    prisma.coachResource.count({
+      where: { authorId: ctx.userId, status: { in: ["SUBMITTED", "REVISION"] } },
+    }),
+    prisma.performanceReview.findFirst({
+      where: { coachId: coach.id, status: "FINAL" },
+      orderBy: { finalizedAt: "desc" },
+    }),
+    getVisibleAnnouncements(ctx),
+    getPolicyStatus(ctx.userId),
+  ]);
 
   const month = periodKey(now);
   const monthEarnings = sumCents(payroll.filter((record) => record.period === month));
@@ -67,7 +85,8 @@ export default async function CoachOverviewPage() {
 
       {weekly ? (
         <Notice tone="success">
-          Your weekly coaching call is scheduled: <strong>{weekly.title}</strong>, {formatDateTime(weekly.startAt, tz)}.
+          Your weekly coaching call is scheduled: <strong>{weekly.title}</strong>,{" "}
+          {formatDateTime(weekly.startAt, tz)}.
         </Notice>
       ) : (
         <Notice
@@ -77,7 +96,7 @@ export default async function CoachOverviewPage() {
           {config.schedulingDeadline ? `${config.schedulingDeadline}. ` : ""}
           <Link
             href="/coach/sessions"
-            className="text-gold underline"
+            className="text-accent underline"
           >
             Schedule this week&apos;s call
           </Link>
@@ -94,9 +113,9 @@ export default async function CoachOverviewPage() {
           <Link
             key={action.label}
             href={action.href}
-            className="card card-hover flex items-center gap-3 p-4 text-sm text-cream"
+            className="card card-hover flex items-center gap-3 p-4 text-sm text-navy"
           >
-            <action.icon className="h-4 w-4 text-gold" />
+            <action.icon className="h-4 w-4 text-accent" />
             {action.label}
           </Link>
         ))}
@@ -134,7 +153,7 @@ export default async function CoachOverviewPage() {
           action={
             <Link
               href="/coach/sessions"
-              className="text-xs text-gold"
+              className="text-xs text-accent"
             >
               All sessions
             </Link>
@@ -150,8 +169,8 @@ export default async function CoachOverviewPage() {
                   href={`/coach/sessions/${session.id}`}
                 >
                   <div>
-                    <p className="text-sm text-cream">{session.title}</p>
-                    <p className="text-xs text-slate">{formatDateTime(session.startAt, tz)}</p>
+                    <p className="text-sm text-navy">{session.title}</p>
+                    <p className="text-xs text-muted">{formatDateTime(session.startAt, tz)}</p>
                   </div>
                   <StatusBadge
                     status={session.status}
@@ -173,7 +192,7 @@ export default async function CoachOverviewPage() {
                   key={request.id}
                   href={`/coach/requests/${request.id}`}
                 >
-                  <p className="text-sm text-cream">{request.title}</p>
+                  <p className="text-sm text-navy">{request.title}</p>
                   <StatusBadge
                     status={request.status}
                     options={REQUEST_STATUSES}
@@ -195,8 +214,8 @@ export default async function CoachOverviewPage() {
                   href={`/coach/tasks/${assignment.id}`}
                 >
                   <div>
-                    <p className="text-sm text-cream">{assignment.task.title}</p>
-                    <p className={`text-xs ${assignment.task.dueAt! < now ? "text-red-300" : "text-slate"}`}>
+                    <p className="text-sm text-navy">{assignment.task.title}</p>
+                    <p className={`text-xs ${assignment.task.dueAt! < now ? "text-red-700" : "text-muted"}`}>
                       {assignment.task.dueAt! < now ? "Overdue · " : "Due "}
                       {formatDateTime(assignment.task.dueAt!, tz)}
                     </p>
@@ -214,13 +233,15 @@ export default async function CoachOverviewPage() {
         <Panel title="Reviews & resources">
           <List>
             <Row href="/coach/resources">
-              <p className="text-sm text-cream">Lessons or resources in review</p>
-              <span className="text-sm text-gold">{resources}</span>
+              <p className="text-sm text-navy">Lessons or resources in review</p>
+              <span className="text-sm text-accent">{resources}</span>
             </Row>
             <Row href="/coach/performance">
-              <p className="text-sm text-cream">Latest performance review</p>
-              <span className="text-sm text-slate">
-                {review ? `${review.acknowledgedAt ? "Read" : "New"} · ${review.periodEnd.toISOString().slice(0, 10)}` : "None yet"}
+              <p className="text-sm text-navy">Latest performance review</p>
+              <span className="text-sm text-muted">
+                {review
+                  ? `${review.acknowledgedAt ? "Read" : "New"} · ${review.periodEnd.toISOString().slice(0, 10)}`
+                  : "None yet"}
               </span>
             </Row>
           </List>

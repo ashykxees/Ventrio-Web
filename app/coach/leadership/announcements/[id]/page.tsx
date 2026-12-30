@@ -9,7 +9,10 @@ import { prisma } from "@/lib/prisma";
 export default async function EditAnnouncementPage(props: { params: Promise<{ id: string }> }) {
   const { id } = await props.params;
   const ctx = await requireLeadership();
-  const [config, announcement] = await Promise.all([getCoachConfig(), prisma.coachAnnouncement.findUnique({ where: { id } })]);
+  const [config, announcement] = await Promise.all([
+    getCoachConfig(),
+    prisma.coachAnnouncement.findUnique({ where: { id } }),
+  ]);
 
   if (!announcement) {
     notFound();
@@ -20,7 +23,7 @@ export default async function EditAnnouncementPage(props: { params: Promise<{ id
       <PageTitle title="Edit announcement" />
       <Link
         href="/coach/leadership/announcements"
-        className="text-sm text-gold"
+        className="text-sm text-accent"
       >
         ← All announcements
       </Link>

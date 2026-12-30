@@ -11,10 +11,17 @@ export const metadata: Metadata = {
   title: "Apps & Products",
 };
 
-export default async function ProductsPage({ searchParams }: { searchParams: Promise<{ removed?: string }> }) {
+export default async function ProductsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ removed?: string }>;
+}) {
   const { userId, profile } = await requireMember("/profile/products");
   const { removed } = await searchParams;
-  const rows = await prisma.product.findMany({ where: { userId }, orderBy: [{ position: "asc" }, { createdAt: "asc" }] });
+  const rows = await prisma.product.findMany({
+    where: { userId },
+    orderBy: [{ position: "asc" }, { createdAt: "asc" }],
+  });
   const products = rows.map(toProductCard);
   const visible = profile.isPublic && profile.showProducts;
 
@@ -37,25 +44,25 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
       {removed && (
         <p
           role="status"
-          className="mt-4 text-sm text-emerald-300"
+          className="mt-4 text-sm text-emerald-700"
         >
           Removed from your profile.
         </p>
       )}
 
       <div className="mt-8 flex items-center justify-between">
-        <p className="font-display text-[0.65rem] font-semibold tracking-[0.2em] text-slate uppercase">
+        <p className="font-display text-xs font-semibold text-muted">
           On your profile ({products.length}/{PRODUCT_LIMIT})
         </p>
         {!visible && (
-          <p className="text-xs text-slate">
+          <p className="text-xs text-muted">
             {profile.isPublic ? "Hidden: turn on Apps & products in Privacy." : "Your profile is private."}
           </p>
         )}
       </div>
 
       {products.length === 0 ? (
-        <p className="mt-4 rounded-lg border border-dashed border-line-strong p-8 text-center text-sm text-slate">
+        <p className="mt-4 rounded-lg border border-dashed border-line-strong p-8 text-center text-sm text-muted">
           Nothing here yet. Add your first website, app or digital product above.
         </p>
       ) : (

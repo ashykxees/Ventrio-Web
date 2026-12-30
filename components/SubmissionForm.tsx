@@ -44,9 +44,9 @@ export function SubmissionForm({ fields, initialValues, isUpdate, action }: Prop
             >
               {field.label}
               {field.required ? (
-                <span className="text-gold"> *</span>
+                <span className="text-accent"> *</span>
               ) : (
-                <span className="text-slate"> (optional)</span>
+                <span className="text-muted"> (optional)</span>
               )}
             </label>
             {field.type === "long" ? (
@@ -67,7 +67,7 @@ export function SubmissionForm({ fields, initialValues, isUpdate, action }: Prop
             {error && (
               <p
                 id={`${id}-error`}
-                className="mt-1.5 text-sm text-red-300"
+                className="mt-1.5 text-sm text-red-700"
               >
                 {error}
               </p>

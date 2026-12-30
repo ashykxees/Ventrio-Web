@@ -66,7 +66,7 @@ export function ApplicationReviewForm({ status, adminNotes, action }: Props) {
         </SubmitButton>
         {state && (
           <p
-            className={`text-sm ${state.ok ? "text-emerald-300" : "text-red-300"}`}
+            className={`text-sm ${state.ok ? "text-emerald-700" : "text-red-700"}`}
             role="status"
           >
             {state.message}

@@ -1,50 +1,43 @@
 import Link from "next/link";
-import {
-  ArrowRight,
-  ChartColumnIncreasing,
-  Cross,
-  GraduationCap,
-  Lightbulb,
-  Trophy,
-  Users,
-} from "lucide-react";
-import { VMark } from "@/components/Logo";
+import { ArrowRight, Cross, GraduationCap, Lightbulb, Trophy, Users } from "lucide-react";
 import { EventCard } from "@/components/cards";
+import { Photo } from "@/components/Photo";
 import { EmptyState, SectionHeading } from "@/components/ui";
+import { Teaser } from "@/components/Teaser";
+import { FOUNDER_STORY } from "@/lib/founder";
+import { PHOTOS } from "@/lib/photos";
 import { prisma } from "@/lib/prisma";
 import { getCurrentMemberSafe } from "@/lib/session";
-import { Teaser } from "@/components/Teaser";
 import { isSiteLaunched } from "@/lib/site";
+import { TESTIMONIALS } from "@/lib/testimonials";
 
 const FEATURES = [
   {
     icon: Lightbulb,
-    title: "Business & Ideas",
-    text: "Turn sparks into plans. Explore business ideas, validate them with real feedback, and learn what it takes to launch.",
+    title: "Business & ideas",
+    text: "Turn sparks into plans. Explore business ideas, test them with real feedback, and learn what it takes to launch.",
   },
   {
     icon: GraduationCap,
-    title: "Lessons & Coaching",
-    text: "Practical classes in entrepreneurship, marketing, branding, sales and leadership, plus coaching sessions to keep you moving.",
+    title: "Lessons & coaching",
+    text: "Practical classes in marketing, branding, sales and leadership, plus coaches who help you keep moving.",
   },
   {
     icon: Trophy,
-    title: "Pitch Competitions",
-    text: "Sharpen your pitch, present your idea, and get transparent feedback from judges in friendly, structured competitions.",
+    title: "Pitch competitions",
+    text: "Practice your pitch, present your idea, and get honest feedback from judges in friendly competitions.",
   },
   {
     icon: Users,
     title: "Community",
-    text: "Connect with peers ages 13–19 who are building too. Share wins, ask questions, and find people to build with.",
+    text: "Meet other 13–19 year olds who are building too. Share wins, ask questions, and find people to build with.",
   },
   {
     icon: Cross,
-    title: "Faith & Purpose",
-    text: "Build with integrity. Grow in character and faith, and use your skills to make a positive impact on others.",
+    title: "Faith & purpose",
+    text: "Build with integrity. Grow in character and faith, and use your gifts to make a difference for others.",
   },
 ];
-
-const PILLARS = ["Ideas", "Business", "Faith", "Impact"];
 
 export default async function HomePage() {
   const member = await getCurrentMemberSafe();
@@ -75,127 +68,123 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* Hero */}
-      <section className="relative overflow-hidden border-b border-line">
-        <div className="container-page grid items-center gap-16 py-20 sm:py-28 lg:grid-cols-[1.15fr_1fr] lg:py-36">
-          <div>
-            <p className="eyebrow">Faith × Business × Impact</p>
-            <h1 className="display mt-8 text-[2.6rem] leading-[1.08] tracking-[0.16em] text-cream sm:text-6xl lg:text-7xl">
-              Build
-              <br />
-              Better
-              <br />
-              Together.
-            </h1>
-            <span className="gold-rule mt-10" />
-            <p className="mt-8 max-w-xl text-base leading-relaxed text-slate sm:text-lg">
-              A community for the next generation of entrepreneurs to learn business, build ideas, compete,
-              connect, and grow in faith.
-            </p>
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-              <Link
-                href={joinHref}
-                className="btn btn-gold"
-              >
-                Join Ventrio
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link
-                href="/academy"
-                className="btn btn-outline"
-              >
-                Explore the Academy
-              </Link>
-            </div>
+      <section className="container-page grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:py-28">
+        <div>
+          <h1 className="display text-5xl text-navy sm:text-6xl lg:text-7xl">
+            You&apos;re young. Build it anyway.
+          </h1>
+          <p className="mt-6 max-w-xl text-xl leading-relaxed text-muted">
+            Ventrio is where young entrepreneurs learn business, test ideas, compete and grow in faith,
+            together.
+          </p>
+          <div className="mt-10">
+            <Link
+              href={joinHref}
+              className="btn btn-gold"
+            >
+              Join Ventrio
+              <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
+          <p className="mt-4 text-sm text-muted">Free for ages 13–19.</p>
+        </div>
+        <Photo
+          photo={PHOTOS.hero}
+          className="aspect-[16/9] sm:aspect-[4/3]"
+          priority
+        />
+      </section>
 
-          <div className="hidden justify-center lg:flex">
-            <div className="flex flex-col items-center">
-              <VMark className="h-auto w-64 text-gold" />
-              <p className="mt-10 font-display text-3xl font-semibold tracking-[0.5em] text-cream">VENTRIO</p>
-              <p className="mt-4 font-display text-[0.65rem] font-medium tracking-[0.36em] text-gold uppercase">
-                Ideas / Business / Faith / Impact
-              </p>
+      <section className="border-y border-line bg-sand">
+        <div className="container-page grid gap-10 py-20 sm:py-28 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-16">
+          <Photo
+            photo={PHOTOS.founder}
+            className="aspect-square w-32 sm:w-40 lg:w-full"
+            sizes="(min-width: 1024px) 14rem, 10rem"
+          />
+          <article className="max-w-2xl">
+            <p className="eyebrow">{FOUNDER_STORY.label}</p>
+            <h2 className="display mt-3 text-3xl text-navy sm:text-4xl">{FOUNDER_STORY.title}</h2>
+            <div className="mt-8 space-y-5 text-lg leading-relaxed text-navy">
+              {FOUNDER_STORY.paragraphs.map((paragraph) => (
+                <p key={paragraph.text}>
+                  {paragraph.text}
+                  {"highlight" in paragraph && (
+                    <>
+                      {" "}
+                      <strong className="font-semibold">{paragraph.highlight}</strong>
+                    </>
+                  )}
+                </p>
+              ))}
             </div>
-          </div>
+            <p className="mt-10 font-display text-2xl font-semibold text-navy">{FOUNDER_STORY.name}</p>
+            <p className="text-muted">{FOUNDER_STORY.role}</p>
+          </article>
         </div>
       </section>
 
-      {/* Pillars */}
-      <section
-        className="border-b border-line bg-ink"
-        aria-label="Ventrio pillars"
-      >
-        <ul className="container-page grid grid-cols-2 sm:grid-cols-4">
-          {PILLARS.map((pillar, index) => (
-            <li
-              key={pillar}
-              className={`py-6 text-center font-display text-xs font-semibold tracking-[0.36em] text-slate uppercase ${
-                index > 0 ? "sm:border-l sm:border-line" : ""
-              } ${index % 2 === 1 ? "border-l border-line sm:border-l" : ""}`}
-            >
-              {pillar}
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {/* Features */}
       <section className="container-page py-20 sm:py-28">
         <SectionHeading
-          eyebrow="What we do"
+          eyebrow="What you'll find here"
           title="Everything you need to start building"
-          description="Ventrio brings practical education, meaningful connections, creative competition and faith-centered growth together in one place."
+          description="Practical lessons, real feedback, friendly competition and people who share your faith, all in one place."
         />
-        <div className="mt-14 grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map(({ icon: Icon, title, text }) => (
             <div
               key={title}
-              className="bg-charcoal p-8"
+              className="card p-7"
             >
-              <Icon
-                className="h-6 w-6 text-gold"
-                strokeWidth={1.5}
-              />
-              <h3 className="mt-6 font-display text-sm font-semibold tracking-[0.18em] text-cream uppercase">
-                {title}
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-slate">{text}</p>
+              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-marigold/20 text-accent">
+                <Icon
+                  className="h-5 w-5"
+                  strokeWidth={1.75}
+                />
+              </span>
+              <h3 className="mt-5 font-display text-xl font-semibold text-navy">{title}</h3>
+              <p className="mt-2 leading-relaxed text-muted">{text}</p>
             </div>
           ))}
-          <div className="flex flex-col justify-between bg-ink p-8">
-            <ChartColumnIncreasing
-              className="h-6 w-6 text-gold"
-              strokeWidth={1.5}
-            />
-            <div className="mt-6">
-              <p className="font-display text-sm font-semibold tracking-[0.18em] text-cream uppercase">
-                Ready to grow?
-              </p>
-              <Link
-                href={joinHref}
-                className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-gold hover:text-gold-soft"
-              >
-                Join the community
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
         </div>
       </section>
 
-      {/* Upcoming events */}
-      <section className="border-y border-line bg-ink">
+      {TESTIMONIALS.length > 0 && (
+        <section className="border-y border-line bg-sand">
+          <div className="container-page py-20 sm:py-28">
+            <SectionHeading
+              eyebrow="From our members"
+              title="What members are building"
+            />
+            <div className="mt-12 grid gap-5 md:grid-cols-2">
+              {TESTIMONIALS.map((testimonial) => (
+                <figure
+                  key={testimonial.quote}
+                  className="card p-8"
+                >
+                  <blockquote className="text-lg leading-relaxed text-navy">“{testimonial.quote}”</blockquote>
+                  <figcaption className="mt-6">
+                    <span className="font-display font-semibold text-navy">{testimonial.name}</span>
+                    {testimonial.detail && <span className="text-muted"> · {testimonial.detail}</span>}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section className={TESTIMONIALS.length > 0 ? "" : "border-t border-line"}>
         <div className="container-page py-20 sm:py-28">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <SectionHeading
               eyebrow="Events"
-              title="Upcoming"
+              title="Coming up next"
             />
             {events.length > 0 && (
               <Link
                 href="/events"
-                className="inline-flex items-center gap-2 text-sm font-medium text-gold hover:text-gold-soft"
+                className="inline-flex items-center gap-2 font-semibold text-accent hover:text-navy"
               >
                 View all events
                 <ArrowRight className="h-4 w-4" />
@@ -230,70 +219,43 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Announcements */}
       {announcements.length > 0 && (
-        <section className="container-page py-20">
-          <SectionHeading
-            eyebrow="Announcements"
-            title="Latest from Ventrio"
-          />
-          <div className="mt-10 grid gap-4 md:grid-cols-2">
-            {announcements.map((announcement) => (
-              <article
-                key={announcement.id}
-                className="card p-6"
-              >
-                <h3 className="font-display text-base font-semibold text-cream">{announcement.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed whitespace-pre-line text-slate">
-                  {announcement.body}
-                </p>
-              </article>
-            ))}
+        <section className="border-t border-line bg-sand">
+          <div className="container-page py-20 sm:py-28">
+            <SectionHeading
+              eyebrow="Announcements"
+              title="Latest from Ventrio"
+            />
+            <div className="mt-12 grid gap-5 md:grid-cols-2">
+              {announcements.map((announcement) => (
+                <article
+                  key={announcement.id}
+                  className="card p-7"
+                >
+                  <h3 className="font-display text-xl font-semibold text-navy">{announcement.title}</h3>
+                  <p className="mt-3 leading-relaxed whitespace-pre-line text-muted">{announcement.body}</p>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
       )}
 
-      {/* Mission */}
-      <section className="bg-cream text-charcoal">
-        <div className="container-page grid items-center gap-12 py-20 sm:py-28 lg:grid-cols-[auto_1fr]">
-          <VMark className="h-20 w-auto text-charcoal" />
-          <div>
-            <p className="eyebrow !text-[#9a7a3f]">Our mission</p>
-            <p className="mt-5 max-w-3xl font-display text-xl leading-relaxed font-medium sm:text-2xl">
-              Empower the next generation of entrepreneurs through practical education, meaningful
-              connections, creative competition, and faith-centered growth.
-            </p>
+      <section className="border-t border-line">
+        <div className="container-page py-20 text-center sm:py-28">
+          <h2 className="display text-4xl text-navy sm:text-5xl">Build better together.</h2>
+          <p className="mx-auto mt-6 max-w-xl text-lg text-muted">
+            Free to join for young entrepreneurs ages 13–19. Sign in with Discord to create your member
+            profile.
+          </p>
+          <div className="mt-10">
             <Link
-              href="/about"
-              className="mt-8 inline-flex items-center gap-2 font-display text-xs font-semibold tracking-[0.2em] uppercase hover:text-[#9a7a3f]"
+              href={joinHref}
+              className="btn btn-gold"
             >
-              About Ventrio
-              <ArrowRight className="h-4 w-4" />
+              Join Ventrio
             </Link>
           </div>
-        </div>
-      </section>
-
-      {/* Closing CTA */}
-      <section className="container-page py-20 text-center sm:py-28">
-        <h2 className="display text-3xl tracking-[0.2em] text-cream sm:text-4xl">Build better together.</h2>
-        <span className="gold-rule mx-auto mt-8" />
-        <p className="mx-auto mt-8 max-w-xl text-slate">
-          Free to join for young entrepreneurs ages 13–19. Sign in with Discord to create your member profile.
-        </p>
-        <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
-          <Link
-            href={joinHref}
-            className="btn btn-gold"
-          >
-            Join Ventrio
-          </Link>
-          <Link
-            href="/events"
-            className="btn btn-outline"
-          >
-            See events
-          </Link>
         </div>
       </section>
     </>

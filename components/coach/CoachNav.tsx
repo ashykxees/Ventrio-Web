@@ -17,9 +17,7 @@ export function CoachNav({ groups }: { groups: { title: string; items: Item[] }[
           key={group.title}
           className="mb-6"
         >
-          <p className="mb-2 px-3 font-display text-[0.62rem] font-semibold tracking-[0.24em] text-slate uppercase">
-            {group.title}
-          </p>
+          <p className="mb-2 px-3 font-display text-xs font-semibold text-muted">{group.title}</p>
           <ul className="space-y-0.5">
             {group.items.map((item) => {
               const active = isActive(item.href);
@@ -30,7 +28,7 @@ export function CoachNav({ groups }: { groups: { title: string; items: Item[] }[
                     href={item.href}
                     aria-current={active ? "page" : undefined}
                     className={`block rounded-md px-3 py-2 text-sm transition-colors ${
-                      active ? "bg-panel text-gold" : "text-slate hover:bg-panel/60 hover:text-cream"
+                      active ? "bg-sand text-accent" : "text-muted hover:bg-sand/60 hover:text-navy"
                     }`}
                   >
                     {item.label}

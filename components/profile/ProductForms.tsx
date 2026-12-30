@@ -20,7 +20,7 @@ function Status({ state }: { state: ActionState }) {
 
   return (
     <p
-      className={`text-sm ${state.ok ? "text-emerald-300" : "text-red-300"}`}
+      className={`text-sm ${state.ok ? "text-emerald-700" : "text-red-700"}`}
       role={state.ok ? "status" : "alert"}
     >
       {state.message}
@@ -49,7 +49,15 @@ function useSubmit(action: Action, onSuccess?: () => void) {
   return { state, isPending, onSubmit };
 }
 
-export function AddProductForm({ action, disabled, notice }: { action: Action; disabled?: boolean; notice?: string }) {
+export function AddProductForm({
+  action,
+  disabled,
+  notice,
+}: {
+  action: Action;
+  disabled?: boolean;
+  notice?: string;
+}) {
   const [kind, setKind] = useState("WEBSITE");
   // Hide this form's last result once something newer (a removal) is announced on the page.
   const [stateNotice, setStateNotice] = useState(notice);
@@ -86,7 +94,7 @@ export function AddProductForm({ action, disabled, notice }: { action: Action; d
           <label
             key={option.value}
             className={`cursor-pointer rounded px-3 py-1.5 text-xs font-medium transition-colors ${
-              kind === option.value ? "bg-gold/15 text-gold" : "text-slate hover:text-cream"
+              kind === option.value ? "bg-marigold/15 text-accent" : "text-muted hover:text-navy"
             }`}
           >
             <input
@@ -108,7 +116,7 @@ export function AddProductForm({ action, disabled, notice }: { action: Action; d
 
       <div className="flex flex-col gap-2 sm:flex-row">
         <div className="relative flex-1">
-          <Link2 className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate" />
+          <Link2 className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted" />
           <label
             htmlFor="product-url"
             className="sr-only"
@@ -121,7 +129,11 @@ export function AddProductForm({ action, disabled, notice }: { action: Action; d
             inputMode="url"
             required
             maxLength={500}
-            placeholder={kind === "APP" ? "Paste your App Store, Google Play or app link" : "Paste a link to your website"}
+            placeholder={
+              kind === "APP"
+                ? "Paste your App Store, Google Play or app link"
+                : "Paste a link to your website"
+            }
             className="field-input pl-9"
             disabled={disabled}
           />
@@ -137,7 +149,7 @@ export function AddProductForm({ action, disabled, notice }: { action: Action; d
       </div>
 
       {kind === "DIGITAL" && (
-        <label className="flex cursor-pointer items-center gap-4 rounded-lg border border-dashed border-line-strong p-4 hover:border-gold/60">
+        <label className="flex cursor-pointer items-center gap-4 rounded-lg border border-dashed border-line-strong p-4 hover:border-marigold/60">
           {preview ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -146,13 +158,13 @@ export function AddProductForm({ action, disabled, notice }: { action: Action; d
               className="h-16 w-28 rounded-md object-cover"
             />
           ) : (
-            <span className="flex h-16 w-28 items-center justify-center rounded-md bg-panel">
-              <ImagePlus className="h-6 w-6 text-gold" />
+            <span className="flex h-16 w-28 items-center justify-center rounded-md bg-sand">
+              <ImagePlus className="h-6 w-6 text-accent" />
             </span>
           )}
           <span>
-            <span className="block text-sm text-cream">Product image (required)</span>
-            <span className={`mt-0.5 block text-xs ${fileError ? "text-red-300" : "text-slate"}`}>
+            <span className="block text-sm text-navy">Product image (required)</span>
+            <span className={`mt-0.5 block text-xs ${fileError ? "text-red-700" : "text-muted"}`}>
               {fileError || "A picture of your product as it's shown. PNG, JPG, WebP or GIF, up to 2 MB."}
             </span>
           </span>
@@ -171,7 +183,7 @@ export function AddProductForm({ action, disabled, notice }: { action: Action; d
         </label>
       )}
 
-      <p className="text-xs text-slate">
+      <p className="text-xs text-muted">
         We pull the title, description, logo and thumbnail from the page automatically.
       </p>
       {stateNotice === notice && <Status state={state} />}
@@ -196,15 +208,19 @@ export function ProductActions({
   const router = useRouter();
   const pathname = usePathname();
   // The card unmounts once it's deleted, so the page shows the confirmation instead.
-  const remove = useSubmit(removeAction, () => router.replace(`${pathname}?removed=${id}`, { scroll: false }));
+  const remove = useSubmit(removeAction, () =>
+    router.replace(`${pathname}?removed=${id}`, { scroll: false }),
+  );
   const image = useSubmit(imageAction);
   const imageForm = useRef<HTMLFormElement>(null);
   const [lastAction, setLastAction] = useState<"refresh" | "remove" | "image" | null>(null);
   const state = lastAction ? { refresh, remove, image }[lastAction].state : null;
-  const track = (name: "refresh" | "remove" | "image", handler: (event: FormEvent<HTMLFormElement>) => void) => (event: FormEvent<HTMLFormElement>) => {
-    setLastAction(name);
-    handler(event);
-  };
+  const track =
+    (name: "refresh" | "remove" | "image", handler: (event: FormEvent<HTMLFormElement>) => void) =>
+    (event: FormEvent<HTMLFormElement>) => {
+      setLastAction(name);
+      handler(event);
+    };
 
   return (
     <div className="space-y-2">
@@ -263,7 +279,7 @@ export function ProductActions({
           />
           <button
             type="submit"
-            className="btn btn-ghost btn-sm text-red-300"
+            className="btn btn-ghost btn-sm text-red-700"
             disabled={remove.isPending}
           >
             Remove

@@ -14,7 +14,10 @@ export default async function LeadershipPolicyPage(props: { params: Promise<{ id
   const ctx = await requireLeadership();
   const [coaches, policy] = await Promise.all([
     getActiveCoaches(),
-    prisma.policy.findUnique({ where: { id }, include: { versions: { include: { acks: true }, orderBy: { version: "desc" } } } }),
+    prisma.policy.findUnique({
+      where: { id },
+      include: { versions: { include: { acks: true }, orderBy: { version: "desc" } } },
+    }),
   ]);
 
   if (!policy) {
@@ -37,7 +40,7 @@ export default async function LeadershipPolicyPage(props: { params: Promise<{ id
       </PageTitle>
       <Link
         href="/coach/leadership/policies"
-        className="text-sm text-gold"
+        className="text-sm text-accent"
       >
         ← All policies
       </Link>
@@ -79,7 +82,7 @@ export default async function LeadershipPolicyPage(props: { params: Promise<{ id
         </Panel>
         <Panel title={current ? `Acknowledgments for v${current.version}` : "Acknowledgments"}>
           {!current ? (
-            <p className="text-sm text-slate">Publish a version first.</p>
+            <p className="text-sm text-muted">Publish a version first.</p>
           ) : (
             <ul className="space-y-2 text-sm">
               {coaches.map((coach) => {
@@ -90,14 +93,14 @@ export default async function LeadershipPolicyPage(props: { params: Promise<{ id
                     key={coach.id}
                     className="flex justify-between gap-3"
                   >
-                    <span className="text-cream">{coachName(coach)}</span>
-                    <span className={ack ? "text-emerald-300" : "text-gold"}>
+                    <span className="text-navy">{coachName(coach)}</span>
+                    <span className={ack ? "text-emerald-700" : "text-accent"}>
                       {ack ? formatDateTime(ack.acknowledgedAt, ctx.timezone) : "Outstanding"}
                     </span>
                   </li>
                 );
               })}
-              {coaches.length === 0 && <li className="text-slate">No active coaches.</li>}
+              {coaches.length === 0 && <li className="text-muted">No active coaches.</li>}
             </ul>
           )}
         </Panel>
@@ -123,11 +126,12 @@ export default async function LeadershipPolicyPage(props: { params: Promise<{ id
         </ActionForm>
       </Panel>
       <Panel title="Version history">
-        <ul className="space-y-2 text-sm text-slate">
+        <ul className="space-y-2 text-sm text-muted">
           {policy.versions.map((version) => (
             <li key={version.id}>
-              <span className="text-cream">v{version.version}</span> · {formatDateTime(version.publishedAt, ctx.timezone)} by{" "}
-              {names.get(version.createdById) ?? "—"} · {version.acks.length} acknowledgment{version.acks.length === 1 ? "" : "s"}
+              <span className="text-navy">v{version.version}</span> ·{" "}
+              {formatDateTime(version.publishedAt, ctx.timezone)} by {names.get(version.createdById) ?? "—"} ·{" "}
+              {version.acks.length} acknowledgment{version.acks.length === 1 ? "" : "s"}
             </li>
           ))}
           {policy.versions.length === 0 && <li>No versions yet.</li>}

@@ -7,7 +7,7 @@ type Base = {
 };
 
 function Hint({ text }: { text?: string }) {
-  return text ? <span className="mt-1 block text-xs text-slate">{text}</span> : null;
+  return text ? <span className="mt-1 block text-xs text-muted">{text}</span> : null;
 }
 
 export function Field({
@@ -33,7 +33,7 @@ export function Field({
     <label className={`block ${className ?? ""}`}>
       <span className="field-label">
         {label}
-        {required && <span className="text-gold"> *</span>}
+        {required && <span className="text-accent"> *</span>}
       </span>
       <input
         name={name}
@@ -62,7 +62,7 @@ export function TextArea({
     <label className={`block ${className ?? ""}`}>
       <span className="field-label">
         {label}
-        {required && <span className="text-gold"> *</span>}
+        {required && <span className="text-accent"> *</span>}
       </span>
       <textarea
         name={name}
@@ -95,7 +95,7 @@ export function Select({
     <label className={`block ${className ?? ""}`}>
       <span className="field-label">
         {label}
-        {required && <span className="text-gold"> *</span>}
+        {required && <span className="text-accent"> *</span>}
       </span>
       <select
         name={name}
@@ -135,13 +135,13 @@ export function Checkbox({
   value?: string;
 }) {
   return (
-    <label className="flex items-start gap-3 text-sm text-cream">
+    <label className="flex items-start gap-3 text-sm text-navy">
       <input
         type="checkbox"
         name={name}
         value={value}
         defaultChecked={defaultChecked}
-        className="mt-0.5 h-4 w-4 accent-[#d4af6b]"
+        className="mt-0.5 h-4 w-4 accent-[#1e2a38]"
       />
       <span>{label}</span>
     </label>

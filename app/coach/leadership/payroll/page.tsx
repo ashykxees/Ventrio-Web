@@ -1,4 +1,11 @@
-import { assignProject, createAdjustment, createProject, reviewSubmission, setPayrollStatus, setProjectStatus } from "@/app/actions/leadership";
+import {
+  assignProject,
+  createAdjustment,
+  createProject,
+  reviewSubmission,
+  setPayrollStatus,
+  setProjectStatus,
+} from "@/app/actions/leadership";
 import { ActionForm } from "@/components/coach/ActionForm";
 import { Field, Hidden, Select, TextArea } from "@/components/coach/fields";
 import { FilterPills } from "@/components/ui";
@@ -13,7 +20,9 @@ import { prisma } from "@/lib/prisma";
 
 export const metadata = { title: "Payroll Management" };
 
-export default async function LeadershipPayrollPage(props: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+export default async function LeadershipPayrollPage(props: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   const sp = await props.searchParams;
   const ctx = await requireLeadership();
   const tz = ctx.timezone;
@@ -27,12 +36,18 @@ export default async function LeadershipPayrollPage(props: { searchParams: Promi
     }),
     prisma.projectSubmission.findMany({
       where: { status: { in: ["SUBMITTED", "UNDER_REVIEW", "REVISION"] } },
-      include: { assignment: { include: { project: true } }, coach: { include: { user: { include: { profile: true } } } } },
+      include: {
+        assignment: { include: { project: true } },
+        coach: { include: { user: { include: { profile: true } } } },
+      },
       orderBy: { createdAt: "asc" },
     }),
     prisma.payrollRecord.findMany({
       where: status ? { status } : {},
-      include: { coach: { include: { user: { include: { profile: true } } } }, assignment: { include: { project: true } } },
+      include: {
+        coach: { include: { user: { include: { profile: true } } } },
+        assignment: { include: { project: true } },
+      },
       orderBy: { approvedAt: "desc" },
       take: 200,
     }),
@@ -75,7 +90,7 @@ export default async function LeadershipPayrollPage(props: { searchParams: Promi
                 className="rounded-lg border border-line p-4"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="text-sm font-medium text-cream">
+                  <p className="text-sm font-medium text-navy">
                     {submission.assignment.project.title} · {coachName(submission.coach)}
                   </p>
                   <StatusBadge
@@ -83,18 +98,19 @@ export default async function LeadershipPayrollPage(props: { searchParams: Promi
                     options={WORK_STATUSES}
                   />
                 </div>
-                <p className="mt-1 text-xs text-slate">
-                  Agreed {formatMoney(submission.assignment.amountCents, submission.assignment.currency)} · Completed{" "}
-                  {formatDate(submission.completedAt, "UTC")} · Submitted {formatDate(submission.updatedAt, tz)}
+                <p className="mt-1 text-xs text-muted">
+                  Agreed {formatMoney(submission.assignment.amountCents, submission.assignment.currency)} ·
+                  Completed {formatDate(submission.completedAt, "UTC")} · Submitted{" "}
+                  {formatDate(submission.updatedAt, tz)}
                 </p>
-                <p className="mt-2 text-sm whitespace-pre-line text-slate">{submission.description}</p>
+                <p className="mt-2 text-sm whitespace-pre-line text-muted">{submission.description}</p>
                 <div className="mt-2 text-sm">
                   <LinkList text={submission.links} />
                 </div>
-                {submission.notes && <p className="mt-2 text-sm text-slate">Notes: {submission.notes}</p>}
+                {submission.notes && <p className="mt-2 text-sm text-muted">Notes: {submission.notes}</p>}
                 {submission.status !== "REVISION" && (
                   <details className="mt-3">
-                    <summary className="cursor-pointer text-sm text-gold">Review</summary>
+                    <summary className="cursor-pointer text-sm text-accent">Review</summary>
                     <div className="mt-3">
                       <ActionForm
                         action={reviewSubmission}
@@ -108,10 +124,12 @@ export default async function LeadershipPayrollPage(props: { searchParams: Promi
                           <Select
                             label="Decision"
                             name="status"
-                            options={(SUBMISSION_LEADERSHIP_TRANSITIONS[submission.status] ?? []).map((value) => ({
-                              value,
-                              label: labelFor(WORK_STATUSES, value),
-                            }))}
+                            options={(SUBMISSION_LEADERSHIP_TRANSITIONS[submission.status] ?? []).map(
+                              (value) => ({
+                                value,
+                                label: labelFor(WORK_STATUSES, value),
+                              }),
+                            )}
                           />
                           <Field
                             label="Confirmed amount (if approving)"
@@ -162,13 +180,15 @@ export default async function LeadershipPayrollPage(props: { searchParams: Promi
                 className="flex flex-col gap-3 py-3 lg:flex-row lg:items-center lg:justify-between"
               >
                 <div>
-                  <p className="text-sm text-cream">
+                  <p className="text-sm text-navy">
                     {coachName(record.coach)} · {formatMoney(record.amountCents, record.currency)} ·{" "}
                     {record.assignment?.project.title ?? (record.isAdjustment ? "Adjustment" : "Payment")}
                   </p>
-                  <p className="text-xs text-slate">
-                    Period {record.period} · Approved {formatDate(record.approvedAt, tz)} by {names.get(record.approvedById) ?? "—"}
-                    {record.paidAt && ` · Paid ${formatDate(record.paidAt, tz)} by ${names.get(record.paidById ?? "") ?? "—"}`}
+                  <p className="text-xs text-muted">
+                    Period {record.period} · Approved {formatDate(record.approvedAt, tz)} by{" "}
+                    {names.get(record.approvedById) ?? "—"}
+                    {record.paidAt &&
+                      ` · Paid ${formatDate(record.paidAt, tz)} by ${names.get(record.paidById ?? "") ?? "—"}`}
                     {record.adminNotes && ` · ${record.adminNotes}`}
                   </p>
                 </div>
@@ -187,7 +207,12 @@ export default async function LeadershipPayrollPage(props: { searchParams: Promi
                           label: "Mark paid",
                           confirm: `Confirm ${formatMoney(record.amountCents, record.currency)} has actually been paid to ${coachName(record.coach)}?`,
                         },
-                        { value: "VOID", label: "Void", variant: "danger", confirm: "Void this record? Add a note first." },
+                        {
+                          value: "VOID",
+                          label: "Void",
+                          variant: "danger",
+                          confirm: "Void this record? Add a note first.",
+                        },
                       ]}
                     >
                       <Hidden
@@ -244,7 +269,9 @@ export default async function LeadershipPayrollPage(props: { searchParams: Promi
               <Select
                 label="Project"
                 name="projectId"
-                options={projects.filter((p) => p.status === "OPEN").map((p) => ({ value: p.id, label: p.title }))}
+                options={projects
+                  .filter((p) => p.status === "OPEN")
+                  .map((p) => ({ value: p.id, label: p.title }))}
               />
               <Select
                 label="Coach"
@@ -277,19 +304,25 @@ export default async function LeadershipPayrollPage(props: { searchParams: Promi
                 className="flex flex-col gap-2 py-3 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div>
-                  <p className="text-sm text-cream">
-                    {project.title} <span className="text-xs text-slate">{project.projectType}</span>
+                  <p className="text-sm text-navy">
+                    {project.title} <span className="text-xs text-muted">{project.projectType}</span>
                   </p>
-                  <p className="text-xs text-slate">
+                  <p className="text-xs text-muted">
                     {project.assignments.length === 0
                       ? "Not assigned"
-                      : project.assignments.map((a) => `${coachName(a.coach)} (${formatMoney(a.amountCents, a.currency)})`).join(", ")}
+                      : project.assignments
+                          .map((a) => `${coachName(a.coach)} (${formatMoney(a.amountCents, a.currency)})`)
+                          .join(", ")}
                   </p>
                 </div>
                 <ActionForm
                   action={setProjectStatus}
                   className=""
-                  intents={[project.status === "OPEN" ? { value: "CLOSED", label: "Close", variant: "outline" } : { value: "OPEN", label: "Reopen", variant: "outline" }]}
+                  intents={[
+                    project.status === "OPEN"
+                      ? { value: "CLOSED", label: "Close", variant: "outline" }
+                      : { value: "OPEN", label: "Reopen", variant: "outline" },
+                  ]}
                 >
                   <Hidden
                     name="id"
@@ -303,7 +336,9 @@ export default async function LeadershipPayrollPage(props: { searchParams: Promi
       </Panel>
 
       <Panel title="Record an adjustment">
-        <p className="mb-4 text-sm text-slate">For a legitimate correction not tied to a project submission. Requires a note and is logged.</p>
+        <p className="mb-4 text-sm text-muted">
+          For a legitimate correction not tied to a project submission. Requires a note and is logged.
+        </p>
         {coachOptions.length === 0 ? (
           <Empty>No active coaches.</Empty>
         ) : (

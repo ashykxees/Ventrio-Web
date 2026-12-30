@@ -9,17 +9,27 @@ import { prisma } from "@/lib/prisma";
 
 export const metadata = { title: "Reports & Analytics" };
 
-function Bar({ label, value, max, suffix = "" }: { label: string; value: number; max: number; suffix?: string }) {
+function Bar({
+  label,
+  value,
+  max,
+  suffix = "",
+}: {
+  label: string;
+  value: number;
+  max: number;
+  suffix?: string;
+}) {
   return (
     <div className="grid grid-cols-[8rem_1fr_3rem] items-center gap-3 text-xs">
-      <span className="truncate text-slate">{label}</span>
-      <span className="h-2 rounded-full bg-panel">
+      <span className="truncate text-muted">{label}</span>
+      <span className="h-2 rounded-full bg-sand">
         <span
-          className="block h-2 rounded-full bg-gold"
+          className="block h-2 rounded-full bg-marigold"
           style={{ width: `${max ? Math.round((value / max) * 100) : 0}%` }}
         />
       </span>
-      <span className="text-right text-cream">
+      <span className="text-right text-navy">
         {value}
         {suffix}
       </span>
@@ -29,22 +39,56 @@ function Bar({ label, value, max, suffix = "" }: { label: string; value: number;
 
 const pct = (part: number, whole: number) => (whole ? `${Math.round((part / whole) * 100)}%` : "—");
 
-export default async function LeadershipReportsPage(props: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+export default async function LeadershipReportsPage(props: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   const sp = await props.searchParams;
   const ctx = await requireLeadership();
   const range = parseRange(sp, 3);
   const inRange = { gte: range.from, lte: range.to };
-  const [config, coaches, sessions, requests, submissions, payroll, assignments, resources, policies, reviews] = await Promise.all([
+  const [
+    config,
+    coaches,
+    sessions,
+    requests,
+    submissions,
+    payroll,
+    assignments,
+    resources,
+    policies,
+    reviews,
+  ] = await Promise.all([
     getCoachConfig(),
     getActiveCoaches(),
-    prisma.coachSession.findMany({ where: { startAt: inRange }, select: { coachId: true, startAt: true, status: true, weekKey: true, timezone: true } }),
-    prisma.coachRequest.findMany({ where: { createdAt: inRange, status: { not: "DRAFT" } }, select: { status: true, createdAt: true, reviewedAt: true } }),
+    prisma.coachSession.findMany({
+      where: { startAt: inRange },
+      select: { coachId: true, startAt: true, status: true, weekKey: true, timezone: true },
+    }),
+    prisma.coachRequest.findMany({
+      where: { createdAt: inRange, status: { not: "DRAFT" } },
+      select: { status: true, createdAt: true, reviewedAt: true },
+    }),
     prisma.projectSubmission.findMany({ where: { createdAt: inRange }, select: { status: true } }),
-    prisma.payrollRecord.findMany({ where: { approvedAt: inRange, status: { not: "VOID" } }, select: { status: true, amountCents: true, paidAt: true } }),
-    prisma.taskAssignment.findMany({ where: { assignedAt: inRange }, include: { task: { select: { dueAt: true } } } }),
-    prisma.coachResource.findMany({ where: { updatedAt: inRange, status: { not: "DRAFT" } }, select: { status: true } }),
-    prisma.policy.findMany({ where: { status: "PUBLISHED", requiresAck: true, currentVersion: { gt: 0 } }, include: { versions: { include: { acks: true } } } }),
-    prisma.performanceReview.findMany({ where: { periodEnd: inRange }, select: { status: true, acknowledgedAt: true } }),
+    prisma.payrollRecord.findMany({
+      where: { approvedAt: inRange, status: { not: "VOID" } },
+      select: { status: true, amountCents: true, paidAt: true },
+    }),
+    prisma.taskAssignment.findMany({
+      where: { assignedAt: inRange },
+      include: { task: { select: { dueAt: true } } },
+    }),
+    prisma.coachResource.findMany({
+      where: { updatedAt: inRange, status: { not: "DRAFT" } },
+      select: { status: true },
+    }),
+    prisma.policy.findMany({
+      where: { status: "PUBLISHED", requiresAck: true, currentVersion: { gt: 0 } },
+      include: { versions: { include: { acks: true } } },
+    }),
+    prisma.performanceReview.findMany({
+      where: { periodEnd: inRange },
+      select: { status: true, acknowledgedAt: true },
+    }),
   ]);
   const currency = config.currency || "USD";
   const now = new Date();
@@ -65,7 +109,13 @@ export default async function LeadershipReportsPage(props: { searchParams: Promi
   const maxWeek = Math.max(0, ...weeks.values());
   const maxCoach = Math.max(0, ...perCoach.map((c) => c.sessions));
   const reviewed = requests.filter((r) => r.reviewedAt);
-  const avgHours = reviewed.length ? Math.round(reviewed.reduce((t, r) => t + (r.reviewedAt!.getTime() - r.createdAt.getTime()), 0) / reviewed.length / 3600000) : null;
+  const avgHours = reviewed.length
+    ? Math.round(
+        reviewed.reduce((t, r) => t + (r.reviewedAt!.getTime() - r.createdAt.getTime()), 0) /
+          reviewed.length /
+          3600000,
+      )
+    : null;
   const decided = submissions.filter((s) => ["APPROVED", "REJECTED"].includes(s.status));
   const coachIds = new Set(coaches.map((c) => c.userId));
   const ackNeeded = policies.length * coachIds.size;
@@ -180,7 +230,10 @@ export default async function LeadershipReportsPage(props: { searchParams: Promi
           )}
         </Panel>
       </div>
-      <p className="text-xs text-slate">Report generated for {ctx.profile.displayName}. Weekly compliance counts weeks in this range where at least one coach booked a weekly call.</p>
+      <p className="text-xs text-muted">
+        Report generated for {ctx.profile.displayName}. Weekly compliance counts weeks in this range where at
+        least one coach booked a weekly call.
+      </p>
     </>
   );
 }

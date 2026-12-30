@@ -35,43 +35,43 @@ export default async function AdminApplicationPage(props: PageProps<"/admin/appl
         <div>
           <Link
             href="/admin/applications"
-            className="text-sm text-slate hover:text-gold"
+            className="text-sm text-muted hover:text-accent"
           >
             ← Applications
           </Link>
           <div className="mt-3 flex flex-wrap items-center gap-3">
-            <h1 className="font-display text-xl font-semibold text-cream">@{application.discordUsername}</h1>
+            <h1 className="font-display text-xl font-semibold text-navy">@{application.discordUsername}</h1>
             <Badge tone={APPLICATION_TONE[application.status]}>
               {labelFor(APPLICATION_STATUSES, application.status)}
             </Badge>
           </div>
           <dl className="mt-4 grid gap-2 text-sm sm:grid-cols-2">
             <div>
-              <dt className="text-xs tracking-wide text-slate uppercase">Team</dt>
-              <dd className="text-cream">{labelFor(CAREER_TRACKS, application.track)}</dd>
+              <dt className="text-xs text-muted">Team</dt>
+              <dd className="text-navy">{labelFor(CAREER_TRACKS, application.track)}</dd>
             </div>
             <div>
-              <dt className="text-xs tracking-wide text-slate uppercase">Position</dt>
-              <dd className="text-cream">{labelFor(APPLICATION_POSITIONS, application.position)}</dd>
+              <dt className="text-xs text-muted">Position</dt>
+              <dd className="text-navy">{labelFor(APPLICATION_POSITIONS, application.position)}</dd>
             </div>
             <div>
-              <dt className="text-xs tracking-wide text-slate uppercase">Email</dt>
+              <dt className="text-xs text-muted">Email</dt>
               <dd>
                 <a
                   href={`mailto:${application.email}`}
-                  className="text-gold hover:text-gold-soft"
+                  className="text-accent hover:text-navy"
                 >
                   {application.email}
                 </a>
               </dd>
             </div>
             <div>
-              <dt className="text-xs tracking-wide text-slate uppercase">Discord user ID</dt>
-              <dd className="font-mono text-cream">{application.discordId}</dd>
+              <dt className="text-xs text-muted">Discord user ID</dt>
+              <dd className="text-navy">{application.discordId}</dd>
             </div>
             <div>
-              <dt className="text-xs tracking-wide text-slate uppercase">Submitted</dt>
-              <dd className="text-cream">{application.createdAt.toLocaleString("en-US")}</dd>
+              <dt className="text-xs text-muted">Submitted</dt>
+              <dd className="text-navy">{application.createdAt.toLocaleString("en-US")}</dd>
             </div>
           </dl>
         </div>
@@ -82,13 +82,13 @@ export default async function AdminApplicationPage(props: PageProps<"/admin/appl
               key={answer.label}
               className="card p-5"
             >
-              <dt className="text-sm font-medium text-cream">{answer.label}</dt>
-              <dd className="mt-2 text-sm leading-relaxed whitespace-pre-line text-slate">{answer.value}</dd>
+              <dt className="text-sm font-medium text-navy">{answer.label}</dt>
+              <dd className="mt-2 text-sm leading-relaxed whitespace-pre-line text-muted">{answer.value}</dd>
             </div>
           ))}
           {application.links && (
             <div className="card p-5">
-              <dt className="text-sm font-medium text-cream">Links</dt>
+              <dt className="text-sm font-medium text-navy">Links</dt>
               <dd className="mt-2 space-y-1 text-sm">
                 {application.links
                   .split(/\s+/)
@@ -99,7 +99,7 @@ export default async function AdminApplicationPage(props: PageProps<"/admin/appl
                       href={link}
                       target="_blank"
                       rel="noopener noreferrer nofollow"
-                      className="block break-all text-gold hover:text-gold-soft"
+                      className="block break-all text-accent hover:text-navy"
                     >
                       {link}
                     </a>
@@ -111,15 +111,15 @@ export default async function AdminApplicationPage(props: PageProps<"/admin/appl
       </div>
 
       <aside className="card h-fit space-y-4 p-6 lg:sticky lg:top-24">
-        <h2 className="font-display text-base font-semibold text-cream">Review</h2>
-        <p className="text-xs leading-relaxed text-slate">
-          Setting the status to <span className="text-cream">Interview</span> shows the applicant a button to
+        <h2 className="font-display text-base font-semibold text-navy">Review</h2>
+        <p className="text-xs leading-relaxed text-muted">
+          Setting the status to <span className="text-navy">Interview</span> shows the applicant a button to
           book through{" "}
           <a
             href={getCalendlyUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-gold hover:text-gold-soft"
+            className="text-accent hover:text-navy"
           >
             Calendly
           </a>{" "}

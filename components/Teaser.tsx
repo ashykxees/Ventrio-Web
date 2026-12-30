@@ -13,26 +13,16 @@ export function Teaser({ member }: { member: CurrentMember | null }) {
   const profile = member?.profile;
 
   return (
-    <section className="relative flex min-h-[calc(100vh-4.5rem)] items-center overflow-hidden">
-      <VMark className="pointer-events-none absolute -right-24 -bottom-24 h-auto w-[34rem] text-gold opacity-[0.04]" />
-
-      <div className="container-page relative flex flex-col items-center py-20 text-center">
-        <VMark className="h-auto w-24 text-gold sm:w-28" />
-        <p className="mt-8 font-display text-2xl font-semibold tracking-[0.5em] text-cream sm:text-3xl">
-          VENTRIO
-        </p>
-        <p className="mt-4 font-display text-[0.65rem] font-medium tracking-[0.36em] text-gold uppercase">
-          Ideas / Business / Faith / Impact
-        </p>
-
-        <p className="eyebrow mt-16">Coming soon</p>
-        <h1 className="display mt-5 text-3xl tracking-[0.18em] text-cream sm:text-5xl">
-          Build Better Together.
+    <section className="flex min-h-[calc(100vh-4.5rem)] items-center">
+      <div className="container-page flex flex-col items-center py-20 text-center">
+        <VMark className="h-auto w-16 text-gold" />
+        <p className="eyebrow mt-10">Coming soon</p>
+        <h1 className="display mt-4 max-w-3xl text-5xl text-navy sm:text-6xl">
+          You&apos;re young. Build it anyway.
         </h1>
-        <span className="gold-rule mx-auto mt-8" />
-        <p className="mt-8 max-w-xl leading-relaxed text-slate sm:text-lg">
-          A community for young entrepreneurs ages 13–19 to learn business, build ideas, compete, connect, and
-          grow in faith. We&apos;re getting ready to launch.
+        <p className="mt-6 max-w-xl text-xl leading-relaxed text-muted">
+          Ventrio is where young entrepreneurs learn business, test ideas, compete and grow in faith,
+          together. We&apos;re getting ready to launch.
         </p>
 
         <div className="mt-12 w-full max-w-md">
@@ -45,15 +35,15 @@ export function Teaser({ member }: { member: CurrentMember | null }) {
                   size={52}
                 />
                 <div>
-                  <p className="flex items-center gap-2 font-display font-semibold text-cream">
-                    <Check className="h-4 w-4 text-gold" />
+                  <p className="flex items-center gap-2 font-display font-semibold text-navy">
+                    <Check className="h-4 w-4 text-accent" />
                     You&apos;re on the list
                   </p>
-                  <p className="text-sm text-slate">Signed in as @{profile.discordUsername}</p>
+                  <p className="text-sm text-muted">Signed in as @{profile.discordUsername}</p>
                 </div>
               </div>
 
-              <p className="mt-6 text-sm leading-relaxed text-slate">
+              <p className="mt-6 text-sm leading-relaxed text-muted">
                 {profile.joinedGuildAt
                   ? "You've been added to the Ventrio Discord server."
                   : "Join the Ventrio Discord server so you don't miss anything."}{" "}
@@ -76,13 +66,13 @@ export function Teaser({ member }: { member: CurrentMember | null }) {
               <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5">
                 <form action={setLaunchNotify.bind(null, !profile.notifyOnLaunch)}>
                   <SubmitButton
-                    className="text-xs text-slate underline-offset-4 hover:text-cream hover:underline"
+                    className="text-xs text-muted underline-offset-4 hover:text-navy hover:underline"
                     pendingLabel="Saving…"
                   >
                     {profile.notifyOnLaunch ? "Don't DM me at launch" : "DM me when Ventrio launches"}
                   </SubmitButton>
                 </form>
-                <SignOutButton className="text-xs text-slate underline-offset-4 hover:text-cream hover:underline" />
+                <SignOutButton className="text-xs text-muted underline-offset-4 hover:text-navy hover:underline" />
               </div>
             </div>
           ) : (
@@ -94,7 +84,7 @@ export function Teaser({ member }: { member: CurrentMember | null }) {
                   label="Sign in with Discord"
                 />
               ) : (
-                <p className="text-sm text-slate">Sign-in opens soon.</p>
+                <p className="text-sm text-muted">Sign-in opens soon.</p>
               )}
               <a
                 href={invite}
@@ -104,12 +94,12 @@ export function Teaser({ member }: { member: CurrentMember | null }) {
               >
                 Join the Discord server
               </a>
-              <p className="mt-3 text-xs leading-relaxed text-slate">
+              <p className="mt-3 text-xs leading-relaxed text-muted">
                 Signing in adds you to the Ventrio Discord server, and we&apos;ll DM you when the website
                 launches. We only see your Discord username and avatar.{" "}
                 <Link
                   href="/privacy"
-                  className="text-cream hover:text-gold"
+                  className="text-navy hover:text-accent"
                 >
                   Privacy
                 </Link>
@@ -125,7 +115,7 @@ export function Teaser({ member }: { member: CurrentMember | null }) {
 export function TeaserFooter() {
   return (
     <footer className="border-t border-line">
-      <div className="container-page flex flex-col items-center justify-between gap-3 py-6 text-xs text-slate sm:flex-row">
+      <div className="container-page flex flex-col items-center justify-between gap-3 py-6 text-xs text-muted sm:flex-row">
         <p>© {new Date().getFullYear()} Ventrio</p>
         <nav
           className="flex gap-5"
@@ -133,19 +123,19 @@ export function TeaserFooter() {
         >
           <Link
             href="/privacy"
-            className="hover:text-cream"
+            className="hover:text-navy"
           >
             Privacy
           </Link>
           <Link
             href="/terms"
-            className="hover:text-cream"
+            className="hover:text-navy"
           >
             Terms
           </Link>
           <Link
             href="/contact"
-            className="hover:text-cream"
+            className="hover:text-navy"
           >
             Contact
           </Link>

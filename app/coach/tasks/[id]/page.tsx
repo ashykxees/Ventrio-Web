@@ -17,7 +17,9 @@ export default async function CoachTaskPage(props: { params: Promise<{ id: strin
   const ctx = await requireCoach();
   const assignment = await prisma.taskAssignment.findFirst({
     where: { id, coachId: ctx.coach.id },
-    include: { task: { include: { comments: { where: { coachId: ctx.coach.id }, orderBy: { createdAt: "asc" } } } } },
+    include: {
+      task: { include: { comments: { where: { coachId: ctx.coach.id }, orderBy: { createdAt: "asc" } } } },
+    },
   });
 
   if (!assignment) {
@@ -42,12 +44,16 @@ export default async function CoachTaskPage(props: { params: Promise<{ id: strin
       </PageTitle>
       <Link
         href="/coach/tasks"
-        className="text-sm text-gold"
+        className="text-sm text-accent"
       >
         ← All tasks
       </Link>
       <Panel>
-        {task.description ? <TextBlock text={task.description} /> : <p className="text-sm text-slate">No description.</p>}
+        {task.description ? (
+          <TextBlock text={task.description} />
+        ) : (
+          <p className="text-sm text-muted">No description.</p>
+        )}
         <dl className="mt-6 grid gap-4 sm:grid-cols-2">
           <Detail label="Reference links">
             <LinkList text={task.links} />
@@ -55,7 +61,7 @@ export default async function CoachTaskPage(props: { params: Promise<{ id: strin
           <Detail label="Your submission">{assignment.submission}</Detail>
         </dl>
         {checklist.length > 0 && (
-          <ul className="mt-6 list-inside list-disc space-y-1 text-sm text-slate">
+          <ul className="mt-6 list-inside list-disc space-y-1 text-sm text-muted">
             {checklist.map((item) => (
               <li key={item}>{item}</li>
             ))}
@@ -73,7 +79,10 @@ export default async function CoachTaskPage(props: { params: Promise<{ id: strin
             <Select
               label="Status"
               name="status"
-              options={[assignment.status, ...nextStatuses].map((value) => ({ value, label: labelFor(TASK_STATUSES, value) }))}
+              options={[assignment.status, ...nextStatuses].map((value) => ({
+                value,
+                label: labelFor(TASK_STATUSES, value),
+              }))}
               defaultValue={assignment.status}
             />
             <TextArea
@@ -94,7 +103,7 @@ export default async function CoachTaskPage(props: { params: Promise<{ id: strin
 
       <Panel title="Comments">
         {task.comments.length === 0 ? (
-          <p className="text-sm text-slate">No comments yet.</p>
+          <p className="text-sm text-muted">No comments yet.</p>
         ) : (
           <ul className="space-y-3">
             {task.comments.map((comment) => (
@@ -102,10 +111,11 @@ export default async function CoachTaskPage(props: { params: Promise<{ id: strin
                 key={comment.id}
                 className="text-sm"
               >
-                <p className="text-xs text-slate">
-                  {names.get(comment.authorId) ?? "Ventrio"} · {formatDateTime(comment.createdAt, ctx.timezone)}
+                <p className="text-xs text-muted">
+                  {names.get(comment.authorId) ?? "Ventrio"} ·{" "}
+                  {formatDateTime(comment.createdAt, ctx.timezone)}
                 </p>
-                <p className="mt-1 whitespace-pre-line text-cream">{comment.comment}</p>
+                <p className="mt-1 whitespace-pre-line text-navy">{comment.comment}</p>
               </li>
             ))}
           </ul>

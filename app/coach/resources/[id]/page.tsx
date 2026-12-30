@@ -43,7 +43,7 @@ export default async function CoachResourcePage(props: { params: Promise<{ id: s
       </PageTitle>
       <Link
         href="/coach/resources"
-        className="text-sm text-gold"
+        className="text-sm text-accent"
       >
         ← Lessons & Resources
       </Link>

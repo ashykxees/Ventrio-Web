@@ -101,12 +101,12 @@ export default async function CoachingProfilePage() {
           aria-label="Coaching preview"
           className="card h-fit p-5"
         >
-          <p className="inline-flex items-center gap-1.5 rounded-full border border-gold/50 bg-gold/10 px-3 py-1 font-display text-[0.6rem] font-semibold tracking-[0.18em] text-gold uppercase">
+          <p className="inline-flex items-center gap-1.5 rounded-full border border-marigold/50 bg-marigold/10 px-3 py-1 font-display text-xs font-semibold text-accent">
             <BadgeCheck className="h-3.5 w-3.5" />
             {coach.coachRole || "Ventrio Coach"}
           </p>
-          <p className="mt-3 font-display text-base font-semibold text-cream">{profile.displayName}</p>
-          {coach.headline && <p className="mt-1 text-sm text-slate">{coach.headline}</p>}
+          <p className="mt-3 font-display text-base font-semibold text-navy">{profile.displayName}</p>
+          {coach.headline && <p className="mt-1 text-sm text-muted">{coach.headline}</p>}
           {expertise.length > 0 && (
             <div className="mt-4 flex flex-wrap gap-1.5">
               {expertise.map((tag) => (
@@ -126,7 +126,7 @@ export default async function CoachingProfilePage() {
               ))}
             </div>
           )}
-          <p className="mt-5 border-t border-line pt-3 text-xs text-slate">
+          <p className="mt-5 border-t border-line pt-3 text-xs text-muted">
             {!profile.isPublic
               ? "Your profile is private, so nobody sees this yet."
               : coach.showCoachingOnProfile

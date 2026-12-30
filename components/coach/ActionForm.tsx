@@ -83,7 +83,7 @@ export function ActionForm({
         ))}
         {state && !isPending && (
           <p
-            className={`text-sm ${state.ok ? "text-emerald-300" : "text-red-300"}`}
+            className={`text-sm ${state.ok ? "text-emerald-700" : "text-red-700"}`}
             role={state.ok ? "status" : "alert"}
           >
             {state.message}

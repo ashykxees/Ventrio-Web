@@ -10,7 +10,9 @@ export const metadata = { title: "Tasks" };
 
 const PRIORITY_ORDER = ["URGENT", "HIGH", "NORMAL", "LOW"];
 
-export default async function CoachTasksPage(props: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+export default async function CoachTasksPage(props: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   const searchParams = await props.searchParams;
   const ctx = await requireCoach();
   const sort = typeof searchParams.sort === "string" ? searchParams.sort : "";
@@ -38,7 +40,10 @@ export default async function CoachTasksPage(props: { searchParams: Promise<Reco
   const renderList = (items: typeof assignments) => (
     <List>
       {items.map((assignment) => {
-        const overdue = assignment.task.dueAt && assignment.task.dueAt < now && !["COMPLETED", "CANCELLED"].includes(assignment.status);
+        const overdue =
+          assignment.task.dueAt &&
+          assignment.task.dueAt < now &&
+          !["COMPLETED", "CANCELLED"].includes(assignment.status);
 
         return (
           <Row
@@ -46,10 +51,12 @@ export default async function CoachTasksPage(props: { searchParams: Promise<Reco
             href={`/coach/tasks/${assignment.id}`}
           >
             <div>
-              <p className="text-sm text-cream">{assignment.task.title}</p>
-              <p className={`text-xs ${overdue ? "text-red-300" : "text-slate"}`}>
+              <p className="text-sm text-navy">{assignment.task.title}</p>
+              <p className={`text-xs ${overdue ? "text-red-700" : "text-muted"}`}>
                 {labelFor(TASK_PRIORITIES, assignment.task.priority)} priority ·{" "}
-                {assignment.task.dueAt ? `${overdue ? "Overdue · " : "Due "}${formatDateTime(assignment.task.dueAt, ctx.timezone)}` : "No deadline"}
+                {assignment.task.dueAt
+                  ? `${overdue ? "Overdue · " : "Due "}${formatDateTime(assignment.task.dueAt, ctx.timezone)}`
+                  : "No deadline"}
               </p>
             </div>
             <StatusBadge
@@ -81,7 +88,9 @@ export default async function CoachTasksPage(props: { searchParams: Promise<Reco
         searchParams={{ sort: sort || undefined }}
       />
       <Panel title="Open">{open.length === 0 ? <Empty>No open tasks.</Empty> : renderList(open)}</Panel>
-      <Panel title="Completed & cancelled">{done.length === 0 ? <Empty>Nothing yet.</Empty> : renderList(done)}</Panel>
+      <Panel title="Completed & cancelled">
+        {done.length === 0 ? <Empty>Nothing yet.</Empty> : renderList(done)}
+      </Panel>
     </>
   );
 }

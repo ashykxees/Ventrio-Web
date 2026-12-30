@@ -17,7 +17,7 @@ export function AdminListHeader({
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="font-display text-xl font-semibold text-cream">{title}</h1>
+        <h1 className="font-display text-xl font-semibold text-navy">{title}</h1>
         {newHref && (
           <Link
             href={newHref}
@@ -43,13 +43,13 @@ export function AdminTable({
   empty: boolean;
 }) {
   if (empty) {
-    return <p className="card px-6 py-12 text-center text-sm text-slate">Nothing here yet.</p>;
+    return <p className="card px-6 py-12 text-center text-sm text-muted">Nothing here yet.</p>;
   }
 
   return (
     <div className="card overflow-x-auto">
       <table className="w-full min-w-[40rem] text-left text-sm">
-        <thead className="border-b border-line text-xs tracking-wide text-slate uppercase">
+        <thead className="border-b border-line text-xs text-muted">
           <tr>
             {headers.map((header) => (
               <th
@@ -68,4 +68,4 @@ export function AdminTable({
   );
 }
 
-export const cell = "px-4 py-3 align-top text-slate";
+export const cell = "px-4 py-3 align-top text-muted";

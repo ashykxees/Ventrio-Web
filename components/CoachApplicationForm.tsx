@@ -21,7 +21,7 @@ function FieldError({ name, error }: { name: string; error?: string }) {
   return (
     <p
       id={`${name}-error`}
-      className="mt-1.5 text-sm text-red-300"
+      className="mt-1.5 text-sm text-red-700"
     >
       {error}
     </p>
@@ -46,12 +46,12 @@ function Question({
         className="field-label leading-relaxed"
       >
         {question.label}
-        {question.required && <span className="text-gold"> *</span>}
+        {question.required && <span className="text-accent"> *</span>}
       </label>
       {question.hint && (
         <p
           id={hintId}
-          className="mb-2 text-xs text-slate"
+          className="mb-2 text-xs text-muted"
         >
           {question.hint}
         </p>
@@ -139,8 +139,8 @@ export function CoachApplicationForm({ track, discordUsername, action }: Props) 
             key={item.title}
             aria-current={index === step ? "step" : undefined}
           >
-            <span className={`block h-1 rounded-full ${index <= step ? "bg-gold" : "bg-line-strong"}`} />
-            <span className={`mt-2 block text-xs ${index === step ? "text-cream" : "text-slate"}`}>
+            <span className={`block h-1 rounded-full ${index <= step ? "bg-marigold" : "bg-line-strong"}`} />
+            <span className={`mt-2 block text-xs ${index === step ? "text-navy" : "text-muted"}`}>
               <span className="hidden sm:inline">
                 {index + 1}. {item.title}
               </span>
@@ -156,7 +156,7 @@ export function CoachApplicationForm({ track, discordUsername, action }: Props) 
         }}
         className={`space-y-6 ${step === 0 ? "" : "hidden"}`}
       >
-        <legend className="font-display text-lg font-semibold text-cream">Applicant information</legend>
+        <legend className="font-display text-lg font-semibold text-navy">Applicant information</legend>
 
         <div>
           <label
@@ -175,7 +175,7 @@ export function CoachApplicationForm({ track, discordUsername, action }: Props) 
           />
           <p
             id="discordUsername-hint"
-            className="mt-1.5 text-xs text-slate"
+            className="mt-1.5 text-xs text-muted"
           >
             From your Discord sign-in. This can&apos;t be edited.
           </p>
@@ -186,7 +186,7 @@ export function CoachApplicationForm({ track, discordUsername, action }: Props) 
             htmlFor="email"
             className="field-label"
           >
-            Email Address <span className="text-gold">*</span>
+            Email Address <span className="text-accent">*</span>
           </label>
           <input
             id="email"
@@ -208,7 +208,7 @@ export function CoachApplicationForm({ track, discordUsername, action }: Props) 
           ) : (
             <p
               id="email-hint"
-              className="mt-1.5 text-xs text-slate"
+              className="mt-1.5 text-xs text-muted"
             >
               We&apos;ll only use this for recruitment-related communication.
             </p>
@@ -218,7 +218,7 @@ export function CoachApplicationForm({ track, discordUsername, action }: Props) 
         {form.positions.length === 1 ? (
           <div>
             <p className="field-label">Position</p>
-            <p className="rounded-lg border border-gold bg-gold/5 px-4 py-3 text-sm text-cream">
+            <p className="rounded-lg border border-marigold bg-marigold/5 px-4 py-3 text-sm text-navy">
               {form.positions[0].label}
             </p>
             <input
@@ -237,13 +237,13 @@ export function CoachApplicationForm({ track, discordUsername, action }: Props) 
               id="position-label"
               className="field-label"
             >
-              Which position are you applying for? <span className="text-gold">*</span>
+              Which position are you applying for? <span className="text-accent">*</span>
             </p>
             <div className="grid gap-3 sm:grid-cols-3">
               {form.positions.map((position) => (
                 <label
                   key={position.value}
-                  className="flex cursor-pointer items-center gap-3 rounded-lg border border-line-strong px-4 py-3 text-sm text-cream transition-colors has-[:checked]:border-gold has-[:checked]:bg-gold/5 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-gold"
+                  className="flex cursor-pointer items-center gap-3 rounded-lg border border-line-strong px-4 py-3 text-sm text-navy transition-colors has-[:checked]:border-marigold has-[:checked]:bg-marigold/5 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-navy"
                 >
                   <input
                     type="radio"
@@ -251,7 +251,7 @@ export function CoachApplicationForm({ track, discordUsername, action }: Props) 
                     value={position.value}
                     defaultChecked={values.position === position.value}
                     required
-                    className="h-4 w-4 accent-[#d4af6b]"
+                    className="h-4 w-4 accent-[#1e2a38]"
                   />
                   {position.label}
                 </label>
@@ -271,7 +271,7 @@ export function CoachApplicationForm({ track, discordUsername, action }: Props) 
         }}
         className={`space-y-6 ${step === 1 ? "" : "hidden"}`}
       >
-        <legend className="font-display text-lg font-semibold text-cream">Experience & skills</legend>
+        <legend className="font-display text-lg font-semibold text-navy">Experience & skills</legend>
         {form.experience.map((question) => (
           <Question
             key={question.name}
@@ -288,7 +288,7 @@ export function CoachApplicationForm({ track, discordUsername, action }: Props) 
         }}
         className={`space-y-6 ${step === 2 ? "" : "hidden"}`}
       >
-        <legend className="font-display text-lg font-semibold text-cream">{form.secondStepTitle}</legend>
+        <legend className="font-display text-lg font-semibold text-navy">{form.secondStepTitle}</legend>
         {form.secondStep.map((question) => (
           <Question
             key={question.name}
@@ -325,13 +325,13 @@ export function CoachApplicationForm({ track, discordUsername, action }: Props) 
         <div className="space-y-3 border-t border-line pt-6">
           {form.agreements.map((agreement) => (
             <div key={agreement.name}>
-              <label className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-cream">
+              <label className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-navy">
                 <input
                   type="checkbox"
                   name={agreement.name}
                   defaultChecked={values[agreement.name] === "on"}
                   required
-                  className="mt-1 h-4 w-4 shrink-0 accent-[#d4af6b]"
+                  className="mt-1 h-4 w-4 shrink-0 accent-[#1e2a38]"
                   aria-invalid={errors[agreement.name] ? true : undefined}
                 />
                 {agreement.label}

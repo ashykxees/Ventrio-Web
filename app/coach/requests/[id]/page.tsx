@@ -58,14 +58,16 @@ export default async function CoachRequestPage(props: { params: Promise<{ id: st
       </PageTitle>
       <Link
         href="/coach/requests"
-        className="text-sm text-gold"
+        className="text-sm text-accent"
       >
         ← All requests
       </Link>
       {request.feedback && <Notice title="Feedback from leadership">{request.feedback}</Notice>}
 
       {editable ? (
-        <Panel title={request.status === "MORE_INFO" ? "Add the requested information and resubmit" : "Edit draft"}>
+        <Panel
+          title={request.status === "MORE_INFO" ? "Add the requested information and resubmit" : "Edit draft"}
+        >
           <RequestForm
             categories={config.requestCategories}
             request={request}
@@ -79,7 +81,9 @@ export default async function CoachRequestPage(props: { params: Promise<{ id: st
             <Detail label="Attachments">
               <LinkList text={request.links} />
             </Detail>
-            <Detail label="Reviewed">{request.reviewedAt ? formatDateTime(request.reviewedAt, ctx.timezone) : "Not yet"}</Detail>
+            <Detail label="Reviewed">
+              {request.reviewedAt ? formatDateTime(request.reviewedAt, ctx.timezone) : "Not yet"}
+            </Detail>
           </dl>
         </Panel>
       )}
@@ -87,7 +91,14 @@ export default async function CoachRequestPage(props: { params: Promise<{ id: st
       {canTransition(REQUEST_COACH_TRANSITIONS, request.status, "WITHDRAWN") && (
         <ActionForm
           action={withdrawRequest}
-          intents={[{ value: "withdraw", label: "Withdraw request", variant: "danger", confirm: "Withdraw this request?" }]}
+          intents={[
+            {
+              value: "withdraw",
+              label: "Withdraw request",
+              variant: "danger",
+              confirm: "Withdraw this request?",
+            },
+          ]}
         >
           <Hidden
             name="id"
@@ -101,10 +112,10 @@ export default async function CoachRequestPage(props: { params: Promise<{ id: st
           {request.history.map((entry) => (
             <li
               key={entry.id}
-              className="text-slate"
+              className="text-muted"
             >
-              <span className="text-cream">{labelFor(REQUEST_STATUSES, entry.newStatus)}</span> by {names.get(entry.actorId) ?? "Ventrio"} ·{" "}
-              {formatDateTime(entry.createdAt, ctx.timezone)}
+              <span className="text-navy">{labelFor(REQUEST_STATUSES, entry.newStatus)}</span> by{" "}
+              {names.get(entry.actorId) ?? "Ventrio"} · {formatDateTime(entry.createdAt, ctx.timezone)}
               {entry.comment && <p className="mt-1 whitespace-pre-line">{entry.comment}</p>}
             </li>
           ))}

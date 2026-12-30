@@ -53,16 +53,16 @@ export function AdminForm({ fields, action, submitLabel }: Props) {
               key={field.name}
               className="sm:col-span-2"
             >
-              <label className="flex items-start gap-3 text-sm text-cream">
+              <label className="flex items-start gap-3 text-sm text-navy">
                 <input
                   type="checkbox"
                   name={field.name}
                   defaultChecked={Boolean(field.defaultValue)}
-                  className="mt-0.5 h-4 w-4 accent-[#d4af6b]"
+                  className="mt-0.5 h-4 w-4 accent-[#1e2a38]"
                 />
                 <span>
                   {field.label}
-                  {field.hint && <span className="mt-1 block text-xs text-slate">{field.hint}</span>}
+                  {field.hint && <span className="mt-1 block text-xs text-muted">{field.hint}</span>}
                 </span>
               </label>
             </div>
@@ -79,7 +79,7 @@ export function AdminForm({ fields, action, submitLabel }: Props) {
               className="field-label"
             >
               {field.label}
-              {field.required && <span className="text-gold"> *</span>}
+              {field.required && <span className="text-accent"> *</span>}
             </label>
             {field.type === "textarea" ? (
               <textarea
@@ -114,7 +114,7 @@ export function AdminForm({ fields, action, submitLabel }: Props) {
             {error ? (
               <p
                 id={`${field.name}-error`}
-                className="mt-1.5 text-sm text-red-300"
+                className="mt-1.5 text-sm text-red-700"
               >
                 {error}
               </p>
@@ -122,7 +122,7 @@ export function AdminForm({ fields, action, submitLabel }: Props) {
               field.hint && (
                 <p
                   id={`${field.name}-hint`}
-                  className="mt-1.5 text-xs text-slate"
+                  className="mt-1.5 text-xs text-muted"
                 >
                   {field.hint}
                 </p>

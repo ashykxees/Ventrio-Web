@@ -46,12 +46,14 @@ export default async function NotificationsPage() {
                 className="flex flex-col gap-2 py-3 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div className="min-w-0">
-                  <p className={`text-sm ${notification.readAt ? "text-slate" : "font-medium text-cream"}`}>
-                    {!notification.readAt && <span className="mr-2 inline-block h-2 w-2 rounded-full bg-gold" />}
+                  <p className={`text-sm ${notification.readAt ? "text-muted" : "font-medium text-navy"}`}>
+                    {!notification.readAt && (
+                      <span className="mr-2 inline-block h-2 w-2 rounded-full bg-marigold" />
+                    )}
                     {notification.href ? (
                       <Link
                         href={notification.href}
-                        className="hover:text-gold"
+                        className="hover:text-accent"
                       >
                         {notification.title}
                       </Link>
@@ -59,8 +61,12 @@ export default async function NotificationsPage() {
                       notification.title
                     )}
                   </p>
-                  {notification.message && <p className="mt-1 text-xs whitespace-pre-line text-slate">{notification.message}</p>}
-                  <p className="mt-1 text-xs text-slate">{formatDateTime(notification.createdAt, ctx.timezone)}</p>
+                  {notification.message && (
+                    <p className="mt-1 text-xs whitespace-pre-line text-muted">{notification.message}</p>
+                  )}
+                  <p className="mt-1 text-xs text-muted">
+                    {formatDateTime(notification.createdAt, ctx.timezone)}
+                  </p>
                 </div>
                 {!notification.readAt && (
                   <ActionForm

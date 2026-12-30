@@ -9,17 +9,26 @@ import { formatDate } from "@/lib/dates";
 
 export const metadata = { title: "Policies" };
 
-export default async function CoachPoliciesPage(props: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+export default async function CoachPoliciesPage(props: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   const searchParams = await props.searchParams;
   const ctx = await requireCoach();
   const q = typeof searchParams.q === "string" ? searchParams.q.trim().toLowerCase().slice(0, 80) : "";
   const all = await getPolicyStatus(ctx.userId);
   const policies = all.filter(
-    ({ policy, current }) => !q || policy.title.toLowerCase().includes(q) || current?.content.toLowerCase().includes(q),
+    ({ policy, current }) =>
+      !q || policy.title.toLowerCase().includes(q) || current?.content.toLowerCase().includes(q),
   );
   const history = all.flatMap(({ policy, current }) =>
     policy.versions.flatMap((version) =>
-      version.acks.map((ack) => ({ id: ack.id, title: policy.title, version: version.version, at: ack.acknowledgedAt, current: version.id === current?.id })),
+      version.acks.map((ack) => ({
+        id: ack.id,
+        title: policy.title,
+        version: version.version,
+        at: ack.acknowledgedAt,
+        current: version.id === current?.id,
+      })),
     ),
   );
 
@@ -51,19 +60,19 @@ export default async function CoachPoliciesPage(props: { searchParams: Promise<R
           <Panel key={policy.id}>
             <div className="flex flex-wrap items-center gap-2">
               <Badge>{policy.category}</Badge>
-              <span className="text-xs text-slate">
+              <span className="text-xs text-muted">
                 Version {policy.currentVersion}
                 {current && ` · Published ${formatDate(current.publishedAt, ctx.timezone)}`}
               </span>
               {needsAck && <Badge tone="gold">Acknowledgment required</Badge>}
               {acknowledged && <Badge tone="green">Acknowledged</Badge>}
             </div>
-            <h2 className="mt-3 font-display text-lg font-semibold text-cream">{policy.title}</h2>
+            <h2 className="mt-3 font-display text-lg font-semibold text-navy">{policy.title}</h2>
             <details
               className="mt-3"
               open={needsAck}
             >
-              <summary className="cursor-pointer text-sm text-gold">Read policy</summary>
+              <summary className="cursor-pointer text-sm text-accent">Read policy</summary>
               <div className="mt-3">{current ? <TextBlock text={current.content} /> : null}</div>
             </details>
             {needsAck && current && (
@@ -86,10 +95,11 @@ export default async function CoachPoliciesPage(props: { searchParams: Promise<R
         {history.length === 0 ? (
           <Empty>No acknowledgments yet.</Empty>
         ) : (
-          <ul className="space-y-2 text-sm text-slate">
+          <ul className="space-y-2 text-sm text-muted">
             {history.map((entry) => (
               <li key={entry.id}>
-                <span className="text-cream">{entry.title}</span> v{entry.version} · {formatDate(entry.at, ctx.timezone)}
+                <span className="text-navy">{entry.title}</span> v{entry.version} ·{" "}
+                {formatDate(entry.at, ctx.timezone)}
                 {!entry.current && " · superseded"}
               </li>
             ))}

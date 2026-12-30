@@ -26,8 +26,19 @@ export default async function LeadershipResourcePage(props: { params: Promise<{ 
   const names = await userNames([resource.authorId, ...resource.reviews.map((r) => r.reviewerId)]);
   const intents = [
     ...(resource.status !== "PUBLISHED" ? [{ value: "PUBLISHED", label: "Approve & publish" }] : []),
-    ...(resource.status === "SUBMITTED" ? [{ value: "REVISION", label: "Request revisions", variant: "outline" as const }] : []),
-    ...(resource.status !== "ARCHIVED" ? [{ value: "ARCHIVED", label: "Archive", variant: "danger" as const, confirm: "Archive this resource?" }] : []),
+    ...(resource.status === "SUBMITTED"
+      ? [{ value: "REVISION", label: "Request revisions", variant: "outline" as const }]
+      : []),
+    ...(resource.status !== "ARCHIVED"
+      ? [
+          {
+            value: "ARCHIVED",
+            label: "Archive",
+            variant: "danger" as const,
+            confirm: "Archive this resource?",
+          },
+        ]
+      : []),
   ];
 
   return (
@@ -43,7 +54,7 @@ export default async function LeadershipResourcePage(props: { params: Promise<{ 
       </PageTitle>
       <Link
         href="/coach/leadership/resources"
-        className="text-sm text-gold"
+        className="text-sm text-accent"
       >
         ← Resources
       </Link>
@@ -80,11 +91,11 @@ export default async function LeadershipResourcePage(props: { params: Promise<{ 
         </Panel>
       )}
       <Panel title="Review history">
-        <ul className="space-y-2 text-sm text-slate">
+        <ul className="space-y-2 text-sm text-muted">
           {resource.reviews.map((review) => (
             <li key={review.id}>
-              <span className="text-cream">{labelFor(RESOURCE_STATUSES, review.status)}</span> by {names.get(review.reviewerId) ?? "—"} ·{" "}
-              {formatDateTime(review.createdAt, ctx.timezone)}
+              <span className="text-navy">{labelFor(RESOURCE_STATUSES, review.status)}</span> by{" "}
+              {names.get(review.reviewerId) ?? "—"} · {formatDateTime(review.createdAt, ctx.timezone)}
               {review.feedback && ` · ${review.feedback}`}
             </li>
           ))}

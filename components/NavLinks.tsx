@@ -13,7 +13,7 @@ export function NavLinks({ items }: { items: NavItem[] }) {
 
   return (
     <nav
-      className="hidden items-center gap-8 lg:flex"
+      className="hidden items-center gap-6 lg:flex"
       aria-label="Main"
     >
       {items.map((item) => {
@@ -23,8 +23,10 @@ export function NavLinks({ items }: { items: NavItem[] }) {
           <Link
             key={item.href}
             href={item.href}
-            className={`font-display text-[0.7rem] font-semibold tracking-[0.24em] uppercase transition-colors ${
-              active ? "text-gold" : "text-slate hover:text-cream"
+            className={`text-[1.0625rem] font-semibold transition-colors ${
+              active
+                ? "text-navy underline decoration-marigold decoration-2 underline-offset-8"
+                : "text-muted hover:text-navy"
             }`}
             aria-current={active ? "page" : undefined}
           >
