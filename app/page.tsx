@@ -130,13 +130,13 @@ export default async function HomePage() {
           title="Everything you need to start building"
           description="Practical lessons, real feedback, friendly competition and people who share your faith, all in one place."
         />
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 flex flex-wrap justify-center gap-5">
           {FEATURES.map(({ icon: Icon, title, text }) => (
             <div
               key={title}
-              className="card p-7"
+              className="card w-full p-7 sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)]"
             >
-              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-gold/20 text-accent">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full border border-gold/60 text-accent">
                 <Icon
                   className="h-5 w-5"
                   strokeWidth={1.75}
