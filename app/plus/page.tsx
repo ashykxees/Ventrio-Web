@@ -84,20 +84,20 @@ export default function PlusPage() {
           {PERKS.map(({ icon: Icon, title, text }) => (
             <div
               key={title}
-              className="bg-paper p-8"
+              className="bg-charcoal p-8"
             >
               <Icon
                 className="h-6 w-6 text-accent"
                 strokeWidth={1.5}
               />
-              <h3 className="mt-6 font-display text-sm font-semibold text-navy">{title}</h3>
+              <h3 className="mt-6 font-display text-sm font-semibold text-cream">{title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-muted">{text}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="border-y border-line bg-sand">
+      <section className="border-y border-line bg-panel">
         <div className="container-page py-20 sm:py-28">
           <SectionHeading
             eyebrow="How it works"
@@ -110,7 +110,7 @@ export default function PlusPage() {
                 className="card p-8"
               >
                 <p className="font-display text-sm font-semibold text-accent">{item.step}</p>
-                <h3 className="mt-5 font-display text-base font-semibold text-navy">{item.title}</h3>
+                <h3 className="mt-5 font-display text-base font-semibold text-cream">{item.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted">{item.text}</p>
               </div>
             ))}

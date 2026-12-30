@@ -82,11 +82,11 @@ export default async function CompetitionPage(props: PageProps<"/competitions/[i
             <Badge tone={PHASE_TONE[competition.phase]}>
               {labelFor(COMPETITION_PHASES, competition.phase)}
             </Badge>
-            <h1 className="mt-6 font-display text-3xl font-semibold text-navy sm:text-4xl">
+            <h1 className="mt-6 font-display text-3xl font-semibold text-cream sm:text-4xl">
               {competition.title}
             </h1>
             <span className="gold-rule mt-8" />
-            <p className="mt-8 text-lg leading-relaxed text-navy/90">{competition.summary}</p>
+            <p className="mt-8 text-lg leading-relaxed text-cream/90">{competition.summary}</p>
             {competition.description && (
               <div className="mt-6">
                 <TextBlock text={competition.description} />
@@ -141,14 +141,14 @@ export default async function CompetitionPage(props: PageProps<"/competitions/[i
                         </Badge>
                       </div>
                       {submission.score !== null && (
-                        <p className="text-sm text-navy">
+                        <p className="text-sm text-cream">
                           Score: <span className="text-accent">{submission.score} / 100</span>
                         </p>
                       )}
                       {submission.feedback && (
                         <div>
                           <p className="text-xs font-medium text-muted">Judge feedback</p>
-                          <p className="mt-2 text-sm leading-relaxed whitespace-pre-line text-navy">
+                          <p className="mt-2 text-sm leading-relaxed whitespace-pre-line text-cream">
                             {submission.feedback}
                           </p>
                         </div>
@@ -200,7 +200,7 @@ export default async function CompetitionPage(props: PageProps<"/competitions/[i
               <CalendarDays className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
               <div>
                 <p className="text-xs text-muted">Opens</p>
-                <p className="mt-1 text-navy">{formatDateTime(competition.opensAt, competition.timezone)}</p>
+                <p className="mt-1 text-cream">{formatDateTime(competition.opensAt, competition.timezone)}</p>
               </div>
             </div>
           )}
@@ -209,7 +209,7 @@ export default async function CompetitionPage(props: PageProps<"/competitions/[i
               <CalendarDays className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
               <div>
                 <p className="text-xs text-muted">Deadline</p>
-                <p className="mt-1 text-navy">{formatDateTime(competition.deadline, competition.timezone)}</p>
+                <p className="mt-1 text-cream">{formatDateTime(competition.deadline, competition.timezone)}</p>
               </div>
             </div>
           )}
@@ -217,7 +217,7 @@ export default async function CompetitionPage(props: PageProps<"/competitions/[i
             <Trophy className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
             <div>
               <p className="text-xs text-muted">Prizes</p>
-              <p className="mt-1 text-navy">
+              <p className="mt-1 text-cream">
                 {competition.prizesVerified && competition.prizes ? "See prize details" : "To be announced"}
               </p>
             </div>

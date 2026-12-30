@@ -30,8 +30,8 @@ export function ProfileNav({ groups }: { groups: Group[] }) {
                     aria-current={active ? "page" : undefined}
                     className={`block rounded-md px-3 py-2 text-sm whitespace-nowrap transition-colors ${
                       active
-                        ? "bg-marigold/10 font-medium text-accent"
-                        : "text-muted hover:bg-navy/5 hover:text-navy"
+                        ? "bg-gold/10 font-medium text-accent"
+                        : "text-muted hover:bg-cream/5 hover:text-cream"
                     }`}
                   >
                     {item.label}

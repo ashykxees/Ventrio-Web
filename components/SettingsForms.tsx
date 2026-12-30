@@ -32,7 +32,7 @@ function Toggle({
   return (
     <label className="flex cursor-pointer items-start justify-between gap-6 py-4">
       <span>
-        <span className="block text-sm font-medium text-navy">{label}</span>
+        <span className="block text-sm font-medium text-cream">{label}</span>
         {description && <span className="mt-1 block text-xs leading-relaxed text-muted">{description}</span>}
       </span>
       <input
@@ -43,7 +43,7 @@ function Toggle({
       />
       <span
         aria-hidden="true"
-        className="relative mt-0.5 h-6 w-11 shrink-0 rounded-full border border-line-strong bg-sand transition-colors after:absolute after:top-0.5 after:left-0.5 after:h-4.5 after:w-4.5 after:rounded-full after:bg-muted after:transition-transform peer-checked:border-marigold peer-checked:bg-marigold/20 peer-checked:after:translate-x-5 peer-checked:after:bg-marigold peer-focus-visible:outline-2 peer-focus-visible:outline-navy"
+        className="relative mt-0.5 h-6 w-11 shrink-0 rounded-full border border-line-strong bg-panel transition-colors after:absolute after:top-0.5 after:left-0.5 after:h-4.5 after:w-4.5 after:rounded-full after:bg-muted after:transition-transform peer-checked:border-gold peer-checked:bg-gold/20 peer-checked:after:translate-x-5 peer-checked:after:bg-gold peer-focus-visible:outline-2 peer-focus-visible:outline-cream"
       />
     </label>
   );

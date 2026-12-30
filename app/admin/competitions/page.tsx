@@ -27,7 +27,7 @@ export default async function AdminCompetitionsPage(props: PageProps<"/admin/com
       >
         {competitions.map((competition) => (
           <tr key={competition.id}>
-            <td className={`${cell} text-navy`}>{competition.title}</td>
+            <td className={`${cell} text-cream`}>{competition.title}</td>
             <td className={cell}>
               <Badge tone={PHASE_TONE[competition.phase]}>
                 {labelFor(COMPETITION_PHASES, competition.phase)}
@@ -37,7 +37,7 @@ export default async function AdminCompetitionsPage(props: PageProps<"/admin/com
             <td className={cell}>
               <Link
                 href={`/admin/competitions/${competition.id}/submissions`}
-                className="text-accent hover:text-navy"
+                className="text-accent hover:text-cream"
               >
                 {competition._count.submissions} — review
               </Link>
@@ -45,7 +45,7 @@ export default async function AdminCompetitionsPage(props: PageProps<"/admin/com
             <td className={`${cell} text-right`}>
               <Link
                 href={`/admin/competitions/${competition.id}`}
-                className="text-accent hover:text-navy"
+                className="text-accent hover:text-cream"
               >
                 Edit
               </Link>

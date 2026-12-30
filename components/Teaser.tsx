@@ -17,7 +17,7 @@ export function Teaser({ member }: { member: CurrentMember | null }) {
       <div className="container-page flex flex-col items-center py-20 text-center">
         <VMark className="h-auto w-16 text-gold" />
         <p className="eyebrow mt-10">Coming soon</p>
-        <h1 className="display mt-4 max-w-3xl text-5xl text-navy sm:text-6xl">
+        <h1 className="display mt-4 max-w-3xl text-5xl text-cream sm:text-6xl">
           You&apos;re young. Build it anyway.
         </h1>
         <p className="mt-6 max-w-xl text-xl leading-relaxed text-muted">
@@ -35,7 +35,7 @@ export function Teaser({ member }: { member: CurrentMember | null }) {
                   size={52}
                 />
                 <div>
-                  <p className="flex items-center gap-2 font-display font-semibold text-navy">
+                  <p className="flex items-center gap-2 font-display font-semibold text-cream">
                     <Check className="h-4 w-4 text-accent" />
                     You&apos;re on the list
                   </p>
@@ -66,13 +66,13 @@ export function Teaser({ member }: { member: CurrentMember | null }) {
               <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5">
                 <form action={setLaunchNotify.bind(null, !profile.notifyOnLaunch)}>
                   <SubmitButton
-                    className="text-xs text-muted underline-offset-4 hover:text-navy hover:underline"
+                    className="text-xs text-muted underline-offset-4 hover:text-cream hover:underline"
                     pendingLabel="Saving…"
                   >
                     {profile.notifyOnLaunch ? "Don't DM me at launch" : "DM me when Ventrio launches"}
                   </SubmitButton>
                 </form>
-                <SignOutButton className="text-xs text-muted underline-offset-4 hover:text-navy hover:underline" />
+                <SignOutButton className="text-xs text-muted underline-offset-4 hover:text-cream hover:underline" />
               </div>
             </div>
           ) : (
@@ -99,7 +99,7 @@ export function Teaser({ member }: { member: CurrentMember | null }) {
                 launches. We only see your Discord username and avatar.{" "}
                 <Link
                   href="/privacy"
-                  className="text-navy hover:text-accent"
+                  className="text-cream hover:text-accent"
                 >
                   Privacy
                 </Link>
@@ -123,19 +123,19 @@ export function TeaserFooter() {
         >
           <Link
             href="/privacy"
-            className="hover:text-navy"
+            className="hover:text-cream"
           >
             Privacy
           </Link>
           <Link
             href="/terms"
-            className="hover:text-navy"
+            className="hover:text-cream"
           >
             Terms
           </Link>
           <Link
             href="/contact"
-            className="hover:text-navy"
+            className="hover:text-cream"
           >
             Contact
           </Link>

@@ -94,7 +94,7 @@ export default async function LeadershipResourcePage(props: { params: Promise<{ 
         <ul className="space-y-2 text-sm text-muted">
           {resource.reviews.map((review) => (
             <li key={review.id}>
-              <span className="text-navy">{labelFor(RESOURCE_STATUSES, review.status)}</span> by{" "}
+              <span className="text-cream">{labelFor(RESOURCE_STATUSES, review.status)}</span> by{" "}
               {names.get(review.reviewerId) ?? "—"} · {formatDateTime(review.createdAt, ctx.timezone)}
               {review.feedback && ` · ${review.feedback}`}
             </li>

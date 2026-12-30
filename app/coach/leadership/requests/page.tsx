@@ -106,7 +106,7 @@ export default async function LeadershipRequestsPage(props: {
       >
         {requests.map((request) => (
           <tr key={request.id}>
-            <td className={`${cell} text-navy`}>{request.title}</td>
+            <td className={`${cell} text-cream`}>{request.title}</td>
             <td className={cell}>{coachName(request.coach)}</td>
             <td className={cell}>{request.category}</td>
             <td className={cell}>

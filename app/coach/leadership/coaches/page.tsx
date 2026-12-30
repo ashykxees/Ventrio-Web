@@ -67,7 +67,7 @@ export default async function LeadershipCoachesPage(props: {
       >
         {coaches.map((coach) => (
           <tr key={coach.id}>
-            <td className={`${cell} text-navy`}>
+            <td className={`${cell} text-cream`}>
               {coachName(coach)}
               <span className="block text-xs text-muted">@{coach.user.profile?.discordUsername}</span>
             </td>
@@ -76,7 +76,7 @@ export default async function LeadershipCoachesPage(props: {
               {hasAnyRole(splitIds(coach.discordRoles), roleIds) ? (
                 "Has coach role"
               ) : (
-                <span className="text-red-700">Role missing</span>
+                <span className="text-red-300">Role missing</span>
               )}
               {coach.rolesCheckedAt && (
                 <span className="block text-xs">

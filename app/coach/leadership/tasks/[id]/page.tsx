@@ -88,7 +88,7 @@ export default async function LeadershipTaskPage(props: { params: Promise<{ id: 
             }
           >
             {assignment.submission && (
-              <p className="text-sm whitespace-pre-line text-navy">Submission: {assignment.submission}</p>
+              <p className="text-sm whitespace-pre-line text-cream">Submission: {assignment.submission}</p>
             )}
             {thread.length > 0 && (
               <ul className="mt-3 space-y-2 text-sm">

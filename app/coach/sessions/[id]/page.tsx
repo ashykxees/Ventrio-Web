@@ -166,7 +166,7 @@ export default async function CoachSessionPage(props: { params: Promise<{ id: st
         <ul className="space-y-2 text-sm text-muted">
           {session.events.map((event) => (
             <li key={event.id}>
-              <span className="text-navy">{event.action.replace(/_/g, " ").toLowerCase()}</span> ·{" "}
+              <span className="text-cream">{event.action.replace(/_/g, " ").toLowerCase()}</span> ·{" "}
               {formatDateTime(event.createdAt, tz)}
               {event.detail && ` · ${event.detail}`}
             </li>

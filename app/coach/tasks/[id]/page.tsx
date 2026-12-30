@@ -115,7 +115,7 @@ export default async function CoachTaskPage(props: { params: Promise<{ id: strin
                   {names.get(comment.authorId) ?? "Ventrio"} ·{" "}
                   {formatDateTime(comment.createdAt, ctx.timezone)}
                 </p>
-                <p className="mt-1 whitespace-pre-line text-navy">{comment.comment}</p>
+                <p className="mt-1 whitespace-pre-line text-cream">{comment.comment}</p>
               </li>
             ))}
           </ul>

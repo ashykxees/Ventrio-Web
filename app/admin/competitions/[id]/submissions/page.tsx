@@ -35,7 +35,7 @@ export default async function AdminSubmissionsPage(props: PageProps<"/admin/comp
         >
           ← Competitions
         </Link>
-        <h1 className="mt-2 font-display text-xl font-semibold text-navy">
+        <h1 className="mt-2 font-display text-xl font-semibold text-cream">
           {competition.title} — submissions
         </h1>
         <p className="mt-2 text-sm text-muted">
@@ -60,7 +60,7 @@ export default async function AdminSubmissionsPage(props: PageProps<"/admin/comp
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
-                      <p className="font-display font-semibold text-navy">
+                      <p className="font-display font-semibold text-cream">
                         {profile?.displayName ?? "Member"}
                       </p>
                       <p className="text-xs text-muted">
@@ -76,13 +76,13 @@ export default async function AdminSubmissionsPage(props: PageProps<"/admin/comp
                     {fields.map((field) => (
                       <div key={field.key}>
                         <dt className="text-xs text-muted">{field.label}</dt>
-                        <dd className="mt-1 whitespace-pre-line text-navy">
+                        <dd className="mt-1 whitespace-pre-line text-cream">
                           {field.type === "url" && answers[field.key] ? (
                             <a
                               href={answers[field.key]}
                               target="_blank"
                               rel="noopener noreferrer nofollow"
-                              className="break-all text-accent hover:text-navy"
+                              className="break-all text-accent hover:text-cream"
                             >
                               {answers[field.key]}
                             </a>

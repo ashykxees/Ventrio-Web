@@ -105,7 +105,7 @@ export default async function LeadershipRequestPage(props: { params: Promise<{ i
               className="text-muted"
             >
               {entry.previousStatus && `${labelFor(REQUEST_STATUSES, entry.previousStatus)} → `}
-              <span className="text-navy">{labelFor(REQUEST_STATUSES, entry.newStatus)}</span> by{" "}
+              <span className="text-cream">{labelFor(REQUEST_STATUSES, entry.newStatus)}</span> by{" "}
               {names.get(entry.actorId) ?? "—"} · {formatDateTime(entry.createdAt, ctx.timezone)}
               {entry.comment && <p className="mt-1 whitespace-pre-line">{entry.comment}</p>}
             </li>

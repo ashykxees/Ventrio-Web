@@ -64,7 +64,7 @@ export async function SiteHeader() {
   );
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-paper">
+    <header className="sticky top-0 z-50 border-b border-line bg-charcoal">
       <div className="container-page flex h-18 items-center justify-between gap-6">
         <Logo />
         <NavLinks items={NAV_ITEMS} />
@@ -75,7 +75,7 @@ export async function SiteHeader() {
               {showCoach && (
                 <Link
                   href="/coach"
-                  className="text-[1.0625rem] font-semibold text-muted transition-colors hover:text-navy"
+                  className="text-[1.0625rem] font-semibold text-muted transition-colors hover:text-cream"
                 >
                   Coach
                 </Link>
@@ -83,14 +83,14 @@ export async function SiteHeader() {
               {member.isAdmin && (
                 <Link
                   href="/admin"
-                  className="text-[1.0625rem] font-semibold text-muted transition-colors hover:text-navy"
+                  className="text-[1.0625rem] font-semibold text-muted transition-colors hover:text-cream"
                 >
                   Admin
                 </Link>
               )}
               <Link
                 href="/profile"
-                className="flex items-center gap-2 rounded-full border border-line-strong py-1 pr-4 pl-1 text-sm text-navy transition-colors hover:bg-sand"
+                className="flex items-center gap-2 rounded-full border border-line-strong py-1 pr-4 pl-1 text-sm text-cream transition-colors hover:bg-panel"
               >
                 <Image
                   src={discordAvatarUrl(profile.discordId, profile.discordAvatar)}

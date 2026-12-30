@@ -51,8 +51,8 @@ export default async function CoachTasksPage(props: {
             href={`/coach/tasks/${assignment.id}`}
           >
             <div>
-              <p className="text-sm text-navy">{assignment.task.title}</p>
-              <p className={`text-xs ${overdue ? "text-red-700" : "text-muted"}`}>
+              <p className="text-sm text-cream">{assignment.task.title}</p>
+              <p className={`text-xs ${overdue ? "text-red-300" : "text-muted"}`}>
                 {labelFor(TASK_PRIORITIES, assignment.task.priority)} priority ·{" "}
                 {assignment.task.dueAt
                   ? `${overdue ? "Overdue · " : "Due "}${formatDateTime(assignment.task.dueAt, ctx.timezone)}`

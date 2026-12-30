@@ -79,7 +79,7 @@ export default async function CoachResourcesPage(props: {
                 href={`/coach/resources/${resource.id}`}
               >
                 <div>
-                  <p className="text-sm text-navy">{resource.title}</p>
+                  <p className="text-sm text-cream">{resource.title}</p>
                   <p className="text-xs text-muted">
                     {resource.category} · {authors.get(resource.authorId) ?? "Ventrio"} · Updated{" "}
                     {formatDate(resource.updatedAt, ctx.timezone)}
@@ -101,7 +101,7 @@ export default async function CoachResourcesPage(props: {
                 key={resource.id}
                 href={`/coach/resources/${resource.id}`}
               >
-                <p className="text-sm text-navy">
+                <p className="text-sm text-cream">
                   {resource.title} <span className="text-xs text-muted">v{resource.version}</span>
                 </p>
                 <StatusBadge

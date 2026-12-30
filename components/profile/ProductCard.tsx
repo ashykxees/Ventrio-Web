@@ -14,7 +14,7 @@ export function ProductCard({ product, children }: { product: ProductCardData; c
         rel="noopener noreferrer nofollow"
         className="group flex flex-1 flex-col"
       >
-        <div className="relative aspect-[1.91/1] w-full overflow-hidden border-b border-line bg-sand">
+        <div className="relative aspect-[1.91/1] w-full overflow-hidden border-b border-line bg-panel">
           <SafeImage
             src={image || undefined}
             alt=""
@@ -22,12 +22,12 @@ export function ProductCard({ product, children }: { product: ProductCardData; c
             referrerPolicy="no-referrer"
             className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
             fallback={
-              <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-sand to-paper">
+              <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-panel to-charcoal">
                 <Package className="h-8 w-8 text-accent/60" />
               </div>
             }
           />
-          <span className="absolute top-2 left-2 rounded-full border border-line-strong bg-surface/90 px-2 py-0.5 font-display text-xs font-semibold text-navy backdrop-blur">
+          <span className="absolute top-2 left-2 rounded-full border border-line-strong bg-surface/90 px-2 py-0.5 font-display text-xs font-semibold text-cream backdrop-blur">
             {PRODUCT_KIND_LABELS[product.kind] ?? "Website"}
           </span>
         </div>
@@ -40,7 +40,7 @@ export function ProductCard({ product, children }: { product: ProductCardData; c
               height={28}
               loading="lazy"
               referrerPolicy="no-referrer"
-              className="h-7 w-7 shrink-0 rounded-md border border-line bg-navy/5 object-contain"
+              className="h-7 w-7 shrink-0 rounded-md border border-line bg-cream/5 object-contain"
               fallback={
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-line font-display text-xs text-accent">
                   {product.title.charAt(0).toUpperCase()}
@@ -48,7 +48,7 @@ export function ProductCard({ product, children }: { product: ProductCardData; c
               }
             />
             <div className="min-w-0">
-              <p className="truncate font-display text-sm font-semibold text-navy group-hover:text-accent">
+              <p className="truncate font-display text-sm font-semibold text-cream group-hover:text-accent">
                 {product.title}
               </p>
               <p className="flex items-center gap-1 truncate text-xs text-muted">

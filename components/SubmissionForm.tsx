@@ -67,7 +67,7 @@ export function SubmissionForm({ fields, initialValues, isUpdate, action }: Prop
             {error && (
               <p
                 id={`${id}-error`}
-                className="mt-1.5 text-sm text-red-700"
+                className="mt-1.5 text-sm text-red-300"
               >
                 {error}
               </p>

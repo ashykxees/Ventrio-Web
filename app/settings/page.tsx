@@ -20,7 +20,7 @@ export default async function SettingsPage() {
       />
 
       <div className="card p-6 sm:p-8">
-        <h2 className="font-display text-base font-semibold text-navy">Privacy</h2>
+        <h2 className="font-display text-base font-semibold text-cream">Privacy</h2>
         <p className="mt-2 text-sm text-muted">
           Your profile is private until you choose to make it public. You decide which fields appear.
         </p>
@@ -33,9 +33,9 @@ export default async function SettingsPage() {
       </div>
 
       <div className="card mt-6 p-6 sm:p-8">
-        <h2 className="font-display text-base font-semibold text-navy">Connected account</h2>
+        <h2 className="font-display text-base font-semibold text-cream">Connected account</h2>
         <p className="mt-2 text-sm text-muted">
-          Signed in with Discord as <span className="text-navy">@{profile.discordUsername}</span>. Your
+          Signed in with Discord as <span className="text-cream">@{profile.discordUsername}</span>. Your
           username and avatar update automatically each time you sign in.
         </p>
         <div className="mt-6">
@@ -43,8 +43,8 @@ export default async function SettingsPage() {
         </div>
       </div>
 
-      <div className="card mt-6 border-red-600/30 p-6 sm:p-8">
-        <h2 className="font-display text-base font-semibold text-navy">Delete account</h2>
+      <div className="card mt-6 border-red-400/30 p-6 sm:p-8">
+        <h2 className="font-display text-base font-semibold text-cream">Delete account</h2>
         <p className="mt-2 text-sm text-muted">
           Permanently delete your profile, event registrations and competition submissions. This can&apos;t be
           undone.

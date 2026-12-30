@@ -68,7 +68,7 @@ export default async function CoachProfilePage() {
               className="rounded-full"
             />
             <div>
-              <p className="text-sm text-navy">{ctx.profile.displayName}</p>
+              <p className="text-sm text-cream">{ctx.profile.displayName}</p>
               <p className="text-xs text-muted">@{ctx.profile.discordUsername}</p>
             </div>
           </div>

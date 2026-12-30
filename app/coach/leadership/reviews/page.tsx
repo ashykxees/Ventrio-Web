@@ -38,7 +38,7 @@ export default async function LeadershipReviewsPage() {
       >
         {reviews.map((review) => (
           <tr key={review.id}>
-            <td className={`${cell} text-navy`}>{coachName(review.coach)}</td>
+            <td className={`${cell} text-cream`}>{coachName(review.coach)}</td>
             <td className={cell}>
               {formatDate(review.periodStart, "UTC")} – {formatDate(review.periodEnd, "UTC")}
             </td>

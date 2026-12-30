@@ -53,7 +53,7 @@ export default async function LeadershipResourcesPage(props: {
                 href={`/coach/leadership/resources/${resource.id}`}
               >
                 <div>
-                  <p className="text-sm text-navy">
+                  <p className="text-sm text-cream">
                     {resource.title} <span className="text-xs text-muted">v{resource.version}</span>
                   </p>
                   <p className="text-xs text-muted">

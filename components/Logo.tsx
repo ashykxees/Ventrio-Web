@@ -30,7 +30,7 @@ export function Logo({ className = "" }: { className?: string }) {
       aria-label="Ventrio home"
     >
       <VMark className="h-6 w-auto text-gold" />
-      <span className="font-display text-xl font-bold tracking-tight text-navy">Ventrio</span>
+      <span className="font-display text-xl font-bold tracking-tight text-cream">Ventrio</span>
     </Link>
   );
 }

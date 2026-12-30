@@ -70,7 +70,7 @@ export default async function HomePage() {
     <>
       <section className="container-page grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:py-28">
         <div>
-          <h1 className="display text-5xl text-navy sm:text-6xl lg:text-7xl">
+          <h1 className="display text-5xl text-cream sm:text-6xl lg:text-7xl">
             You&apos;re young. Build it anyway.
           </h1>
           <p className="mt-6 max-w-xl text-xl leading-relaxed text-muted">
@@ -95,7 +95,7 @@ export default async function HomePage() {
         />
       </section>
 
-      <section className="border-y border-line bg-sand">
+      <section className="border-y border-line bg-panel">
         <div className="container-page grid gap-10 py-20 sm:py-28 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-16">
           <Photo
             photo={PHOTOS.founder}
@@ -104,8 +104,8 @@ export default async function HomePage() {
           />
           <article className="max-w-2xl">
             <p className="eyebrow">{FOUNDER_STORY.label}</p>
-            <h2 className="display mt-3 text-3xl text-navy sm:text-4xl">{FOUNDER_STORY.title}</h2>
-            <div className="mt-8 space-y-5 text-lg leading-relaxed text-navy">
+            <h2 className="display mt-3 text-3xl text-cream sm:text-4xl">{FOUNDER_STORY.title}</h2>
+            <div className="mt-8 space-y-5 text-lg leading-relaxed text-cream">
               {FOUNDER_STORY.paragraphs.map((paragraph) => (
                 <p key={paragraph.text}>
                   {paragraph.text}
@@ -118,7 +118,7 @@ export default async function HomePage() {
                 </p>
               ))}
             </div>
-            <p className="mt-10 font-display text-2xl font-semibold text-navy">{FOUNDER_STORY.name}</p>
+            <p className="mt-10 font-display text-2xl font-semibold text-cream">{FOUNDER_STORY.name}</p>
             <p className="text-muted">{FOUNDER_STORY.role}</p>
           </article>
         </div>
@@ -136,13 +136,13 @@ export default async function HomePage() {
               key={title}
               className="card p-7"
             >
-              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-marigold/20 text-accent">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-gold/20 text-accent">
                 <Icon
                   className="h-5 w-5"
                   strokeWidth={1.75}
                 />
               </span>
-              <h3 className="mt-5 font-display text-xl font-semibold text-navy">{title}</h3>
+              <h3 className="mt-5 font-display text-xl font-semibold text-cream">{title}</h3>
               <p className="mt-2 leading-relaxed text-muted">{text}</p>
             </div>
           ))}
@@ -150,7 +150,7 @@ export default async function HomePage() {
       </section>
 
       {TESTIMONIALS.length > 0 && (
-        <section className="border-y border-line bg-sand">
+        <section className="border-y border-line bg-panel">
           <div className="container-page py-20 sm:py-28">
             <SectionHeading
               eyebrow="From our members"
@@ -162,9 +162,9 @@ export default async function HomePage() {
                   key={testimonial.quote}
                   className="card p-8"
                 >
-                  <blockquote className="text-lg leading-relaxed text-navy">“{testimonial.quote}”</blockquote>
+                  <blockquote className="text-lg leading-relaxed text-cream">“{testimonial.quote}”</blockquote>
                   <figcaption className="mt-6">
-                    <span className="font-display font-semibold text-navy">{testimonial.name}</span>
+                    <span className="font-display font-semibold text-cream">{testimonial.name}</span>
                     {testimonial.detail && <span className="text-muted"> · {testimonial.detail}</span>}
                   </figcaption>
                 </figure>
@@ -184,7 +184,7 @@ export default async function HomePage() {
             {events.length > 0 && (
               <Link
                 href="/events"
-                className="inline-flex items-center gap-2 font-semibold text-accent hover:text-navy"
+                className="inline-flex items-center gap-2 font-semibold text-accent hover:text-cream"
               >
                 View all events
                 <ArrowRight className="h-4 w-4" />
@@ -220,7 +220,7 @@ export default async function HomePage() {
       </section>
 
       {announcements.length > 0 && (
-        <section className="border-t border-line bg-sand">
+        <section className="border-t border-line bg-panel">
           <div className="container-page py-20 sm:py-28">
             <SectionHeading
               eyebrow="Announcements"
@@ -232,7 +232,7 @@ export default async function HomePage() {
                   key={announcement.id}
                   className="card p-7"
                 >
-                  <h3 className="font-display text-xl font-semibold text-navy">{announcement.title}</h3>
+                  <h3 className="font-display text-xl font-semibold text-cream">{announcement.title}</h3>
                   <p className="mt-3 leading-relaxed whitespace-pre-line text-muted">{announcement.body}</p>
                 </article>
               ))}
@@ -243,7 +243,7 @@ export default async function HomePage() {
 
       <section className="border-t border-line">
         <div className="container-page py-20 text-center sm:py-28">
-          <h2 className="display text-4xl text-navy sm:text-5xl">Build better together.</h2>
+          <h2 className="display text-4xl text-cream sm:text-5xl">Build better together.</h2>
           <p className="mx-auto mt-6 max-w-xl text-lg text-muted">
             Free to join for young entrepreneurs ages 13–19. Sign in with Discord to create your member
             profile.

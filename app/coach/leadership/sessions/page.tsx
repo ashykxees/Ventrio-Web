@@ -72,8 +72,8 @@ export default async function LeadershipSessionsPage(props: {
                 key={coach.id}
                 className="flex items-center justify-between rounded-md border border-line px-3 py-2 text-sm"
               >
-                <span className="text-navy">{coachName(coach)}</span>
-                <span className={booked.has(coach.id) ? "text-emerald-700" : "text-red-700"}>
+                <span className="text-cream">{coachName(coach)}</span>
+                <span className={booked.has(coach.id) ? "text-emerald-300" : "text-red-300"}>
                   {booked.has(coach.id) ? "Booked" : "Missing"}
                 </span>
               </li>
@@ -117,7 +117,7 @@ export default async function LeadershipSessionsPage(props: {
           <Panel key={session.id}>
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <p className="font-medium text-navy">
+                <p className="font-medium text-cream">
                   {session.title}
                   {session.weekKey && <span className="ml-2 text-xs text-accent">Weekly call</span>}
                   {session.hiddenFromBoard && (
@@ -176,7 +176,7 @@ export default async function LeadershipSessionsPage(props: {
             )}
             {!["CANCELLED", "COMPLETED"].includes(session.status) && (
               <details className="mt-3">
-                <summary className="cursor-pointer text-sm text-red-700">Cancel session</summary>
+                <summary className="cursor-pointer text-sm text-red-300">Cancel session</summary>
                 <div className="mt-3">
                   <ActionForm
                     action={leadershipCancelSession}

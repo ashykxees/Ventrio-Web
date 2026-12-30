@@ -23,7 +23,7 @@ export default async function AdminAnnouncementsPage(props: PageProps<"/admin/an
       >
         {announcements.map((announcement) => (
           <tr key={announcement.id}>
-            <td className={`${cell} text-navy`}>{announcement.title}</td>
+            <td className={`${cell} text-cream`}>{announcement.title}</td>
             <td className={cell}>
               <Badge tone={announcement.status === "PUBLISHED" ? "green" : "neutral"}>
                 {labelFor(CONTENT_STATUSES, announcement.status)}
@@ -35,7 +35,7 @@ export default async function AdminAnnouncementsPage(props: PageProps<"/admin/an
             <td className={`${cell} text-right`}>
               <Link
                 href={`/admin/announcements/${announcement.id}`}
-                className="text-accent hover:text-navy"
+                className="text-accent hover:text-cream"
               >
                 Edit
               </Link>

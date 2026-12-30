@@ -64,7 +64,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-screen flex-col">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-md focus:bg-marigold focus:px-4 focus:py-2 focus:text-navy"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-md focus:bg-gold focus:px-4 focus:py-2 focus:text-charcoal"
         >
           Skip to content
         </a>
@@ -77,7 +77,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         ) : (
           <>
             {!launched && (
-              <p className="bg-marigold px-4 py-2 text-center text-sm font-medium text-navy">
+              <p className="bg-gold px-4 py-2 text-center text-sm font-medium text-charcoal">
                 Admin preview — visitors only see the teaser page until SITE_LAUNCHED=true.
               </p>
             )}

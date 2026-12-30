@@ -113,7 +113,7 @@ export default async function CoachOverviewPage() {
           <Link
             key={action.label}
             href={action.href}
-            className="card card-hover flex items-center gap-3 p-4 text-sm text-navy"
+            className="card card-hover flex items-center gap-3 p-4 text-sm text-cream"
           >
             <action.icon className="h-4 w-4 text-accent" />
             {action.label}
@@ -169,7 +169,7 @@ export default async function CoachOverviewPage() {
                   href={`/coach/sessions/${session.id}`}
                 >
                   <div>
-                    <p className="text-sm text-navy">{session.title}</p>
+                    <p className="text-sm text-cream">{session.title}</p>
                     <p className="text-xs text-muted">{formatDateTime(session.startAt, tz)}</p>
                   </div>
                   <StatusBadge
@@ -192,7 +192,7 @@ export default async function CoachOverviewPage() {
                   key={request.id}
                   href={`/coach/requests/${request.id}`}
                 >
-                  <p className="text-sm text-navy">{request.title}</p>
+                  <p className="text-sm text-cream">{request.title}</p>
                   <StatusBadge
                     status={request.status}
                     options={REQUEST_STATUSES}
@@ -214,8 +214,8 @@ export default async function CoachOverviewPage() {
                   href={`/coach/tasks/${assignment.id}`}
                 >
                   <div>
-                    <p className="text-sm text-navy">{assignment.task.title}</p>
-                    <p className={`text-xs ${assignment.task.dueAt! < now ? "text-red-700" : "text-muted"}`}>
+                    <p className="text-sm text-cream">{assignment.task.title}</p>
+                    <p className={`text-xs ${assignment.task.dueAt! < now ? "text-red-300" : "text-muted"}`}>
                       {assignment.task.dueAt! < now ? "Overdue · " : "Due "}
                       {formatDateTime(assignment.task.dueAt!, tz)}
                     </p>
@@ -233,11 +233,11 @@ export default async function CoachOverviewPage() {
         <Panel title="Reviews & resources">
           <List>
             <Row href="/coach/resources">
-              <p className="text-sm text-navy">Lessons or resources in review</p>
+              <p className="text-sm text-cream">Lessons or resources in review</p>
               <span className="text-sm text-accent">{resources}</span>
             </Row>
             <Row href="/coach/performance">
-              <p className="text-sm text-navy">Latest performance review</p>
+              <p className="text-sm text-cream">Latest performance review</p>
               <span className="text-sm text-muted">
                 {review
                   ? `${review.acknowledgedAt ? "Read" : "New"} · ${review.periodEnd.toISOString().slice(0, 10)}`

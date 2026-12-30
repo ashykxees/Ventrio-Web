@@ -48,7 +48,7 @@ export default async function CoachAnnouncementsPage() {
                 {formatDate(announcement.publishAt ?? announcement.createdAt, ctx.timezone)}
               </span>
             </div>
-            <h2 className="mt-3 font-display text-lg font-semibold text-navy">{announcement.title}</h2>
+            <h2 className="mt-3 font-display text-lg font-semibold text-cream">{announcement.title}</h2>
             <div className="mt-3">
               <TextBlock text={announcement.body} />
             </div>

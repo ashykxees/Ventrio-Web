@@ -20,7 +20,7 @@ function Status({ state }: { state: ActionState }) {
 
   return (
     <p
-      className={`text-sm ${state.ok ? "text-emerald-700" : "text-red-700"}`}
+      className={`text-sm ${state.ok ? "text-emerald-300" : "text-red-300"}`}
       role={state.ok ? "status" : "alert"}
     >
       {state.message}
@@ -94,7 +94,7 @@ export function AddProductForm({
           <label
             key={option.value}
             className={`cursor-pointer rounded px-3 py-1.5 text-xs font-medium transition-colors ${
-              kind === option.value ? "bg-marigold/15 text-accent" : "text-muted hover:text-navy"
+              kind === option.value ? "bg-gold/15 text-accent" : "text-muted hover:text-cream"
             }`}
           >
             <input
@@ -149,7 +149,7 @@ export function AddProductForm({
       </div>
 
       {kind === "DIGITAL" && (
-        <label className="flex cursor-pointer items-center gap-4 rounded-lg border border-dashed border-line-strong p-4 hover:border-marigold/60">
+        <label className="flex cursor-pointer items-center gap-4 rounded-lg border border-dashed border-line-strong p-4 hover:border-gold/60">
           {preview ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -158,13 +158,13 @@ export function AddProductForm({
               className="h-16 w-28 rounded-md object-cover"
             />
           ) : (
-            <span className="flex h-16 w-28 items-center justify-center rounded-md bg-sand">
+            <span className="flex h-16 w-28 items-center justify-center rounded-md bg-panel">
               <ImagePlus className="h-6 w-6 text-accent" />
             </span>
           )}
           <span>
-            <span className="block text-sm text-navy">Product image (required)</span>
-            <span className={`mt-0.5 block text-xs ${fileError ? "text-red-700" : "text-muted"}`}>
+            <span className="block text-sm text-cream">Product image (required)</span>
+            <span className={`mt-0.5 block text-xs ${fileError ? "text-red-300" : "text-muted"}`}>
               {fileError || "A picture of your product as it's shown. PNG, JPG, WebP or GIF, up to 2 MB."}
             </span>
           </span>
@@ -279,7 +279,7 @@ export function ProductActions({
           />
           <button
             type="submit"
-            className="btn btn-ghost btn-sm text-red-700"
+            className="btn btn-ghost btn-sm text-red-300"
             disabled={remove.isPending}
           >
             Remove
