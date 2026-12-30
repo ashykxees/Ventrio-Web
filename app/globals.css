@@ -248,18 +248,27 @@
 @keyframes reveal {
   from {
     opacity: 0;
-    transform: translateY(2rem);
+    transform: translateY(5rem) scale(0.94);
   }
 }
 
 /* Sections and cards rise into place as they scroll into view (where the browser supports it). */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    main section > div:not([data-no-reveal] *),
+    main section > div > :not(:has(.card)):not([data-no-reveal] *),
     main .card:not([data-no-reveal] *) {
-      animation: reveal linear both;
+      animation: reveal cubic-bezier(0.2, 0.7, 0.2, 1) both;
       animation-timeline: view();
-      animation-range: entry 5% entry 60%;
+      animation-range: entry 0% entry 90%;
+    }
+
+    /* Stagger cards that sit side by side. */
+    main .card:nth-child(3n + 2):not([data-no-reveal] *) {
+      animation-range: entry 12% cover 35%;
+    }
+
+    main .card:nth-child(3n):not([data-no-reveal] *) {
+      animation-range: entry 24% cover 45%;
     }
   }
 }
