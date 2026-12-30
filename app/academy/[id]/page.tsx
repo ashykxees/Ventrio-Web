@@ -61,7 +61,7 @@ export default async function LessonPage(props: PageProps<"/academy/[id]">) {
             <Badge tone="gold">{labelFor(LESSON_CATEGORIES, lesson.category)}</Badge>
             <Badge>{labelFor(LESSON_TYPES, lesson.type)}</Badge>
           </div>
-          <h1 className="mt-6 font-display text-3xl font-semibold text-cream sm:text-4xl">{lesson.title}</h1>
+          <h1 className="mt-6 font-display text-3xl font-semibold text-white sm:text-4xl">{lesson.title}</h1>
           <span className="gold-rule mt-8" />
           <p className="mt-8 text-lg leading-relaxed text-cream/90">{lesson.description}</p>
           {lesson.details && (

@@ -48,7 +48,7 @@ export default function TermsPage() {
         <div className="mt-12 space-y-10">
           {SECTIONS.map((section) => (
             <div key={section.title}>
-              <h2 className="font-display text-lg font-semibold text-cream">{section.title}</h2>
+              <h2 className="font-display text-lg font-semibold text-white">{section.title}</h2>
               <p className="mt-4 leading-relaxed text-muted">{section.body}</p>
             </div>
           ))}

@@ -15,7 +15,7 @@ export function PageHeader({
     <section className="border-b border-line">
       <div className="container-page py-16 sm:py-24">
         <p className="eyebrow">{eyebrow}</p>
-        <h1 className="display mt-5 max-w-3xl text-3xl text-cream sm:text-5xl">{title}</h1>
+        <h1 className="display mt-5 max-w-3xl text-3xl text-white sm:text-5xl">{title}</h1>
         <span className="gold-rule mt-8" />
         {description && (
           <p className="mt-8 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">{description}</p>
@@ -42,7 +42,7 @@ export function SectionHeading({
   return (
     <div className={centered ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
       <p className="eyebrow">{eyebrow}</p>
-      <h2 className="display mt-4 text-2xl text-cream sm:text-3xl">{title}</h2>
+      <h2 className="display mt-4 text-2xl text-white sm:text-3xl">{title}</h2>
       <span className={`gold-rule mt-6 ${centered ? "mx-auto" : ""}`} />
       {description && <p className="mt-6 leading-relaxed text-muted">{description}</p>}
     </div>
@@ -81,7 +81,7 @@ export function EmptyState({
   return (
     <div className="card flex flex-col items-center px-6 py-16 text-center">
       <span className="gold-rule" />
-      <h3 className="display mt-6 text-lg text-cream">{title}</h3>
+      <h3 className="display mt-6 text-lg text-white">{title}</h3>
       <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">{description}</p>
       {action && <div className="mt-8">{action}</div>}
     </div>

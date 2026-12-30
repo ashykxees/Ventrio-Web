@@ -40,7 +40,7 @@ export default async function AdminApplicationPage(props: PageProps<"/admin/appl
             ← Applications
           </Link>
           <div className="mt-3 flex flex-wrap items-center gap-3">
-            <h1 className="font-display text-xl font-semibold text-cream">@{application.discordUsername}</h1>
+            <h1 className="font-display text-xl font-semibold text-white">@{application.discordUsername}</h1>
             <Badge tone={APPLICATION_TONE[application.status]}>
               {labelFor(APPLICATION_STATUSES, application.status)}
             </Badge>
@@ -111,7 +111,7 @@ export default async function AdminApplicationPage(props: PageProps<"/admin/appl
       </div>
 
       <aside className="card h-fit space-y-4 p-6 lg:sticky lg:top-24">
-        <h2 className="font-display text-base font-semibold text-cream">Review</h2>
+        <h2 className="font-display text-base font-semibold text-white">Review</h2>
         <p className="text-xs leading-relaxed text-muted">
           Setting the status to <span className="text-cream">Interview</span> shows the applicant a button to
           book through{" "}

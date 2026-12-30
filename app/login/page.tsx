@@ -40,7 +40,7 @@ export default async function LoginPage(props: PageProps<"/login">) {
     <section className="container-page flex justify-center py-20 sm:py-28">
       <div className="card w-full max-w-md p-8 text-center sm:p-10">
         <VMark className="mx-auto h-12 w-auto text-gold" />
-        <h1 className="display mt-8 text-2xl text-cream">Welcome to Ventrio</h1>
+        <h1 className="display mt-8 text-2xl text-white">Welcome to Ventrio</h1>
         <span className="gold-rule mx-auto mt-6" />
         <p className="mt-6 text-sm leading-relaxed text-muted">
           Sign in with Discord to create your member profile, register for events and enter pitch

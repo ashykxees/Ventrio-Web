@@ -67,7 +67,7 @@ export default async function CoachPoliciesPage(props: {
               {needsAck && <Badge tone="gold">Acknowledgment required</Badge>}
               {acknowledged && <Badge tone="green">Acknowledged</Badge>}
             </div>
-            <h2 className="mt-3 font-display text-lg font-semibold text-cream">{policy.title}</h2>
+            <h2 className="mt-3 font-display text-lg font-semibold text-white">{policy.title}</h2>
             <details
               className="mt-3"
               open={needsAck}

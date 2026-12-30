@@ -29,7 +29,7 @@ export default async function CoachLayout({ children }: { children: React.ReactN
     return (
       <div className="container-page max-w-2xl py-20">
         <p className="eyebrow">Coach Dashboard</p>
-        <h1 className="display mt-4 text-2xl text-cream">Access pending</h1>
+        <h1 className="display mt-4 text-2xl text-white">Access pending</h1>
         <span className="gold-rule mt-6" />
         <div className="mt-8">
           <Notice title="You don't have access yet">{message}</Notice>

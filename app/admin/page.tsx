@@ -37,13 +37,13 @@ export default async function AdminOverviewPage() {
 
   return (
     <div>
-      <h1 className="font-display text-xl font-semibold text-cream">Overview</h1>
+      <h1 className="font-display text-xl font-semibold text-white">Overview</h1>
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {stats.map((stat) => {
           const content = (
             <>
               <p className="text-xs text-muted">{stat.label}</p>
-              <p className="mt-3 font-display text-3xl font-semibold text-cream">{stat.value}</p>
+              <p className="mt-3 font-display text-3xl font-semibold text-white">{stat.value}</p>
               {stat.note && <p className="mt-1 text-xs text-muted">{stat.note}</p>}
             </>
           );
@@ -68,7 +68,7 @@ export default async function AdminOverviewPage() {
       </div>
       <section className="card mt-10 space-y-5 p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="font-display text-base font-semibold text-cream">Launch</h2>
+          <h2 className="font-display text-base font-semibold text-white">Launch</h2>
           <div className="flex gap-2">
             <Badge tone={launched ? "green" : "gold"}>{launched ? "Site launched" : "Teaser mode"}</Badge>
             <Badge tone={botReady ? "green" : "red"}>
@@ -79,19 +79,19 @@ export default async function AdminOverviewPage() {
         <dl className="grid gap-4 text-sm sm:grid-cols-4">
           <div>
             <dt className="text-xs text-muted">Waiting for launch DM</dt>
-            <dd className="mt-1 font-display text-2xl text-cream">{waitlist}</dd>
+            <dd className="mt-1 font-display text-2xl text-white">{waitlist}</dd>
           </div>
           <div>
             <dt className="text-xs text-muted">Added to Discord server</dt>
-            <dd className="mt-1 font-display text-2xl text-cream">{joinedGuild}</dd>
+            <dd className="mt-1 font-display text-2xl text-white">{joinedGuild}</dd>
           </div>
           <div>
             <dt className="text-xs text-muted">Launch DMs sent</dt>
-            <dd className="mt-1 font-display text-2xl text-cream">{notified}</dd>
+            <dd className="mt-1 font-display text-2xl text-white">{notified}</dd>
           </div>
           <div>
             <dt className="text-xs text-muted">DMs failed</dt>
-            <dd className="mt-1 font-display text-2xl text-cream">{notifyFailed}</dd>
+            <dd className="mt-1 font-display text-2xl text-white">{notifyFailed}</dd>
           </div>
         </dl>
         <p className="text-sm leading-relaxed text-muted">

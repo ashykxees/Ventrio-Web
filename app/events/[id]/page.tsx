@@ -70,7 +70,7 @@ export default async function EventPage(props: PageProps<"/events/[id]">) {
             <Badge tone={badge.tone}>{badge.label}</Badge>
             <Badge>{labelFor(EVENT_TYPES, event.type)}</Badge>
           </div>
-          <h1 className="mt-6 font-display text-3xl font-semibold text-cream sm:text-4xl">{event.title}</h1>
+          <h1 className="mt-6 font-display text-3xl font-semibold text-white sm:text-4xl">{event.title}</h1>
           <span className="gold-rule mt-8" />
 
           {timing === "cancelled" && (

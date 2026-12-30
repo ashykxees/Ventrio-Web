@@ -92,7 +92,7 @@ export default async function MemberPage(props: PageProps<"/members/[handle]">) 
           )}
           <div>
             <p className="eyebrow">Ventrio member</p>
-            <h1 className="mt-2 font-display text-2xl font-semibold text-cream">{profile.displayName}</h1>
+            <h1 className="mt-2 font-display text-2xl font-semibold text-white">{profile.displayName}</h1>
             {profile.isCoach && (
               <p className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-gold/50 bg-gold/10 px-3 py-1 font-display text-xs font-semibold text-accent">
                 <BadgeCheck className="h-3.5 w-3.5" />
@@ -161,7 +161,7 @@ export default async function MemberPage(props: PageProps<"/members/[handle]">) 
       {profile.coaching && (
         <div className="card mt-6 p-8 sm:p-10">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="font-display text-lg font-semibold text-cream">Business & coaching</h2>
+            <h2 className="font-display text-lg font-semibold text-white">Business & coaching</h2>
             {profile.coaching.yearsExperience !== null && (
               <p className="text-sm text-muted">
                 {profile.coaching.yearsExperience} {profile.coaching.yearsExperience === 1 ? "year" : "years"}{" "}
@@ -215,7 +215,7 @@ export default async function MemberPage(props: PageProps<"/members/[handle]">) 
 
       {profile.products.length > 0 && (
         <div className="mt-10">
-          <h2 className="font-display text-lg font-semibold text-cream">Apps & Products</h2>
+          <h2 className="font-display text-lg font-semibold text-white">Apps & Products</h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {profile.products.map((product) => (
               <ProductCard

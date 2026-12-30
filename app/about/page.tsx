@@ -48,14 +48,14 @@ export default function AboutPage() {
       <section className="container-page grid gap-6 py-20 md:grid-cols-2">
         <div className="card p-8 sm:p-10">
           <p className="eyebrow">Mission</p>
-          <p className="mt-5 font-display text-lg leading-relaxed text-cream">
+          <p className="mt-5 font-display text-lg leading-relaxed text-white">
             Empower the next generation of entrepreneurs through practical education, meaningful connections,
             creative competition, and faith-centered growth.
           </p>
         </div>
         <div className="card p-8 sm:p-10">
           <p className="eyebrow">Vision</p>
-          <p className="mt-5 font-display text-lg leading-relaxed text-cream">
+          <p className="mt-5 font-display text-lg leading-relaxed text-white">
             Help young leaders build businesses with integrity, develop their character, and use their skills
             to make a positive impact.
           </p>
@@ -108,7 +108,7 @@ export default function AboutPage() {
                 className="h-6 w-6 text-accent"
                 strokeWidth={1.5}
               />
-              <h3 className="mt-5 font-display text-xs font-semibold text-cream">{title}</h3>
+              <h3 className="mt-5 font-display text-xs font-semibold text-white">{title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-muted">{text}</p>
             </div>
           ))}
@@ -117,7 +117,7 @@ export default function AboutPage() {
 
       <section className="border-t border-line">
         <div className="container-page flex flex-col items-start justify-between gap-6 py-16 sm:flex-row sm:items-center">
-          <p className="display text-xl text-cream">Build better together.</p>
+          <p className="display text-xl text-white">Build better together.</p>
           <div className="flex flex-col gap-3 sm:flex-row">
             <Link
               href="/community"

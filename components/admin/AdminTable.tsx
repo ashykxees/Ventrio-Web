@@ -17,7 +17,7 @@ export function AdminListHeader({
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="font-display text-xl font-semibold text-cream">{title}</h1>
+        <h1 className="font-display text-xl font-semibold text-white">{title}</h1>
         {newHref && (
           <Link
             href={newHref}

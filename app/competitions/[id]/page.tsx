@@ -82,7 +82,7 @@ export default async function CompetitionPage(props: PageProps<"/competitions/[i
             <Badge tone={PHASE_TONE[competition.phase]}>
               {labelFor(COMPETITION_PHASES, competition.phase)}
             </Badge>
-            <h1 className="mt-6 font-display text-3xl font-semibold text-cream sm:text-4xl">
+            <h1 className="mt-6 font-display text-3xl font-semibold text-white sm:text-4xl">
               {competition.title}
             </h1>
             <span className="gold-rule mt-8" />

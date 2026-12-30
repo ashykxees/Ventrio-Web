@@ -33,7 +33,7 @@ export default async function AdminEventPage(props: PageProps<"/admin/events/[id
           >
             ← Events
           </Link>
-          <h1 className="mt-2 font-display text-xl font-semibold text-cream">
+          <h1 className="mt-2 font-display text-xl font-semibold text-white">
             {isNew ? "New event" : "Edit event"}
           </h1>
         </div>
@@ -60,7 +60,7 @@ export default async function AdminEventPage(props: PageProps<"/admin/events/[id
 
       {event && (
         <section className="border-t border-line pt-8">
-          <h2 className="font-display text-base font-semibold text-cream">
+          <h2 className="font-display text-base font-semibold text-white">
             Registrations ({registrations.length})
           </h2>
           {registrations.length === 0 ? (

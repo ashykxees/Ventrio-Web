@@ -17,7 +17,7 @@ export function Teaser({ member }: { member: CurrentMember | null }) {
       <div className="container-page flex flex-col items-center py-20 text-center">
         <VMark className="h-auto w-16 text-gold" />
         <p className="eyebrow mt-10">Coming soon</p>
-        <h1 className="display mt-4 max-w-3xl text-5xl text-cream sm:text-6xl">
+        <h1 className="display mt-4 max-w-3xl text-5xl text-white sm:text-6xl">
           You&apos;re young. Build it anyway.
         </h1>
         <p className="mt-6 max-w-xl text-xl leading-relaxed text-muted">
@@ -35,7 +35,7 @@ export function Teaser({ member }: { member: CurrentMember | null }) {
                   size={52}
                 />
                 <div>
-                  <p className="flex items-center gap-2 font-display font-semibold text-cream">
+                  <p className="flex items-center gap-2 font-display font-semibold text-white">
                     <Check className="h-4 w-4 text-accent" />
                     You&apos;re on the list
                   </p>
