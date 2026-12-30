@@ -37,7 +37,7 @@ export function SiteFooter() {
   const invite = getDiscordInviteUrl();
 
   return (
-    <footer className="border-t border-line bg-charcoal">
+    <footer className="border-t border-line bg-paper">
       <div className="container-page grid gap-12 py-16 md:grid-cols-[1.4fr_repeat(3,1fr)]">
         <div>
           <Link
@@ -46,15 +46,15 @@ export function SiteFooter() {
             aria-label="Ventrio home"
           >
             <VMark className="h-9 w-auto text-gold" />
-            <span className="font-display text-lg font-semibold tracking-[0.42em] text-cream">VENTRIO</span>
+            <span className="font-display text-2xl font-bold tracking-tight text-navy">Ventrio</span>
           </Link>
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate">
+          <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">
             {site.tagline} A community for young entrepreneurs ages 13–19.
           </p>
-          <p className="mt-6 text-sm text-slate">
+          <p className="mt-6 text-sm text-muted">
             <a
               href={`mailto:${email}`}
-              className="text-cream hover:text-gold"
+              className="text-navy hover:text-accent"
             >
               {email}
             </a>
@@ -64,7 +64,7 @@ export function SiteFooter() {
               href={invite}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-2 inline-block text-sm text-slate hover:text-gold"
+              className="mt-2 inline-block text-sm text-muted hover:text-accent"
             >
               Join the Discord
             </a>
@@ -79,7 +79,7 @@ export function SiteFooter() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-slate transition-colors hover:text-cream"
+                    className="text-sm text-muted transition-colors hover:text-navy"
                   >
                     {link.label}
                   </Link>
@@ -91,9 +91,9 @@ export function SiteFooter() {
       </div>
 
       <div className="border-t border-line">
-        <div className="container-page flex flex-col gap-2 py-6 text-xs text-slate sm:flex-row sm:items-center sm:justify-between">
+        <div className="container-page flex flex-col gap-2 py-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Ventrio. All rights reserved.</p>
-          <p className="font-display tracking-[0.28em] text-gold uppercase">{site.supportingLine}</p>
+          <p className="text-accent">{site.supportingLine}</p>
         </div>
       </div>
     </footer>

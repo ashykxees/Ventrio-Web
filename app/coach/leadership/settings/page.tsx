@@ -27,14 +27,15 @@ export default async function LeadershipSettingsPage() {
         description={
           row
             ? `Last changed by ${names.get(row.updatedById) ?? "—"} on ${formatDateTime(row.updatedAt, ctx.timezone)}.`
-            : "Blank fields show as \"Not configured\" to coaches. Nothing here is enforced until you fill it in."
+            : 'Blank fields show as "Not configured" to coaches. Nothing here is enforced until you fill it in.'
         }
       />
       <Panel title="Access">
-        <p className="text-sm text-slate">
-          Coach roles: {getCoachRoleIds().join(", ")} (COACH_ROLE_IDS). Leadership: Discord IDs in ADMIN_DISCORD_IDS
-          {leadershipRoles.length ? ` and roles ${leadershipRoles.join(", ")} (LEADERSHIP_ROLE_IDS)` : ""}. These are set as Railway
-          variables. Notifications are in-app only.
+        <p className="text-sm text-muted">
+          Coach roles: {getCoachRoleIds().join(", ")} (COACH_ROLE_IDS). Leadership: Discord IDs in
+          ADMIN_DISCORD_IDS
+          {leadershipRoles.length ? ` and roles ${leadershipRoles.join(", ")} (LEADERSHIP_ROLE_IDS)` : ""}.
+          These are set as Railway variables. Notifications are in-app only.
         </p>
       </Panel>
       <ActionForm
@@ -95,11 +96,12 @@ export default async function LeadershipSettingsPage() {
           {logs.length === 0 ? (
             <Empty>No administrative actions yet.</Empty>
           ) : (
-            <ul className="space-y-2 text-sm text-slate">
+            <ul className="space-y-2 text-sm text-muted">
               {logs.map((log) => (
                 <li key={log.id}>
-                  <span className="text-cream">{names.get(log.actorId) ?? log.actorId}</span> · {log.action.replace(/_/g, " ").toLowerCase()} ·{" "}
-                  {log.entityType} · {formatDateTime(log.createdAt, ctx.timezone)}
+                  <span className="text-navy">{names.get(log.actorId) ?? log.actorId}</span> ·{" "}
+                  {log.action.replace(/_/g, " ").toLowerCase()} · {log.entityType} ·{" "}
+                  {formatDateTime(log.createdAt, ctx.timezone)}
                 </li>
               ))}
             </ul>

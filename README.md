@@ -3,13 +3,13 @@
 **Build Better Together.** — the website for Ventrio, a community for young entrepreneurs ages 13–19 to learn business, build ideas, compete, connect, and grow in faith.
 
 - **Stack:** Next.js 16 (App Router) · Auth.js v5 (Discord OAuth2) · Prisma 6 + SQLite · Tailwind CSS v4
-- **Brand:** Charcoal `#0B0B0D`, Warm Gold `#D4AF6B`, Cream `#F5F5F0`, Slate `#9CA3AF`, Graphite `#374151`; Montserrat for headings, Inter for body text. Logo files live in `public/brand/`.
+- **Brand:** Off-white `#FAFAF7` background, deep navy `#1E2A38` text, marigold `#F2A93B` buttons with navy text; the V logo stays Warm Gold `#D4AF6B`. Bricolage Grotesque for headlines, Source Sans 3 for body text. Home page photos are set in `lib/photos.ts`, member quotes in `lib/testimonials.ts`, and the founder story in `lib/founder.ts`. Logo files live in `public/brand/`.
 
 ## Pages
 
 | Route | Purpose | Access |
 | --- | --- | --- |
-| `/` | Brand intro, features, upcoming events, mission | Public |
+| `/` | Headline, founder story, what Ventrio offers, member quotes, upcoming events | Public |
 | `/about` | Mission, vision, who we serve, values | Public |
 | `/academy`, `/academy/[id]` | Lessons, classes, resources, coaching (filter by category/type) | Public; registration requires sign-in |
 | `/events`, `/events/[id]` | Event listings (filter by type/date) and registration | Public; registration requires sign-in |

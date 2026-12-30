@@ -40,7 +40,9 @@ export default async function LeadershipCoachPage(props: { params: Promise<{ id:
     prisma.policy.count({ where: { status: "PUBLISHED", requiresAck: true } }),
   ]);
   const hasRole = hasAnyRole(splitIds(coach.discordRoles), getCoachRoleIds());
-  const roleOptions = Array.from(new Set([...config.coachRoles, ...(coach.coachRole ? [coach.coachRole] : [])]));
+  const roleOptions = Array.from(
+    new Set([...config.coachRoles, ...(coach.coachRole ? [coach.coachRole] : [])]),
+  );
 
   return (
     <>
@@ -58,7 +60,7 @@ export default async function LeadershipCoachPage(props: { params: Promise<{ id:
       </PageTitle>
       <Link
         href="/coach/leadership/coaches"
-        className="text-sm text-gold"
+        className="text-sm text-accent"
       >
         ← All coaches
       </Link>
@@ -107,8 +109,12 @@ export default async function LeadershipCoachPage(props: { params: Promise<{ id:
         <div className="space-y-6">
           <Panel title="Access">
             <dl className="space-y-3">
-              <Detail label="Discord coach role">{hasRole ? "Yes" : "No — they can't open the dashboard"}</Detail>
-              <Detail label="Last checked">{coach.rolesCheckedAt ? formatDateTime(coach.rolesCheckedAt, tz) : "Never"}</Detail>
+              <Detail label="Discord coach role">
+                {hasRole ? "Yes" : "No — they can't open the dashboard"}
+              </Detail>
+              <Detail label="Last checked">
+                {coach.rolesCheckedAt ? formatDateTime(coach.rolesCheckedAt, tz) : "Never"}
+              </Detail>
               <Detail label="Policy acknowledgments">{`${acks} recorded · ${policyCount} policies require one`}</Detail>
               <Detail label="Bio">{coach.bio}</Detail>
               <Detail label="Availability">{coach.availability}</Detail>
@@ -128,7 +134,12 @@ export default async function LeadershipCoachPage(props: { params: Promise<{ id:
                 action={setCoachStatus}
                 intents={[
                   coach.status === "ACTIVE"
-                    ? { value: "DEACTIVATED", label: "Deactivate coach", variant: "danger", confirm: "Deactivate this coach? They lose dashboard access; their records are kept." }
+                    ? {
+                        value: "DEACTIVATED",
+                        label: "Deactivate coach",
+                        variant: "danger",
+                        confirm: "Deactivate this coach? They lose dashboard access; their records are kept.",
+                      }
                     : { value: "ACTIVE", label: "Reactivate coach", confirm: "Reactivate this coach?" },
                 ]}
               >
@@ -150,8 +161,8 @@ export default async function LeadershipCoachPage(props: { params: Promise<{ id:
           <List>
             {coach.sessions.map((s) => (
               <Row key={s.id}>
-                <span className="text-sm text-cream">
-                  {s.title} <span className="text-xs text-slate">{formatDateTime(s.startAt, tz)}</span>
+                <span className="text-sm text-navy">
+                  {s.title} <span className="text-xs text-muted">{formatDateTime(s.startAt, tz)}</span>
                 </span>
                 <StatusBadge
                   status={s.status}
@@ -160,7 +171,7 @@ export default async function LeadershipCoachPage(props: { params: Promise<{ id:
               </Row>
             ))}
           </List>
-          {coach.sessions.length === 0 && <p className="text-sm text-slate">None yet.</p>}
+          {coach.sessions.length === 0 && <p className="text-sm text-muted">None yet.</p>}
         </Panel>
         <Panel title="Recent requests">
           <List>
@@ -169,7 +180,7 @@ export default async function LeadershipCoachPage(props: { params: Promise<{ id:
                 key={r.id}
                 href={`/coach/leadership/requests/${r.id}`}
               >
-                <span className="text-sm text-cream">{r.title}</span>
+                <span className="text-sm text-navy">{r.title}</span>
                 <StatusBadge
                   status={r.status}
                   options={REQUEST_STATUSES}
@@ -177,7 +188,7 @@ export default async function LeadershipCoachPage(props: { params: Promise<{ id:
               </Row>
             ))}
           </List>
-          {coach.requests.length === 0 && <p className="text-sm text-slate">None yet.</p>}
+          {coach.requests.length === 0 && <p className="text-sm text-muted">None yet.</p>}
         </Panel>
         <Panel title="Tasks">
           <List>
@@ -186,7 +197,7 @@ export default async function LeadershipCoachPage(props: { params: Promise<{ id:
                 key={a.id}
                 href={`/coach/leadership/tasks/${a.taskId}`}
               >
-                <span className="text-sm text-cream">{a.task.title}</span>
+                <span className="text-sm text-navy">{a.task.title}</span>
                 <StatusBadge
                   status={a.status}
                   options={TASK_STATUSES}
@@ -194,10 +205,10 @@ export default async function LeadershipCoachPage(props: { params: Promise<{ id:
               </Row>
             ))}
           </List>
-          {coach.tasks.length === 0 && <p className="text-sm text-slate">None yet.</p>}
+          {coach.tasks.length === 0 && <p className="text-sm text-muted">None yet.</p>}
         </Panel>
         <Panel title="Projects & reviews">
-          <ul className="space-y-2 text-sm text-slate">
+          <ul className="space-y-2 text-sm text-muted">
             {coach.assignments.map((a) => (
               <li key={a.id}>Project: {a.project.title}</li>
             ))}
@@ -205,9 +216,10 @@ export default async function LeadershipCoachPage(props: { params: Promise<{ id:
               <li key={r.id}>
                 <Link
                   href={`/coach/leadership/reviews/${r.id}`}
-                  className="text-gold"
+                  className="text-accent"
                 >
-                  Review {formatDate(r.periodStart, "UTC")} – {formatDate(r.periodEnd, "UTC")} ({r.status === "FINAL" ? "final" : "draft"})
+                  Review {formatDate(r.periodStart, "UTC")} – {formatDate(r.periodEnd, "UTC")} (
+                  {r.status === "FINAL" ? "final" : "draft"})
                 </Link>
               </li>
             ))}

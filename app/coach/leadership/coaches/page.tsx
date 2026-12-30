@@ -14,7 +14,9 @@ const STATUS = [
   { value: "DEACTIVATED", label: "Deactivated" },
 ];
 
-export default async function LeadershipCoachesPage(props: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+export default async function LeadershipCoachesPage(props: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   const searchParams = await props.searchParams;
   const ctx = await requireLeadership();
   const q = typeof searchParams.q === "string" ? searchParams.q.trim().slice(0, 80) : "";
@@ -41,8 +43,8 @@ export default async function LeadershipCoachesPage(props: { searchParams: Promi
         description="Coach access comes from the Discord coach roles. A coach appears here the first time they open the dashboard."
       />
       <Notice>
-        To add a coach, give them one of the coach roles in the Ventrio Discord server ({roleIds.join(", ")}). To remove access,
-        take the role away or deactivate them here. Deactivating keeps all their records.
+        To add a coach, give them one of the coach roles in the Ventrio Discord server ({roleIds.join(", ")}).
+        To remove access, take the role away or deactivate them here. Deactivating keeps all their records.
       </Notice>
       <form className="flex gap-3">
         <input
@@ -65,14 +67,22 @@ export default async function LeadershipCoachesPage(props: { searchParams: Promi
       >
         {coaches.map((coach) => (
           <tr key={coach.id}>
-            <td className={`${cell} text-cream`}>
+            <td className={`${cell} text-navy`}>
               {coachName(coach)}
-              <span className="block text-xs text-slate">@{coach.user.profile?.discordUsername}</span>
+              <span className="block text-xs text-muted">@{coach.user.profile?.discordUsername}</span>
             </td>
             <td className={cell}>{coach.coachRole || "—"}</td>
             <td className={cell}>
-              {hasAnyRole(splitIds(coach.discordRoles), roleIds) ? "Has coach role" : <span className="text-red-300">Role missing</span>}
-              {coach.rolesCheckedAt && <span className="block text-xs">checked {formatDate(coach.rolesCheckedAt, ctx.timezone)}</span>}
+              {hasAnyRole(splitIds(coach.discordRoles), roleIds) ? (
+                "Has coach role"
+              ) : (
+                <span className="text-red-700">Role missing</span>
+              )}
+              {coach.rolesCheckedAt && (
+                <span className="block text-xs">
+                  checked {formatDate(coach.rolesCheckedAt, ctx.timezone)}
+                </span>
+              )}
             </td>
             <td className={cell}>
               <StatusBadge
@@ -84,7 +94,7 @@ export default async function LeadershipCoachesPage(props: { searchParams: Promi
             <td className={`${cell} text-right`}>
               <Link
                 href={`/coach/leadership/coaches/${coach.id}`}
-                className="text-gold"
+                className="text-accent"
               >
                 Manage
               </Link>

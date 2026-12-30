@@ -49,7 +49,7 @@ export default async function LessonPage(props: PageProps<"/academy/[id]">) {
     <article className="container-page py-12 sm:py-16">
       <Link
         href="/academy"
-        className="inline-flex items-center gap-2 text-sm text-slate hover:text-gold"
+        className="inline-flex items-center gap-2 text-sm text-muted hover:text-accent"
       >
         <ArrowLeft className="h-4 w-4" />
         Academy
@@ -61,9 +61,9 @@ export default async function LessonPage(props: PageProps<"/academy/[id]">) {
             <Badge tone="gold">{labelFor(LESSON_CATEGORIES, lesson.category)}</Badge>
             <Badge>{labelFor(LESSON_TYPES, lesson.type)}</Badge>
           </div>
-          <h1 className="mt-6 font-display text-3xl font-semibold text-cream sm:text-4xl">{lesson.title}</h1>
+          <h1 className="mt-6 font-display text-3xl font-semibold text-navy sm:text-4xl">{lesson.title}</h1>
           <span className="gold-rule mt-8" />
-          <p className="mt-8 text-lg leading-relaxed text-cream/90">{lesson.description}</p>
+          <p className="mt-8 text-lg leading-relaxed text-navy/90">{lesson.description}</p>
           {lesson.details && (
             <div className="mt-8">
               <TextBlock text={lesson.details} />
@@ -75,19 +75,19 @@ export default async function LessonPage(props: PageProps<"/academy/[id]">) {
           <dl className="space-y-4 text-sm">
             {lesson.instructor && (
               <div className="flex gap-3">
-                <UserRound className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+                <UserRound className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
                 <div>
                   <dt className="sr-only">Instructor</dt>
-                  <dd className="text-cream">{lesson.instructor}</dd>
+                  <dd className="text-navy">{lesson.instructor}</dd>
                 </div>
               </div>
             )}
             {lesson.startsAt && (
               <div className="flex gap-3">
-                <CalendarDays className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+                <CalendarDays className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
                 <div>
                   <dt className="sr-only">When</dt>
-                  <dd className="text-cream">
+                  <dd className="text-navy">
                     {formatRange(lesson.startsAt, lesson.endsAt, lesson.timezone)}
                   </dd>
                 </div>
@@ -95,10 +95,10 @@ export default async function LessonPage(props: PageProps<"/academy/[id]">) {
             )}
             {lesson.capacity !== null && lesson.registrationStatus === "OPEN" && (
               <div className="flex gap-3">
-                <Users className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+                <Users className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
                 <div>
                   <dt className="sr-only">Spots</dt>
-                  <dd className="text-cream">
+                  <dd className="text-navy">
                     {spotsLeft} of {lesson.capacity} spots left
                   </dd>
                 </div>
@@ -129,7 +129,7 @@ export default async function LessonPage(props: PageProps<"/academy/[id]">) {
                 />
               ) : (
                 <div className="space-y-3">
-                  <p className="text-sm text-slate">Sign in to register.</p>
+                  <p className="text-sm text-muted">Sign in to register.</p>
                   <SignInWithDiscord
                     callbackUrl={`/academy/${lesson.id}`}
                     className="btn btn-gold w-full"
@@ -137,7 +137,7 @@ export default async function LessonPage(props: PageProps<"/academy/[id]">) {
                 </div>
               )
             ) : (
-              <p className="text-sm text-slate">{labelFor(LESSON_REGISTRATION, lesson.registrationStatus)}</p>
+              <p className="text-sm text-muted">{labelFor(LESSON_REGISTRATION, lesson.registrationStatus)}</p>
             )}
           </div>
         </aside>

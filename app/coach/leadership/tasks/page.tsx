@@ -102,7 +102,8 @@ export default async function LeadershipTasksPage() {
             {tasks.map((task) => {
               const done = task.assignments.filter((a) => a.status === "COMPLETED").length;
               const toReview = task.assignments.filter((a) => a.status === "SUBMITTED").length;
-              const overdue = task.dueAt && task.dueAt < now && done < task.assignments.length && task.status === "OPEN";
+              const overdue =
+                task.dueAt && task.dueAt < now && done < task.assignments.length && task.status === "OPEN";
 
               return (
                 <Row
@@ -110,10 +111,12 @@ export default async function LeadershipTasksPage() {
                   href={`/coach/leadership/tasks/${task.id}`}
                 >
                   <div>
-                    <p className="text-sm text-cream">{task.title}</p>
-                    <p className={`text-xs ${overdue ? "text-red-300" : "text-slate"}`}>
+                    <p className="text-sm text-navy">{task.title}</p>
+                    <p className={`text-xs ${overdue ? "text-red-700" : "text-muted"}`}>
                       {done}/{task.assignments.length} completed · {toReview} to review ·{" "}
-                      {task.dueAt ? `${overdue ? "Overdue · " : "Due "}${formatDateTime(task.dueAt, ctx.timezone)}` : "No deadline"}
+                      {task.dueAt
+                        ? `${overdue ? "Overdue · " : "Due "}${formatDateTime(task.dueAt, ctx.timezone)}`
+                        : "No deadline"}
                     </p>
                   </div>
                   <StatusBadge

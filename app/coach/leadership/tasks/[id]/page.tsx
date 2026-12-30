@@ -39,7 +39,14 @@ export default async function LeadershipTaskPage(props: { params: Promise<{ id: 
           <ActionForm
             action={cancelTask}
             className=""
-            intents={[{ value: "cancel", label: "Cancel task", variant: "danger", confirm: "Cancel this task for everyone who hasn't completed it?" }]}
+            intents={[
+              {
+                value: "cancel",
+                label: "Cancel task",
+                variant: "danger",
+                confirm: "Cancel this task for everyone who hasn't completed it?",
+              },
+            ]}
           >
             <Hidden
               name="id"
@@ -50,16 +57,20 @@ export default async function LeadershipTaskPage(props: { params: Promise<{ id: 
       </PageTitle>
       <Link
         href="/coach/leadership/tasks"
-        className="text-sm text-gold"
+        className="text-sm text-accent"
       >
         ← All tasks
       </Link>
       <Panel>
-        {task.description ? <TextBlock text={task.description} /> : <p className="text-sm text-slate">No description.</p>}
+        {task.description ? (
+          <TextBlock text={task.description} />
+        ) : (
+          <p className="text-sm text-muted">No description.</p>
+        )}
         <div className="mt-4 text-sm">
           <LinkList text={task.links} />
         </div>
-        {task.checklist && <p className="mt-4 text-sm whitespace-pre-line text-slate">{task.checklist}</p>}
+        {task.checklist && <p className="mt-4 text-sm whitespace-pre-line text-muted">{task.checklist}</p>}
       </Panel>
       {task.assignments.map((assignment) => {
         const next = TASK_LEADERSHIP_TRANSITIONS[assignment.status] ?? [];
@@ -76,15 +87,17 @@ export default async function LeadershipTaskPage(props: { params: Promise<{ id: 
               />
             }
           >
-            {assignment.submission && <p className="text-sm whitespace-pre-line text-cream">Submission: {assignment.submission}</p>}
+            {assignment.submission && (
+              <p className="text-sm whitespace-pre-line text-navy">Submission: {assignment.submission}</p>
+            )}
             {thread.length > 0 && (
               <ul className="mt-3 space-y-2 text-sm">
                 {thread.map((comment) => (
                   <li key={comment.id}>
-                    <span className="text-xs text-slate">
+                    <span className="text-xs text-muted">
                       {names.get(comment.authorId) ?? "—"} · {formatDateTime(comment.createdAt, ctx.timezone)}
                     </span>
-                    <p className="whitespace-pre-line text-slate">{comment.comment}</p>
+                    <p className="whitespace-pre-line text-muted">{comment.comment}</p>
                   </li>
                 ))}
               </ul>
@@ -99,7 +112,10 @@ export default async function LeadershipTaskPage(props: { params: Promise<{ id: 
                   <Select
                     label="Status"
                     name="status"
-                    options={[assignment.status, ...next].map((value) => ({ value, label: labelFor(TASK_STATUSES, value) }))}
+                    options={[assignment.status, ...next].map((value) => ({
+                      value,
+                      label: labelFor(TASK_STATUSES, value),
+                    }))}
                     defaultValue={assignment.status}
                   />
                   <TextArea

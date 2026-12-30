@@ -16,7 +16,10 @@ export default async function LeadershipRequestPage(props: { params: Promise<{ i
   const ctx = await requireLeadership();
   const request = await prisma.coachRequest.findFirst({
     where: { id, status: { not: "DRAFT" } },
-    include: { coach: { include: { user: { include: { profile: true } } } }, history: { orderBy: { createdAt: "asc" } } },
+    include: {
+      coach: { include: { user: { include: { profile: true } } } },
+      history: { orderBy: { createdAt: "asc" } },
+    },
   });
 
   if (!request) {
@@ -40,7 +43,7 @@ export default async function LeadershipRequestPage(props: { params: Promise<{ i
       </PageTitle>
       <Link
         href="/coach/leadership/requests"
-        className="text-sm text-gold"
+        className="text-sm text-accent"
       >
         ← Request queue
       </Link>
@@ -51,7 +54,9 @@ export default async function LeadershipRequestPage(props: { params: Promise<{ i
           <Detail label="Attachments">
             <LinkList text={request.links} />
           </Detail>
-          <Detail label="Reviewer">{request.reviewerId ? (names.get(request.reviewerId) ?? "—") : "Unassigned"}</Detail>
+          <Detail label="Reviewer">
+            {request.reviewerId ? (names.get(request.reviewerId) ?? "—") : "Unassigned"}
+          </Detail>
         </dl>
       </Panel>
       <Panel title="Decision">
@@ -64,7 +69,10 @@ export default async function LeadershipRequestPage(props: { params: Promise<{ i
             <Select
               label="Status"
               name="status"
-              options={[request.status, ...next].map((value) => ({ value, label: labelFor(REQUEST_STATUSES, value) }))}
+              options={[request.status, ...next].map((value) => ({
+                value,
+                label: labelFor(REQUEST_STATUSES, value),
+              }))}
               defaultValue={request.status}
             />
             <Select
@@ -94,11 +102,11 @@ export default async function LeadershipRequestPage(props: { params: Promise<{ i
           {request.history.map((entry) => (
             <li
               key={entry.id}
-              className="text-slate"
+              className="text-muted"
             >
               {entry.previousStatus && `${labelFor(REQUEST_STATUSES, entry.previousStatus)} → `}
-              <span className="text-cream">{labelFor(REQUEST_STATUSES, entry.newStatus)}</span> by {names.get(entry.actorId) ?? "—"} ·{" "}
-              {formatDateTime(entry.createdAt, ctx.timezone)}
+              <span className="text-navy">{labelFor(REQUEST_STATUSES, entry.newStatus)}</span> by{" "}
+              {names.get(entry.actorId) ?? "—"} · {formatDateTime(entry.createdAt, ctx.timezone)}
               {entry.comment && <p className="mt-1 whitespace-pre-line">{entry.comment}</p>}
             </li>
           ))}

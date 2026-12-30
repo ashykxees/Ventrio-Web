@@ -37,14 +37,14 @@ export default async function AdminOverviewPage() {
 
   return (
     <div>
-      <h1 className="font-display text-xl font-semibold text-cream">Overview</h1>
+      <h1 className="font-display text-xl font-semibold text-navy">Overview</h1>
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {stats.map((stat) => {
           const content = (
             <>
-              <p className="text-xs tracking-wide text-slate uppercase">{stat.label}</p>
-              <p className="mt-3 font-display text-3xl font-semibold text-cream">{stat.value}</p>
-              {stat.note && <p className="mt-1 text-xs text-slate">{stat.note}</p>}
+              <p className="text-xs text-muted">{stat.label}</p>
+              <p className="mt-3 font-display text-3xl font-semibold text-navy">{stat.value}</p>
+              {stat.note && <p className="mt-1 text-xs text-muted">{stat.note}</p>}
             </>
           );
 
@@ -68,7 +68,7 @@ export default async function AdminOverviewPage() {
       </div>
       <section className="card mt-10 space-y-5 p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="font-display text-base font-semibold text-cream">Launch</h2>
+          <h2 className="font-display text-base font-semibold text-navy">Launch</h2>
           <div className="flex gap-2">
             <Badge tone={launched ? "green" : "gold"}>{launched ? "Site launched" : "Teaser mode"}</Badge>
             <Badge tone={botReady ? "green" : "red"}>
@@ -78,24 +78,24 @@ export default async function AdminOverviewPage() {
         </div>
         <dl className="grid gap-4 text-sm sm:grid-cols-4">
           <div>
-            <dt className="text-xs tracking-wide text-slate uppercase">Waiting for launch DM</dt>
-            <dd className="mt-1 font-display text-2xl text-cream">{waitlist}</dd>
+            <dt className="text-xs text-muted">Waiting for launch DM</dt>
+            <dd className="mt-1 font-display text-2xl text-navy">{waitlist}</dd>
           </div>
           <div>
-            <dt className="text-xs tracking-wide text-slate uppercase">Added to Discord server</dt>
-            <dd className="mt-1 font-display text-2xl text-cream">{joinedGuild}</dd>
+            <dt className="text-xs text-muted">Added to Discord server</dt>
+            <dd className="mt-1 font-display text-2xl text-navy">{joinedGuild}</dd>
           </div>
           <div>
-            <dt className="text-xs tracking-wide text-slate uppercase">Launch DMs sent</dt>
-            <dd className="mt-1 font-display text-2xl text-cream">{notified}</dd>
+            <dt className="text-xs text-muted">Launch DMs sent</dt>
+            <dd className="mt-1 font-display text-2xl text-navy">{notified}</dd>
           </div>
           <div>
-            <dt className="text-xs tracking-wide text-slate uppercase">DMs failed</dt>
-            <dd className="mt-1 font-display text-2xl text-cream">{notifyFailed}</dd>
+            <dt className="text-xs text-muted">DMs failed</dt>
+            <dd className="mt-1 font-display text-2xl text-navy">{notifyFailed}</dd>
           </div>
         </dl>
-        <p className="text-sm leading-relaxed text-slate">
-          Setting <code className="text-cream">SITE_LAUNCHED=true</code> opens the full site and automatically
+        <p className="text-sm leading-relaxed text-muted">
+          Setting <code className="text-navy">SITE_LAUNCHED=true</code> opens the full site and automatically
           DMs everyone on the waitlist once, about 15 seconds after the deploy starts. Use the button to retry
           for anyone who signed up afterwards.
         </p>
@@ -105,9 +105,9 @@ export default async function AdminOverviewPage() {
         />
       </section>
 
-      <p className="mt-10 text-sm text-slate">
+      <p className="mt-10 text-sm text-muted">
         Admin access is granted by Discord user ID through the{" "}
-        <code className="text-cream">ADMIN_DISCORD_IDS</code> environment variable.
+        <code className="text-navy">ADMIN_DISCORD_IDS</code> environment variable.
       </p>
     </div>
   );

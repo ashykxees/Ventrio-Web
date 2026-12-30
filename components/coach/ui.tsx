@@ -3,7 +3,13 @@ import { Badge } from "@/components/ui";
 import { STATUS_TONE } from "@/lib/coach/constants";
 import { labelFor } from "@/lib/constants";
 
-export function StatusBadge({ status, options }: { status: string; options: { value: string; label: string }[] }) {
+export function StatusBadge({
+  status,
+  options,
+}: {
+  status: string;
+  options: { value: string; label: string }[];
+}) {
   return <Badge tone={STATUS_TONE[status] ?? "neutral"}>{labelFor(options, status)}</Badge>;
 }
 
@@ -19,8 +25,8 @@ export function PageTitle({
   return (
     <div className="flex flex-col gap-4 border-b border-line pb-6 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <h1 className="font-display text-2xl font-semibold tracking-wide text-cream">{title}</h1>
-        {description && <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate">{description}</p>}
+        <h1 className="font-display text-2xl font-semibold text-navy">{title}</h1>
+        {description && <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">{description}</p>}
       </div>
       {children && <div className="flex flex-wrap gap-2">{children}</div>}
     </div>
@@ -42,7 +48,7 @@ export function Panel({
     <section className={`card p-5 sm:p-6 ${className}`}>
       {(title || action) && (
         <div className="mb-4 flex items-center justify-between gap-3">
-          {title && <h2 className="font-display text-sm font-semibold tracking-[0.14em] text-cream uppercase">{title}</h2>}
+          {title && <h2 className="font-display text-sm font-semibold text-navy">{title}</h2>}
           {action}
         </div>
       )}
@@ -51,12 +57,22 @@ export function Panel({
   );
 }
 
-export function Stat({ label, value, note, href }: { label: string; value: React.ReactNode; note?: string; href?: string }) {
+export function Stat({
+  label,
+  value,
+  note,
+  href,
+}: {
+  label: string;
+  value: React.ReactNode;
+  note?: string;
+  href?: string;
+}) {
   const content = (
     <>
-      <p className="text-xs tracking-wide text-slate uppercase">{label}</p>
-      <p className="mt-2 font-display text-2xl font-semibold text-cream">{value}</p>
-      {note && <p className="mt-1 text-xs text-slate">{note}</p>}
+      <p className="text-xs text-muted">{label}</p>
+      <p className="mt-2 font-display text-2xl font-semibold text-navy">{value}</p>
+      {note && <p className="mt-1 text-xs text-muted">{note}</p>}
     </>
   );
 
@@ -73,7 +89,11 @@ export function Stat({ label, value, note, href }: { label: string; value: React
 }
 
 export function Empty({ children }: { children: React.ReactNode }) {
-  return <p className="rounded-lg border border-dashed border-line-strong px-4 py-8 text-center text-sm text-slate">{children}</p>;
+  return (
+    <p className="rounded-lg border border-dashed border-line-strong px-4 py-8 text-center text-sm text-muted">
+      {children}
+    </p>
+  );
 }
 
 export function Row({ href, children }: { href?: string; children: React.ReactNode }) {
@@ -82,7 +102,7 @@ export function Row({ href, children }: { href?: string; children: React.ReactNo
   return href ? (
     <Link
       href={href}
-      className={`${className} -mx-2 rounded-md px-2 hover:bg-panel`}
+      className={`${className} -mx-2 rounded-md px-2 hover:bg-sand`}
     >
       {children}
     </Link>
@@ -98,8 +118,8 @@ export function List({ children }: { children: React.ReactNode }) {
 export function Detail({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <dt className="text-xs tracking-wide text-slate uppercase">{label}</dt>
-      <dd className="mt-1 text-sm whitespace-pre-line text-cream">{children || "—"}</dd>
+      <dt className="text-xs text-muted">{label}</dt>
+      <dd className="mt-1 text-sm whitespace-pre-line text-navy">{children || "—"}</dd>
     </div>
   );
 }
@@ -108,7 +128,7 @@ export function LinkList({ text }: { text: string }) {
   const links = text.split(/\s+/).filter((link) => /^https:\/\//i.test(link));
 
   if (links.length === 0) {
-    return <span className="text-slate">—</span>;
+    return <span className="text-muted">—</span>;
   }
 
   return (
@@ -119,7 +139,7 @@ export function LinkList({ text }: { text: string }) {
             href={link}
             target="_blank"
             rel="noopener noreferrer"
-            className="break-all text-gold hover:text-gold-soft"
+            className="break-all text-accent hover:text-navy"
           >
             {link}
           </a>

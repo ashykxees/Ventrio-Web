@@ -14,8 +14,13 @@ export async function CallFeedbackPanel({ coachId, timezone }: { coachId: string
     }),
     prisma.coachCall.count({ where: { coachId, endedAt: { not: null } } }),
   ]);
-  const average = feedback.length ? feedback.reduce((total, f) => total + f.rating, 0) / feedback.length : null;
-  const counts = [5, 4, 3, 2, 1].map((rating) => ({ rating, count: feedback.filter((f) => f.rating === rating).length }));
+  const average = feedback.length
+    ? feedback.reduce((total, f) => total + f.rating, 0) / feedback.length
+    : null;
+  const counts = [5, 4, 3, 2, 1].map((rating) => ({
+    rating,
+    count: feedback.filter((f) => f.rating === rating).length,
+  }));
 
   return (
     <Panel title="Member feedback from calls">
@@ -28,10 +33,11 @@ export async function CallFeedbackPanel({ coachId, timezone }: { coachId: string
       ) : (
         <div className="grid gap-6 lg:grid-cols-[14rem_1fr]">
           <div>
-            <p className="font-display text-4xl font-semibold text-cream">{average!.toFixed(1)}</p>
-            <p className="mt-1 text-gold">{stars(Math.round(average!))}</p>
-            <p className="mt-1 text-xs text-slate">
-              {feedback.length} rating{feedback.length === 1 ? "" : "s"} across {calls} tracked call{calls === 1 ? "" : "s"}
+            <p className="font-display text-4xl font-semibold text-navy">{average!.toFixed(1)}</p>
+            <p className="mt-1 text-accent">{stars(Math.round(average!))}</p>
+            <p className="mt-1 text-xs text-muted">
+              {feedback.length} rating{feedback.length === 1 ? "" : "s"} across {calls} tracked call
+              {calls === 1 ? "" : "s"}
             </p>
             <div className="mt-4 space-y-1">
               {counts.map(({ rating, count }) => (
@@ -39,14 +45,14 @@ export async function CallFeedbackPanel({ coachId, timezone }: { coachId: string
                   key={rating}
                   className="grid grid-cols-[2.5rem_1fr_2rem] items-center gap-2 text-xs"
                 >
-                  <span className="text-slate">{rating}★</span>
-                  <span className="h-1.5 rounded-full bg-panel">
+                  <span className="text-muted">{rating}★</span>
+                  <span className="h-1.5 rounded-full bg-sand">
                     <span
-                      className="block h-1.5 rounded-full bg-gold"
+                      className="block h-1.5 rounded-full bg-marigold"
                       style={{ width: `${Math.round((count / feedback.length) * 100)}%` }}
                     />
                   </span>
-                  <span className="text-right text-cream">{count}</span>
+                  <span className="text-right text-navy">{count}</span>
                 </div>
               ))}
             </div>
@@ -57,9 +63,9 @@ export async function CallFeedbackPanel({ coachId, timezone }: { coachId: string
                 key={entry.id}
                 className="border-b border-line pb-4 last:border-0"
               >
-                <p className="text-sm text-gold">{stars(entry.rating)}</p>
-                <p className="mt-1 text-sm whitespace-pre-line text-cream">{entry.comment}</p>
-                <p className="mt-1 text-xs text-slate">
+                <p className="text-sm text-accent">{stars(entry.rating)}</p>
+                <p className="mt-1 text-sm whitespace-pre-line text-navy">{entry.comment}</p>
+                <p className="mt-1 text-xs text-muted">
                   {entry.call.session?.title ?? "Coaching call"} · {formatDate(entry.createdAt, timezone)}
                 </p>
               </li>

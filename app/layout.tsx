@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import { Inter, Montserrat } from "next/font/google";
+import { Bricolage_Grotesque, Source_Sans_3 } from "next/font/google";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { TeaserFooter } from "@/components/Teaser";
 import { Logo } from "@/components/Logo";
-import { BootScreen, bootScript } from "@/components/BootScreen";
 import { getCurrentMemberSafe } from "@/lib/session";
 import { isSiteLaunched, site } from "@/lib/site";
 import { headers } from "next/headers";
@@ -15,14 +14,13 @@ import "./globals.css";
 // (the Railway volume holding the SQLite file is not mounted during builds).
 export const dynamic = "force-dynamic";
 
-const montserrat = Montserrat({
-  variable: "--font-montserrat",
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
 });
 
-const inter = Inter({
-  variable: "--font-inter",
+const sourceSans = Source_Sans_3({
+  variable: "--font-source-sans",
   subsets: ["latin"],
 });
 
@@ -60,15 +58,13 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${montserrat.variable} ${inter.variable}`}
+      className={`${bricolage.variable} ${sourceSans.variable}`}
       suppressHydrationWarning
     >
       <body className="flex min-h-screen flex-col">
-        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
-        <BootScreen />
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-md focus:bg-gold focus:px-4 focus:py-2 focus:text-charcoal"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-md focus:bg-marigold focus:px-4 focus:py-2 focus:text-navy"
         >
           Skip to content
         </a>
@@ -81,7 +77,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         ) : (
           <>
             {!launched && (
-              <p className="bg-gold px-4 py-1.5 text-center text-xs font-medium text-charcoal">
+              <p className="bg-marigold px-4 py-2 text-center text-sm font-medium text-navy">
                 Admin preview — visitors only see the teaser page until SITE_LAUNCHED=true.
               </p>
             )}

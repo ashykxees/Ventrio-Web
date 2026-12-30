@@ -63,27 +63,25 @@ export default async function CompetitionsPage() {
               key={step.title}
               className="card p-6"
             >
-              <p className="font-display text-sm font-semibold tracking-[0.2em] text-gold">
+              <p className="font-display text-sm font-semibold text-accent">
                 {String(index + 1).padStart(2, "0")}
               </p>
-              <h3 className="mt-4 font-display text-sm font-semibold text-cream">{step.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate">{step.text}</p>
+              <h3 className="mt-4 font-display text-sm font-semibold text-navy">{step.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{step.text}</p>
             </li>
           ))}
         </ol>
         <dl className="mt-10 grid gap-x-8 gap-y-4 border-t border-line pt-8 text-sm sm:grid-cols-2 lg:grid-cols-4">
           {PHASES.map((phase) => (
             <div key={phase.label}>
-              <dt className="font-display text-xs font-semibold tracking-[0.2em] text-cream uppercase">
-                {phase.label}
-              </dt>
-              <dd className="mt-1 text-slate">{phase.text}</dd>
+              <dt className="font-display text-xs font-semibold text-navy">{phase.label}</dt>
+              <dd className="mt-1 text-muted">{phase.text}</dd>
             </div>
           ))}
         </dl>
       </section>
 
-      <section className="border-t border-line bg-ink">
+      <section className="border-t border-line bg-sand">
         <div className="container-page py-16 sm:py-20">
           <SectionHeading
             eyebrow="Competitions"

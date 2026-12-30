@@ -31,21 +31,21 @@ export default async function AdminSubmissionsPage(props: PageProps<"/admin/comp
       <div>
         <Link
           href="/admin/competitions"
-          className="text-sm text-slate hover:text-gold"
+          className="text-sm text-muted hover:text-accent"
         >
           ← Competitions
         </Link>
-        <h1 className="mt-2 font-display text-xl font-semibold text-cream">
+        <h1 className="mt-2 font-display text-xl font-semibold text-navy">
           {competition.title} — submissions
         </h1>
-        <p className="mt-2 text-sm text-slate">
+        <p className="mt-2 text-sm text-muted">
           Scores and feedback are shown only to the member who submitted. Judging criteria are published on
           the competition page.
         </p>
       </div>
 
       {competition.submissions.length === 0 ? (
-        <p className="card px-6 py-12 text-center text-sm text-slate">No submissions yet.</p>
+        <p className="card px-6 py-12 text-center text-sm text-muted">No submissions yet.</p>
       ) : (
         <div className="space-y-6">
           {competition.submissions.map((submission) => {
@@ -60,10 +60,10 @@ export default async function AdminSubmissionsPage(props: PageProps<"/admin/comp
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
-                      <p className="font-display font-semibold text-cream">
+                      <p className="font-display font-semibold text-navy">
                         {profile?.displayName ?? "Member"}
                       </p>
-                      <p className="text-xs text-slate">
+                      <p className="text-xs text-muted">
                         @{profile?.discordUsername ?? "unknown"} ·{" "}
                         {formatDateTime(submission.updatedAt, competition.timezone)}
                       </p>
@@ -75,19 +75,19 @@ export default async function AdminSubmissionsPage(props: PageProps<"/admin/comp
                   <dl className="mt-6 space-y-4 text-sm">
                     {fields.map((field) => (
                       <div key={field.key}>
-                        <dt className="text-xs tracking-wide text-slate uppercase">{field.label}</dt>
-                        <dd className="mt-1 whitespace-pre-line text-cream">
+                        <dt className="text-xs text-muted">{field.label}</dt>
+                        <dd className="mt-1 whitespace-pre-line text-navy">
                           {field.type === "url" && answers[field.key] ? (
                             <a
                               href={answers[field.key]}
                               target="_blank"
                               rel="noopener noreferrer nofollow"
-                              className="break-all text-gold hover:text-gold-soft"
+                              className="break-all text-accent hover:text-navy"
                             >
                               {answers[field.key]}
                             </a>
                           ) : (
-                            answers[field.key] || <span className="text-slate">—</span>
+                            answers[field.key] || <span className="text-muted">—</span>
                           )}
                         </dd>
                       </div>

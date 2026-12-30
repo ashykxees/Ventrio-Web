@@ -43,11 +43,12 @@ export default async function CoachAnnouncementsPage() {
               {announcement.pinned && <Badge tone="gold">Pinned</Badge>}
               {announcement.important && <Badge tone="red">Important</Badge>}
               {announcement.reads.length === 0 && <Badge tone="blue">New</Badge>}
-              <span className="text-xs text-slate">
-                {announcement.category} · {formatDate(announcement.publishAt ?? announcement.createdAt, ctx.timezone)}
+              <span className="text-xs text-muted">
+                {announcement.category} ·{" "}
+                {formatDate(announcement.publishAt ?? announcement.createdAt, ctx.timezone)}
               </span>
             </div>
-            <h2 className="mt-3 font-display text-lg font-semibold text-cream">{announcement.title}</h2>
+            <h2 className="mt-3 font-display text-lg font-semibold text-navy">{announcement.title}</h2>
             <div className="mt-3">
               <TextBlock text={announcement.body} />
             </div>

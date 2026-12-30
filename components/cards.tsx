@@ -25,10 +25,8 @@ export function EventCard({ event, spotsLeft }: { event: Event; spotsLeft?: numb
       className="card card-hover group flex gap-5 p-5 sm:p-6"
     >
       <div className="flex h-16 w-14 shrink-0 flex-col items-center justify-center rounded-lg border border-line-strong">
-        <span className="font-display text-[0.6rem] font-semibold tracking-[0.2em] text-gold uppercase">
-          {date.month}
-        </span>
-        <span className="font-display text-xl font-semibold text-cream">{date.day}</span>
+        <span className="font-display text-xs font-semibold text-accent">{date.month}</span>
+        <span className="font-display text-xl font-semibold text-navy">{date.day}</span>
       </div>
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">
@@ -36,17 +34,17 @@ export function EventCard({ event, spotsLeft }: { event: Event; spotsLeft?: numb
           <Badge>{labelFor(EVENT_TYPES, event.type)}</Badge>
           {spotsLeft === 0 && <Badge tone="red">Full</Badge>}
         </div>
-        <h3 className="mt-3 font-display text-base font-semibold text-cream group-hover:text-gold">
+        <h3 className="mt-3 font-display text-base font-semibold text-navy group-hover:text-accent">
           {event.title}
         </h3>
-        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-slate">{event.description}</p>
-        <div className="mt-4 flex flex-col gap-1.5 text-xs text-slate sm:flex-row sm:flex-wrap sm:gap-x-5">
+        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">{event.description}</p>
+        <div className="mt-4 flex flex-col gap-1.5 text-xs text-muted sm:flex-row sm:flex-wrap sm:gap-x-5">
           <span className="inline-flex items-center gap-1.5">
-            <CalendarDays className="h-3.5 w-3.5 text-gold" />
+            <CalendarDays className="h-3.5 w-3.5 text-accent" />
             {formatRange(event.startsAt, event.endsAt, event.timezone)}
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <MapPin className="h-3.5 w-3.5 text-gold" />
+            <MapPin className="h-3.5 w-3.5 text-accent" />
             {labelFor(EVENT_FORMATS, event.format)}
             {event.location ? ` · ${event.location}` : ""}
           </span>
@@ -66,26 +64,26 @@ export function LessonCard({ lesson }: { lesson: Lesson }) {
         <Badge tone="gold">{labelFor(LESSON_CATEGORIES, lesson.category)}</Badge>
         <Badge>{labelFor(LESSON_TYPES, lesson.type)}</Badge>
       </div>
-      <h3 className="mt-4 font-display text-base font-semibold text-cream group-hover:text-gold">
+      <h3 className="mt-4 font-display text-base font-semibold text-navy group-hover:text-accent">
         {lesson.title}
       </h3>
-      <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-slate">{lesson.description}</p>
-      <div className="mt-5 space-y-1.5 border-t border-line pt-4 text-xs text-slate">
+      <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-muted">{lesson.description}</p>
+      <div className="mt-5 space-y-1.5 border-t border-line pt-4 text-xs text-muted">
         {lesson.instructor && (
           <p className="flex items-center gap-1.5">
-            <UserRound className="h-3.5 w-3.5 text-gold" />
+            <UserRound className="h-3.5 w-3.5 text-accent" />
             {lesson.instructor}
           </p>
         )}
         {lesson.startsAt && (
           <p className="flex items-center gap-1.5">
-            <CalendarDays className="h-3.5 w-3.5 text-gold" />
+            <CalendarDays className="h-3.5 w-3.5 text-accent" />
             {formatDateTime(lesson.startsAt, lesson.timezone)}
           </p>
         )}
         <p className="flex items-center justify-between gap-2">
           <span>{labelFor(LESSON_REGISTRATION, lesson.registrationStatus)}</span>
-          <ArrowUpRight className="h-4 w-4 text-gold opacity-0 transition-opacity group-hover:opacity-100" />
+          <ArrowUpRight className="h-4 w-4 text-accent opacity-0 transition-opacity group-hover:opacity-100" />
         </p>
       </div>
     </Link>
@@ -101,13 +99,13 @@ export function CompetitionCard({ competition }: { competition: Competition }) {
       <Badge tone={PHASE_TONE[competition.phase] ?? "neutral"}>
         {labelFor(COMPETITION_PHASES, competition.phase)}
       </Badge>
-      <h3 className="mt-4 font-display text-lg font-semibold text-cream group-hover:text-gold">
+      <h3 className="mt-4 font-display text-lg font-semibold text-navy group-hover:text-accent">
         {competition.title}
       </h3>
-      <p className="mt-2 flex-1 text-sm leading-relaxed text-slate">{competition.summary}</p>
+      <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{competition.summary}</p>
       {competition.deadline && (
-        <p className="mt-5 border-t border-line pt-4 text-xs text-slate">
-          <span className="text-gold">Deadline</span> ·{" "}
+        <p className="mt-5 border-t border-line pt-4 text-xs text-muted">
+          <span className="text-accent">Deadline</span> ·{" "}
           {formatDateTime(competition.deadline, competition.timezone)}
         </p>
       )}

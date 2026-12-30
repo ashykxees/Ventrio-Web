@@ -31,22 +31,26 @@ export default async function CoachSessionsPage() {
       />
       <div className="grid gap-4 sm:grid-cols-3">
         <div className="card p-5">
-          <p className="text-xs tracking-wide text-slate uppercase">This week</p>
-          <p className="mt-2 text-sm text-cream">Week of {formatDate(weekStartUtc(weekKey), "UTC")}</p>
+          <p className="text-xs text-muted">This week</p>
+          <p className="mt-2 text-sm text-navy">Week of {formatDate(weekStartUtc(weekKey), "UTC")}</p>
         </div>
         <div className="card p-5">
-          <p className="text-xs tracking-wide text-slate uppercase">Weekly call</p>
-          <p className={`mt-2 text-sm ${weekly ? "text-emerald-300" : "text-gold"}`}>
+          <p className="text-xs text-muted">Weekly call</p>
+          <p className={`mt-2 text-sm ${weekly ? "text-emerald-700" : "text-accent"}`}>
             {weekly ? `Scheduled · ${formatDateTime(weekly.startAt, tz)}` : "Not scheduled yet"}
           </p>
         </div>
         <div className="card p-5">
-          <p className="text-xs tracking-wide text-slate uppercase">Scheduling deadline</p>
-          <p className="mt-2 text-sm text-cream">{notConfigured(config.schedulingDeadline)}</p>
+          <p className="text-xs text-muted">Scheduling deadline</p>
+          <p className="mt-2 text-sm text-navy">{notConfigured(config.schedulingDeadline)}</p>
         </div>
       </div>
-      {!weekly && <Notice tone="warning">You haven&apos;t scheduled your weekly coaching call for this week.</Notice>}
-      {config.cancellationRules && <Notice title="Cancellation and rescheduling">{config.cancellationRules}</Notice>}
+      {!weekly && (
+        <Notice tone="warning">You haven&apos;t scheduled your weekly coaching call for this week.</Notice>
+      )}
+      {config.cancellationRules && (
+        <Notice title="Cancellation and rescheduling">{config.cancellationRules}</Notice>
+      )}
 
       <Panel title="Schedule a session">
         <SessionForm
@@ -84,7 +88,14 @@ function SessionList({
   sessions,
   tz,
 }: {
-  sessions: { id: string; title: string; startAt: Date; status: string; weekKey: string | null; sessionType: string }[];
+  sessions: {
+    id: string;
+    title: string;
+    startAt: Date;
+    status: string;
+    weekKey: string | null;
+    sessionType: string;
+  }[];
   tz: string;
 }) {
   return (
@@ -95,11 +106,11 @@ function SessionList({
           href={`/coach/sessions/${session.id}`}
         >
           <div>
-            <p className="text-sm text-cream">
+            <p className="text-sm text-navy">
               {session.title}
-              {session.weekKey && <span className="ml-2 text-xs text-gold">Weekly call</span>}
+              {session.weekKey && <span className="ml-2 text-xs text-accent">Weekly call</span>}
             </p>
-            <p className="text-xs text-slate">
+            <p className="text-xs text-muted">
               {session.sessionType} · {formatDateTime(session.startAt, tz)}
             </p>
           </div>

@@ -40,9 +40,9 @@ export default async function LoginPage(props: PageProps<"/login">) {
     <section className="container-page flex justify-center py-20 sm:py-28">
       <div className="card w-full max-w-md p-8 text-center sm:p-10">
         <VMark className="mx-auto h-12 w-auto text-gold" />
-        <h1 className="display mt-8 text-2xl text-cream">Welcome to Ventrio</h1>
+        <h1 className="display mt-8 text-2xl text-navy">Welcome to Ventrio</h1>
         <span className="gold-rule mx-auto mt-6" />
-        <p className="mt-6 text-sm leading-relaxed text-slate">
+        <p className="mt-6 text-sm leading-relaxed text-muted">
           Sign in with Discord to create your member profile, register for events and enter pitch
           competitions.
         </p>
@@ -74,19 +74,19 @@ export default async function LoginPage(props: PageProps<"/login">) {
           )}
         </div>
 
-        <p className="mt-8 text-xs leading-relaxed text-slate">
+        <p className="mt-8 text-xs leading-relaxed text-muted">
           We only request your Discord username and avatar — never your email, servers or messages. We&apos;ll
           never ask for your Discord password or token. By signing in you agree to our{" "}
           <Link
             href="/terms"
-            className="text-cream hover:text-gold"
+            className="text-navy hover:text-accent"
           >
             Terms
           </Link>{" "}
           and{" "}
           <Link
             href="/privacy"
-            className="text-cream hover:text-gold"
+            className="text-navy hover:text-accent"
           >
             Privacy Policy
           </Link>

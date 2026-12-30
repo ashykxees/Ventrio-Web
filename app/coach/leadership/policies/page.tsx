@@ -12,7 +12,10 @@ export default async function LeadershipPoliciesPage() {
   await requireLeadership();
   const [coaches, policies] = await Promise.all([
     getActiveCoaches(),
-    prisma.policy.findMany({ include: { versions: { include: { acks: true } } }, orderBy: [{ category: "asc" }, { title: "asc" }] }),
+    prisma.policy.findMany({
+      include: { versions: { include: { acks: true } } },
+      orderBy: [{ category: "asc" }, { title: "asc" }],
+    }),
   ]);
   const coachUserIds = coaches.map((c) => c.userId);
 
@@ -54,12 +57,17 @@ export default async function LeadershipPoliciesPage() {
       </Panel>
       <Panel title="Policies">
         {policies.length === 0 ? (
-          <Empty>No policies yet. Coaches see &quot;Policy pending leadership approval&quot; until one is published.</Empty>
+          <Empty>
+            No policies yet. Coaches see &quot;Policy pending leadership approval&quot; until one is
+            published.
+          </Empty>
         ) : (
           <List>
             {policies.map((policy) => {
               const current = policy.versions.find((v) => v.version === policy.currentVersion);
-              const acked = current ? coachUserIds.filter((id) => current.acks.some((a) => a.userId === id)).length : 0;
+              const acked = current
+                ? coachUserIds.filter((id) => current.acks.some((a) => a.userId === id)).length
+                : 0;
 
               return (
                 <Row
@@ -67,10 +75,12 @@ export default async function LeadershipPoliciesPage() {
                   href={`/coach/leadership/policies/${policy.id}`}
                 >
                   <div>
-                    <p className="text-sm text-cream">{policy.title}</p>
-                    <p className="text-xs text-slate">
+                    <p className="text-sm text-navy">{policy.title}</p>
+                    <p className="text-xs text-muted">
                       {policy.category} · v{policy.currentVersion || "—"}
-                      {policy.requiresAck && current && ` · ${acked}/${coachUserIds.length} active coaches acknowledged`}
+                      {policy.requiresAck &&
+                        current &&
+                        ` · ${acked}/${coachUserIds.length} active coaches acknowledged`}
                     </p>
                   </div>
                   <StatusBadge

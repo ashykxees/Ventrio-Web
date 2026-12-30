@@ -12,30 +12,55 @@ import { parseRange } from "@/lib/coach/range";
 
 export const metadata = { title: "Leadership" };
 
-export default async function LeadershipOverviewPage(props: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+export default async function LeadershipOverviewPage(props: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   const searchParams = await props.searchParams;
   const ctx = await requireLeadership();
   const tz = ctx.timezone;
   const now = new Date();
   const weekKey = isoWeekKey(now, tz);
   const range = parseRange(searchParams);
-  const [config, coaches, deactivated, weekSessions, upcoming, requests, submissions, pending, approved, tasks, overdue, lessons, policies, recent] =
-    await Promise.all([
-      getCoachConfig(),
-      getActiveCoaches(),
-      prisma.coachProfile.count({ where: { status: "DEACTIVATED" } }),
-      prisma.coachSession.findMany({ where: { weekKey }, select: { coachId: true } }),
-      prisma.coachSession.count({ where: { startAt: { gte: now }, status: { not: "CANCELLED" } } }),
-      prisma.coachRequest.count({ where: { status: { in: ["SUBMITTED", "UNDER_REVIEW"] } } }),
-      prisma.projectSubmission.count({ where: { status: { in: ["SUBMITTED", "UNDER_REVIEW"] } } }),
-      prisma.payrollRecord.findMany({ where: { status: "PENDING" } }),
-      prisma.payrollRecord.findMany({ where: { status: { not: "VOID" }, approvedAt: { gte: range.from, lte: range.to } } }),
-      prisma.taskAssignment.count({ where: { status: { in: ["NOT_STARTED", "IN_PROGRESS", "SUBMITTED", "REVISION"] } } }),
-      prisma.taskAssignment.count({ where: { status: { in: ["NOT_STARTED", "IN_PROGRESS", "REVISION"] }, task: { dueAt: { lt: now } } } }),
-      prisma.coachResource.count({ where: { status: "SUBMITTED" } }),
-      prisma.policy.findMany({ where: { status: "PUBLISHED", requiresAck: true, currentVersion: { gt: 0 } }, include: { versions: { include: { acks: true } } } }),
-      prisma.auditLog.findMany({ orderBy: { createdAt: "desc" }, take: 10 }),
-    ]);
+  const [
+    config,
+    coaches,
+    deactivated,
+    weekSessions,
+    upcoming,
+    requests,
+    submissions,
+    pending,
+    approved,
+    tasks,
+    overdue,
+    lessons,
+    policies,
+    recent,
+  ] = await Promise.all([
+    getCoachConfig(),
+    getActiveCoaches(),
+    prisma.coachProfile.count({ where: { status: "DEACTIVATED" } }),
+    prisma.coachSession.findMany({ where: { weekKey }, select: { coachId: true } }),
+    prisma.coachSession.count({ where: { startAt: { gte: now }, status: { not: "CANCELLED" } } }),
+    prisma.coachRequest.count({ where: { status: { in: ["SUBMITTED", "UNDER_REVIEW"] } } }),
+    prisma.projectSubmission.count({ where: { status: { in: ["SUBMITTED", "UNDER_REVIEW"] } } }),
+    prisma.payrollRecord.findMany({ where: { status: "PENDING" } }),
+    prisma.payrollRecord.findMany({
+      where: { status: { not: "VOID" }, approvedAt: { gte: range.from, lte: range.to } },
+    }),
+    prisma.taskAssignment.count({
+      where: { status: { in: ["NOT_STARTED", "IN_PROGRESS", "SUBMITTED", "REVISION"] } },
+    }),
+    prisma.taskAssignment.count({
+      where: { status: { in: ["NOT_STARTED", "IN_PROGRESS", "REVISION"] }, task: { dueAt: { lt: now } } },
+    }),
+    prisma.coachResource.count({ where: { status: "SUBMITTED" } }),
+    prisma.policy.findMany({
+      where: { status: "PUBLISHED", requiresAck: true, currentVersion: { gt: 0 } },
+      include: { versions: { include: { acks: true } } },
+    }),
+    prisma.auditLog.findMany({ orderBy: { createdAt: "desc" }, take: 10 }),
+  ]);
   const booked = new Set(weekSessions.map((s) => s.coachId));
   const missing = coaches.filter((coach) => !booked.has(coach.id));
   const coachUserIds = new Set(coaches.map((c) => c.userId));
@@ -55,7 +80,10 @@ export default async function LeadershipOverviewPage(props: { searchParams: Prom
         description="Live figures from the coach dashboard database."
       />
       {!process.env.DISCORD_BOT_TOKEN && (
-        <Notice tone="warning">DISCORD_BOT_TOKEN isn&apos;t set, so coach roles can&apos;t be verified and coaches can&apos;t sign in.</Notice>
+        <Notice tone="warning">
+          DISCORD_BOT_TOKEN isn&apos;t set, so coach roles can&apos;t be verified and coaches can&apos;t sign
+          in.
+        </Notice>
       )}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Stat
@@ -130,9 +158,10 @@ export default async function LeadershipOverviewPage(props: { searchParams: Prom
             Apply
           </button>
         </form>
-        <p className="mt-4 text-sm text-slate">
+        <p className="mt-4 text-sm text-muted">
           Approved {range.fromText} to {range.toText}:{" "}
-          <span className="font-display text-lg text-cream">{formatMoney(sumCents(approved), currency)}</span> across {approved.length} record
+          <span className="font-display text-lg text-navy">{formatMoney(sumCents(approved), currency)}</span>{" "}
+          across {approved.length} record
           {approved.length === 1 ? "" : "s"}. Approved ≠ paid.
         </p>
       </Panel>
@@ -147,7 +176,7 @@ export default async function LeadershipOverviewPage(props: { searchParams: Prom
                 <Link
                   key={coach.id}
                   href={`/coach/leadership/coaches/${coach.id}`}
-                  className="block py-2 text-sm text-cream hover:text-gold"
+                  className="block py-2 text-sm text-navy hover:text-accent"
                 >
                   {coach.user.profile?.displayName ?? "Coach"}
                 </Link>
@@ -160,7 +189,7 @@ export default async function LeadershipOverviewPage(props: { searchParams: Prom
           action={
             <Link
               href="/coach/leadership/settings#audit"
-              className="text-xs text-gold"
+              className="text-xs text-accent"
             >
               Audit log
             </Link>
@@ -169,11 +198,11 @@ export default async function LeadershipOverviewPage(props: { searchParams: Prom
           {recent.length === 0 ? (
             <Empty>No administrative activity yet.</Empty>
           ) : (
-            <ul className="space-y-2 text-sm text-slate">
+            <ul className="space-y-2 text-sm text-muted">
               {recent.map((entry) => (
                 <li key={entry.id}>
-                  <span className="text-cream">{names.get(entry.actorId) ?? "Someone"}</span> {entry.action.replace(/_/g, " ").toLowerCase()} ·{" "}
-                  {formatDateTime(entry.createdAt, tz)}
+                  <span className="text-navy">{names.get(entry.actorId) ?? "Someone"}</span>{" "}
+                  {entry.action.replace(/_/g, " ").toLowerCase()} · {formatDateTime(entry.createdAt, tz)}
                 </li>
               ))}
             </ul>

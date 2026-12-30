@@ -12,7 +12,10 @@ export default async function LeadershipAnnouncementsPage() {
   const ctx = await requireLeadership();
   const [config, announcements] = await Promise.all([
     getCoachConfig(),
-    prisma.coachAnnouncement.findMany({ include: { _count: { select: { reads: true } } }, orderBy: { createdAt: "desc" } }),
+    prisma.coachAnnouncement.findMany({
+      include: { _count: { select: { reads: true } } },
+      orderBy: { createdAt: "desc" },
+    }),
   ]);
 
   return (
@@ -38,12 +41,14 @@ export default async function LeadershipAnnouncementsPage() {
                 href={`/coach/leadership/announcements/${a.id}`}
               >
                 <div>
-                  <p className="text-sm text-cream">
+                  <p className="text-sm text-navy">
                     {a.pinned && "[Pinned] "}
                     {a.title}
                   </p>
-                  <p className="text-xs text-slate">
-                    {a.audience || "All coaches"} · {a.publishAt ? formatDateTime(a.publishAt, ctx.timezone) : "Not published"} · read by {a._count.reads}
+                  <p className="text-xs text-muted">
+                    {a.audience || "All coaches"} ·{" "}
+                    {a.publishAt ? formatDateTime(a.publishAt, ctx.timezone) : "Not published"} · read by{" "}
+                    {a._count.reads}
                   </p>
                 </div>
                 <StatusBadge

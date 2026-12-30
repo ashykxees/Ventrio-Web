@@ -18,9 +18,7 @@ export function ProfileNav({ groups }: { groups: Group[] }) {
           key={group.label}
           className="shrink-0"
         >
-          <p className="hidden px-3 font-display text-[0.65rem] font-semibold tracking-[0.2em] text-slate uppercase lg:block">
-            {group.label}
-          </p>
+          <p className="hidden px-3 font-display text-xs font-semibold text-muted lg:block">{group.label}</p>
           <ul className="flex gap-1 lg:mt-2 lg:block lg:space-y-0.5">
             {group.items.map((item) => {
               const active = pathname === item.href;
@@ -31,7 +29,9 @@ export function ProfileNav({ groups }: { groups: Group[] }) {
                     href={item.href}
                     aria-current={active ? "page" : undefined}
                     className={`block rounded-md px-3 py-2 text-sm whitespace-nowrap transition-colors ${
-                      active ? "bg-gold/10 font-medium text-gold" : "text-slate hover:bg-white/5 hover:text-cream"
+                      active
+                        ? "bg-marigold/10 font-medium text-accent"
+                        : "text-muted hover:bg-navy/5 hover:text-navy"
                     }`}
                   >
                     {item.label}

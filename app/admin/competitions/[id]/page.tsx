@@ -21,11 +21,11 @@ export default async function AdminCompetitionPage(props: PageProps<"/admin/comp
         <div>
           <Link
             href="/admin/competitions"
-            className="text-sm text-slate hover:text-gold"
+            className="text-sm text-muted hover:text-accent"
           >
             ← Competitions
           </Link>
-          <h1 className="mt-2 font-display text-xl font-semibold text-cream">
+          <h1 className="mt-2 font-display text-xl font-semibold text-navy">
             {isNew ? "New competition" : "Edit competition"}
           </h1>
         </div>

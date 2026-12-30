@@ -85,7 +85,7 @@ export function ReviewForm({ submissionId, status, score, feedback, action }: Pr
         </SubmitButton>
         {state && (
           <p
-            className={`text-sm ${state.ok ? "text-emerald-300" : "text-red-300"}`}
+            className={`text-sm ${state.ok ? "text-emerald-700" : "text-red-700"}`}
             role="status"
           >
             {state.ok ? state.message : (Object.values(state.errors ?? {})[0] ?? state.message)}

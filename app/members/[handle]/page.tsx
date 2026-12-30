@@ -86,35 +86,37 @@ export default async function MemberPage(props: PageProps<"/members/[handle]">) 
               size={88}
             />
           ) : (
-            <div className="flex h-22 w-22 items-center justify-center rounded-full border border-line-strong font-display text-2xl text-gold">
+            <div className="flex h-22 w-22 items-center justify-center rounded-full border border-line-strong font-display text-2xl text-accent">
               {profile.displayName.charAt(0).toUpperCase()}
             </div>
           )}
           <div>
             <p className="eyebrow">Ventrio member</p>
-            <h1 className="mt-2 font-display text-2xl font-semibold text-cream">{profile.displayName}</h1>
+            <h1 className="mt-2 font-display text-2xl font-semibold text-navy">{profile.displayName}</h1>
             {profile.isCoach && (
-              <p className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-gold/50 bg-gold/10 px-3 py-1 font-display text-[0.65rem] font-semibold tracking-[0.18em] text-gold uppercase">
+              <p className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-marigold/50 bg-marigold/10 px-3 py-1 font-display text-xs font-semibold text-accent">
                 <BadgeCheck className="h-3.5 w-3.5" />
                 {profile.coachRole}
               </p>
             )}
-            <p className="text-sm text-slate">@{profile.handle}</p>
-            {profile.coaching?.headline && <p className="mt-2 text-sm text-cream">{profile.coaching.headline}</p>}
+            <p className="text-sm text-muted">@{profile.handle}</p>
+            {profile.coaching?.headline && (
+              <p className="mt-2 text-sm text-navy">{profile.coaching.headline}</p>
+            )}
           </div>
         </div>
 
         {profile.projectName && (
           <div className="mt-8 border-t border-line pt-6">
-            <p className="text-xs tracking-wide text-slate uppercase">Building</p>
-            <p className="mt-1 font-display text-lg text-gold">{profile.projectName}</p>
+            <p className="text-xs text-muted">Building</p>
+            <p className="mt-1 font-display text-lg text-accent">{profile.projectName}</p>
           </div>
         )}
-        {profile.bio && <p className="mt-6 leading-relaxed text-slate">{profile.bio}</p>}
+        {profile.bio && <p className="mt-6 leading-relaxed text-muted">{profile.bio}</p>}
 
         {profile.interests.length > 0 && (
           <div className="mt-8">
-            <p className="text-xs tracking-wide text-slate uppercase">Interests</p>
+            <p className="text-xs text-muted">Interests</p>
             <div className="mt-3 flex flex-wrap gap-2">
               {profile.interests.map((tag) => (
                 <Badge key={tag}>{tag}</Badge>
@@ -124,7 +126,7 @@ export default async function MemberPage(props: PageProps<"/members/[handle]">) 
         )}
         {profile.skills.length > 0 && (
           <div className="mt-6">
-            <p className="text-xs tracking-wide text-slate uppercase">Skills</p>
+            <p className="text-xs text-muted">Skills</p>
             <div className="mt-3 flex flex-wrap gap-2">
               {profile.skills.map((tag) => (
                 <Badge
@@ -145,7 +147,7 @@ export default async function MemberPage(props: PageProps<"/members/[handle]">) 
                   href={link}
                   target="_blank"
                   rel="noopener noreferrer nofollow"
-                  className="inline-flex items-center gap-2 text-sm text-cream hover:text-gold"
+                  className="inline-flex items-center gap-2 text-sm text-navy hover:text-accent"
                 >
                   {link.replace(/^https:\/\//, "")}
                   <ExternalLink className="h-3.5 w-3.5" />
@@ -159,17 +161,17 @@ export default async function MemberPage(props: PageProps<"/members/[handle]">) 
       {profile.coaching && (
         <div className="card mt-6 p-8 sm:p-10">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="font-display text-lg font-semibold text-cream">Business & coaching</h2>
+            <h2 className="font-display text-lg font-semibold text-navy">Business & coaching</h2>
             {profile.coaching.yearsExperience !== null && (
-              <p className="text-sm text-slate">
-                {profile.coaching.yearsExperience} {profile.coaching.yearsExperience === 1 ? "year" : "years"} of
-                experience
+              <p className="text-sm text-muted">
+                {profile.coaching.yearsExperience} {profile.coaching.yearsExperience === 1 ? "year" : "years"}{" "}
+                of experience
               </p>
             )}
           </div>
           {profile.coaching.expertise.length > 0 && (
             <div className="mt-6">
-              <p className="text-xs tracking-wide text-slate uppercase">Professional in</p>
+              <p className="text-xs text-muted">Professional in</p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {profile.coaching.expertise.map((tag) => (
                   <Badge
@@ -184,7 +186,7 @@ export default async function MemberPage(props: PageProps<"/members/[handle]">) 
           )}
           {profile.coaching.skills.length > 0 && (
             <div className="mt-6">
-              <p className="text-xs tracking-wide text-slate uppercase">Coaching skills</p>
+              <p className="text-xs text-muted">Coaching skills</p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {profile.coaching.skills.map((tag) => (
                   <Badge key={tag}>{tag}</Badge>
@@ -194,14 +196,16 @@ export default async function MemberPage(props: PageProps<"/members/[handle]">) 
           )}
           {profile.coaching.helpWith && (
             <div className="mt-6">
-              <p className="text-xs tracking-wide text-slate uppercase">Can help you with</p>
-              <p className="mt-2 text-sm leading-relaxed whitespace-pre-line text-slate">{profile.coaching.helpWith}</p>
+              <p className="text-xs text-muted">Can help you with</p>
+              <p className="mt-2 text-sm leading-relaxed whitespace-pre-line text-muted">
+                {profile.coaching.helpWith}
+              </p>
             </div>
           )}
           {profile.coaching.credentials && (
             <div className="mt-6">
-              <p className="text-xs tracking-wide text-slate uppercase">Experience</p>
-              <p className="mt-2 text-sm leading-relaxed whitespace-pre-line text-slate">
+              <p className="text-xs text-muted">Experience</p>
+              <p className="mt-2 text-sm leading-relaxed whitespace-pre-line text-muted">
                 {profile.coaching.credentials}
               </p>
             </div>
@@ -211,7 +215,7 @@ export default async function MemberPage(props: PageProps<"/members/[handle]">) 
 
       {profile.products.length > 0 && (
         <div className="mt-10">
-          <h2 className="font-display text-lg font-semibold text-cream">Apps & Products</h2>
+          <h2 className="font-display text-lg font-semibold text-navy">Apps & Products</h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {profile.products.map((product) => (
               <ProductCard

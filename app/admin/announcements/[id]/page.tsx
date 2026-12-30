@@ -21,11 +21,11 @@ export default async function AdminAnnouncementPage(props: PageProps<"/admin/ann
         <div>
           <Link
             href="/admin/announcements"
-            className="text-sm text-slate hover:text-gold"
+            className="text-sm text-muted hover:text-accent"
           >
             ← Announcements
           </Link>
-          <h1 className="mt-2 font-display text-xl font-semibold text-cream">
+          <h1 className="mt-2 font-display text-xl font-semibold text-navy">
             {isNew ? "New announcement" : "Edit announcement"}
           </h1>
         </div>

@@ -6,7 +6,13 @@ import type { CurrentMember } from "@/lib/session";
 
 // Sidebar layout shared by /profile/* and /settings. The coaching link uses the cached role check;
 // the coaching page itself re-verifies roles with Discord.
-export async function ProfileShell({ member, children }: { member: CurrentMember; children: React.ReactNode }) {
+export async function ProfileShell({
+  member,
+  children,
+}: {
+  member: CurrentMember;
+  children: React.ReactNode;
+}) {
   const coach = await prisma.coachProfile.findUnique({ where: { userId: member.userId } });
   const isCoach = Boolean(
     coach && coach.status === "ACTIVE" && hasAnyRole(splitIds(coach.discordRoles), getCoachRoleIds()),
@@ -50,9 +56,9 @@ export function SectionTitle({
   return (
     <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <p className="font-display text-[0.65rem] font-semibold tracking-[0.2em] text-slate uppercase">{eyebrow}</p>
-        <h1 className="mt-1.5 font-display text-2xl font-semibold text-cream">{title}</h1>
-        {description && <p className="mt-2 max-w-xl text-sm text-slate">{description}</p>}
+        <p className="font-display text-xs font-semibold text-muted">{eyebrow}</p>
+        <h1 className="mt-1.5 font-display text-2xl font-semibold text-navy">{title}</h1>
+        {description && <p className="mt-2 max-w-xl text-sm text-muted">{description}</p>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
     </div>

@@ -22,37 +22,37 @@ export default function ContactPage() {
       <section className="container-page grid max-w-4xl gap-4 py-16 md:grid-cols-2">
         <div className="card p-8">
           <Mail
-            className="h-6 w-6 text-gold"
+            className="h-6 w-6 text-accent"
             strokeWidth={1.5}
           />
-          <h2 className="mt-5 font-display text-base font-semibold text-cream">Email</h2>
+          <h2 className="mt-5 font-display text-base font-semibold text-navy">Email</h2>
           <a
             href={`mailto:${email}`}
-            className="mt-3 inline-block text-gold hover:text-gold-soft"
+            className="mt-3 inline-block text-accent hover:text-navy"
           >
             {email}
           </a>
-          <p className="mt-4 text-sm leading-relaxed text-slate">
+          <p className="mt-4 text-sm leading-relaxed text-muted">
             Parents and guardians can also use this address to ask about or delete a member&apos;s
             information.
           </p>
         </div>
         <div className="card p-8">
-          <DiscordIcon className="h-6 w-6 text-gold" />
-          <h2 className="mt-5 font-display text-base font-semibold text-cream">Discord</h2>
+          <DiscordIcon className="h-6 w-6 text-accent" />
+          <h2 className="mt-5 font-display text-base font-semibold text-navy">Discord</h2>
           {invite ? (
             <a
               href={invite}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-3 inline-block text-gold hover:text-gold-soft"
+              className="mt-3 inline-block text-accent hover:text-navy"
             >
               Join the Ventrio server
             </a>
           ) : (
-            <p className="mt-3 text-sm text-slate">The Discord invite will be published here soon.</p>
+            <p className="mt-3 text-sm text-muted">The Discord invite will be published here soon.</p>
           )}
-          <p className="mt-4 text-sm leading-relaxed text-slate">
+          <p className="mt-4 text-sm leading-relaxed text-muted">
             Message a moderator in the server for quick help or to report a safety concern.
           </p>
         </div>

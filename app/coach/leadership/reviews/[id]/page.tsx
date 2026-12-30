@@ -12,7 +12,10 @@ export default async function LeadershipReviewPage(props: { params: Promise<{ id
   const ctx = await requireLeadership();
   const [config, review] = await Promise.all([
     getCoachConfig(),
-    prisma.performanceReview.findUnique({ where: { id }, include: { coach: { include: { user: { include: { profile: true } } } } } }),
+    prisma.performanceReview.findUnique({
+      where: { id },
+      include: { coach: { include: { user: { include: { profile: true } } } } },
+    }),
   ]);
 
   if (!review) {
@@ -30,7 +33,7 @@ export default async function LeadershipReviewPage(props: { params: Promise<{ id
       />
       <Link
         href="/coach/leadership/reviews"
-        className="text-sm text-gold"
+        className="text-sm text-accent"
       >
         ← All reviews
       </Link>
@@ -47,8 +50,12 @@ export default async function LeadershipReviewPage(props: { params: Promise<{ id
             ))}
             {review.rating && <Detail label="Rating">{review.rating}</Detail>}
             <Detail label="Internal notes (leadership only)">{review.internalNotes}</Detail>
-            <Detail label="Finalized">{review.finalizedAt ? formatDate(review.finalizedAt, ctx.timezone) : ""}</Detail>
-            <Detail label="Read by coach">{review.acknowledgedAt ? formatDate(review.acknowledgedAt, ctx.timezone) : "Not yet"}</Detail>
+            <Detail label="Finalized">
+              {review.finalizedAt ? formatDate(review.finalizedAt, ctx.timezone) : ""}
+            </Detail>
+            <Detail label="Read by coach">
+              {review.acknowledgedAt ? formatDate(review.acknowledgedAt, ctx.timezone) : "Not yet"}
+            </Detail>
           </dl>
         </Panel>
       ) : (

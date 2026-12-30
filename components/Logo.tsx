@@ -29,8 +29,8 @@ export function Logo({ className = "" }: { className?: string }) {
       className={`group inline-flex items-center gap-3 ${className}`}
       aria-label="Ventrio home"
     >
-      <VMark className="h-6 w-auto text-gold transition-transform duration-200 group-hover:-translate-y-0.5" />
-      <span className="font-display text-sm font-semibold tracking-[0.42em] text-cream">VENTRIO</span>
+      <VMark className="h-6 w-auto text-gold" />
+      <span className="font-display text-xl font-bold tracking-tight text-navy">Ventrio</span>
     </Link>
   );
 }

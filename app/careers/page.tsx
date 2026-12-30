@@ -205,9 +205,9 @@ function BulletList({ items }: { items: string[] }) {
       {items.map((item) => (
         <li
           key={item}
-          className="flex gap-3 text-sm leading-relaxed text-slate"
+          className="flex gap-3 text-sm leading-relaxed text-muted"
         >
-          <Check className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+          <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
           {item}
         </li>
       ))}
@@ -245,16 +245,16 @@ export default async function CareersPage(props: PageProps<"/careers">) {
                 href={option.value === "OUTREACH" ? "/careers?team=outreach" : "/careers"}
                 aria-current={option.value === track ? "page" : undefined}
                 className={`rounded-full px-4 py-1.5 text-sm transition-colors ${
-                  option.value === track ? "bg-gold text-charcoal" : "text-slate hover:text-cream"
+                  option.value === track ? "bg-marigold text-navy" : "text-muted hover:text-navy"
                 }`}
               >
                 {option.label}
               </Link>
             ))}
           </nav>
-          <h1 className="display mt-6 max-w-3xl text-3xl text-cream sm:text-5xl">{content.heroTitle}</h1>
+          <h1 className="display mt-6 max-w-3xl text-3xl text-navy sm:text-5xl">{content.heroTitle}</h1>
           <span className="gold-rule mt-8" />
-          <p className="mt-8 max-w-2xl text-base leading-relaxed text-slate sm:text-lg">{content.heroText}</p>
+          <p className="mt-8 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">{content.heroText}</p>
           <a
             href="#apply"
             className="btn btn-gold mt-10"
@@ -278,11 +278,11 @@ export default async function CareersPage(props: PageProps<"/careers">) {
               className="card p-8"
             >
               <Icon
-                className="h-6 w-6 text-gold"
+                className="h-6 w-6 text-accent"
                 strokeWidth={1.5}
               />
-              <h3 className="mt-5 font-display text-lg font-semibold text-cream">{title}</h3>
-              <p className="mt-2 text-sm text-slate">{intro}</p>
+              <h3 className="mt-5 font-display text-lg font-semibold text-navy">{title}</h3>
+              <p className="mt-2 text-sm text-muted">{intro}</p>
               <div className="mt-5">
                 <BulletList items={topics} />
               </div>
@@ -291,7 +291,7 @@ export default async function CareersPage(props: PageProps<"/careers">) {
         </div>
       </section>
 
-      <section className="border-y border-line bg-ink">
+      <section className="border-y border-line bg-sand">
         <div className="container-page grid gap-12 py-20 lg:grid-cols-2">
           <div>
             <SectionHeading
@@ -321,19 +321,19 @@ export default async function CareersPage(props: PageProps<"/careers">) {
         />
         <div className="mt-12 grid gap-4 md:grid-cols-2">
           <div className="card p-8">
-            <h3 className="font-display text-base font-semibold text-cream">Compensation</h3>
-            <p className="mt-3 text-sm leading-relaxed text-slate">
+            <h3 className="font-display text-base font-semibold text-navy">Compensation</h3>
+            <p className="mt-3 text-sm leading-relaxed text-muted">
               Compensation, payment structure, and related terms will be discussed during the one-on-one
               interview. Specific payment terms are not guaranteed by submitting an application and must be
               discussed before any arrangement is agreed upon.
             </p>
           </div>
           <div className="card p-8">
-            <h3 className="flex items-center gap-2 font-display text-base font-semibold text-cream">
-              <CalendarDays className="h-4 w-4 text-gold" />
+            <h3 className="flex items-center gap-2 font-display text-base font-semibold text-navy">
+              <CalendarDays className="h-4 w-4 text-accent" />
               Interview scheduling
             </h3>
-            <p className="mt-3 text-sm leading-relaxed text-slate">
+            <p className="mt-3 text-sm leading-relaxed text-muted">
               Applicants selected for an interview will receive instructions for booking a one-on-one
               interview through Calendly. Submitting an application does not mean you have been selected for
               an interview.
@@ -344,7 +344,7 @@ export default async function CareersPage(props: PageProps<"/careers">) {
 
       <section
         id="apply"
-        className="scroll-mt-20 border-t border-line bg-ink"
+        className="scroll-mt-20 border-t border-line bg-sand"
       >
         <div className="container-page max-w-3xl py-20">
           <SectionHeading
@@ -356,7 +356,7 @@ export default async function CareersPage(props: PageProps<"/careers">) {
           <div className="mt-10">
             {!member ? (
               <div className="card space-y-4 p-8">
-                <p className="text-sm text-slate">Continue with Discord to start your application.</p>
+                <p className="text-sm text-muted">Continue with Discord to start your application.</p>
                 {isDiscordConfigured() ? (
                   <SignInWithDiscord
                     callbackUrl={`${careersPath}#apply`}
@@ -364,7 +364,7 @@ export default async function CareersPage(props: PageProps<"/careers">) {
                     label="Continue with Discord"
                   />
                 ) : (
-                  <p className="text-sm text-slate">
+                  <p className="text-sm text-muted">
                     Discord sign-in isn&apos;t available yet. Please check back soon.
                   </p>
                 )}
@@ -375,16 +375,16 @@ export default async function CareersPage(props: PageProps<"/careers">) {
                 role="status"
               >
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <h3 className="font-display text-lg font-semibold text-cream">
+                  <h3 className="font-display text-lg font-semibold text-navy">
                     {application.status === "SUBMITTED" ? "Application submitted" : "Your application"}
                   </h3>
                   <Badge tone={APPLICATION_TONE[application.status]}>
                     {labelFor(APPLICATION_STATUSES, application.status)}
                   </Badge>
                 </div>
-                <p className="text-sm leading-relaxed text-slate">{content.statusCopy[application.status]}</p>
+                <p className="text-sm leading-relaxed text-muted">{content.statusCopy[application.status]}</p>
                 {opensAt && (
-                  <p className="text-sm leading-relaxed text-cream">
+                  <p className="text-sm leading-relaxed text-navy">
                     You can apply again on {opensAt.toLocaleDateString("en-US", { dateStyle: "medium" })}.
                   </p>
                 )}
@@ -399,7 +399,7 @@ export default async function CareersPage(props: PageProps<"/careers">) {
                     <ExternalLink className="h-3.5 w-3.5" />
                   </a>
                 )}
-                <p className="border-t border-line pt-4 text-xs text-slate">
+                <p className="border-t border-line pt-4 text-xs text-muted">
                   Applied as @{application.discordUsername} ·{" "}
                   {application.createdAt.toLocaleDateString("en-US", { dateStyle: "medium" })}
                 </p>

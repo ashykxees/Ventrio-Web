@@ -68,8 +68,8 @@ export default async function CoachProfilePage() {
               className="rounded-full"
             />
             <div>
-              <p className="text-sm text-cream">{ctx.profile.displayName}</p>
-              <p className="text-xs text-slate">@{ctx.profile.discordUsername}</p>
+              <p className="text-sm text-navy">{ctx.profile.displayName}</p>
+              <p className="text-xs text-muted">@{ctx.profile.discordUsername}</p>
             </div>
           </div>
           <dl className="mt-6 space-y-4">
@@ -83,9 +83,13 @@ export default async function CoachProfilePage() {
                 ]}
               />
             </Detail>
-            <Detail label="Start date">{coach.startDate ? coach.startDate.toISOString().slice(0, 10) : "Not set"}</Detail>
+            <Detail label="Start date">
+              {coach.startDate ? coach.startDate.toISOString().slice(0, 10) : "Not set"}
+            </Detail>
             <Detail label="Responsibilities">{coach.responsibilities}</Detail>
-            <Detail label="Notifications">In-app only. Email and Discord notifications aren&apos;t set up.</Detail>
+            <Detail label="Notifications">
+              In-app only. Email and Discord notifications aren&apos;t set up.
+            </Detail>
           </dl>
         </Panel>
       </div>

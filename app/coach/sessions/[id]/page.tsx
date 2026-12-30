@@ -44,11 +44,13 @@ export default async function CoachSessionPage(props: { params: Promise<{ id: st
       </PageTitle>
       <Link
         href="/coach/sessions"
-        className="text-sm text-gold"
+        className="text-sm text-accent"
       >
         ← All sessions
       </Link>
-      {session.leadershipFeedback && <Notice title="Feedback from leadership">{session.leadershipFeedback}</Notice>}
+      {session.leadershipFeedback && (
+        <Notice title="Feedback from leadership">{session.leadershipFeedback}</Notice>
+      )}
 
       <Panel title="Details">
         <dl className="grid gap-4 sm:grid-cols-2">
@@ -77,7 +79,9 @@ export default async function CoachSessionPage(props: { params: Promise<{ id: st
 
       {started && session.status !== "CANCELLED" && (
         <Panel title="Record the outcome">
-          {config.completionRequirements && <p className="mb-4 text-sm text-slate">{config.completionRequirements}</p>}
+          {config.completionRequirements && (
+            <p className="mb-4 text-sm text-muted">{config.completionRequirements}</p>
+          )}
           <ActionForm
             action={submitSessionReport}
             submitLabel="Save report"
@@ -136,7 +140,14 @@ export default async function CoachSessionPage(props: { params: Promise<{ id: st
         <Panel title="Cancel session">
           <ActionForm
             action={cancelSession}
-            intents={[{ value: "cancel", label: "Cancel session", variant: "danger", confirm: "Cancel this session? It stays in your history." }]}
+            intents={[
+              {
+                value: "cancel",
+                label: "Cancel session",
+                variant: "danger",
+                confirm: "Cancel this session? It stays in your history.",
+              },
+            ]}
           >
             <Hidden
               name="id"
@@ -152,10 +163,10 @@ export default async function CoachSessionPage(props: { params: Promise<{ id: st
       )}
 
       <Panel title="History">
-        <ul className="space-y-2 text-sm text-slate">
+        <ul className="space-y-2 text-sm text-muted">
           {session.events.map((event) => (
             <li key={event.id}>
-              <span className="text-cream">{event.action.replace(/_/g, " ").toLowerCase()}</span> ·{" "}
+              <span className="text-navy">{event.action.replace(/_/g, " ").toLowerCase()}</span> ·{" "}
               {formatDateTime(event.createdAt, tz)}
               {event.detail && ` · ${event.detail}`}
             </li>

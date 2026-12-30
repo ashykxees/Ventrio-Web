@@ -68,12 +68,12 @@ function Field({
       {error ? (
         <p
           id={`${name}-error`}
-          className="mt-1.5 text-sm text-red-300"
+          className="mt-1.5 text-sm text-red-700"
         >
           {error}
         </p>
       ) : (
-        hint && <p className="mt-1.5 text-xs text-slate">{hint}</p>
+        hint && <p className="mt-1.5 text-xs text-muted">{hint}</p>
       )}
     </div>
   );
@@ -150,8 +150,10 @@ export function ProfileEditor({ profile, avatarUrl, action }: Props) {
             className="h-16 w-16 rounded-full border border-line-strong"
           />
           <div>
-            <p className="text-sm font-medium text-cream">Photo from Discord</p>
-            <p className="mt-0.5 text-xs text-slate">Change it on Discord. It updates the next time you sign in.</p>
+            <p className="text-sm font-medium text-navy">Photo from Discord</p>
+            <p className="mt-0.5 text-xs text-muted">
+              Change it on Discord. It updates the next time you sign in.
+            </p>
           </div>
         </div>
         <div className="sm:text-right">
@@ -173,8 +175,10 @@ export function ProfileEditor({ profile, avatarUrl, action }: Props) {
             <option value="private">Private</option>
             <option value="public">Public</option>
           </select>
-          <p className="mt-1.5 text-xs text-slate">
-            {values.visibility === "public" ? "Anyone with your link can view it." : "Only you can see your profile."}
+          <p className="mt-1.5 text-xs text-muted">
+            {values.visibility === "public"
+              ? "Anyone with your link can view it."
+              : "Only you can see your profile."}
           </p>
         </div>
       </div>
@@ -266,16 +270,19 @@ export function ProfileEditor({ profile, avatarUrl, action }: Props) {
             {values.links.map((link) => (
               <li
                 key={link}
-                className="inline-flex max-w-full items-center gap-2 rounded-md border border-line-strong bg-panel py-1.5 pr-1.5 pl-3 text-sm text-cream"
+                className="inline-flex max-w-full items-center gap-2 rounded-md border border-line-strong bg-sand py-1.5 pr-1.5 pl-3 text-sm text-navy"
               >
-                <Globe className="h-3.5 w-3.5 shrink-0 text-gold" />
+                <Globe className="h-3.5 w-3.5 shrink-0 text-accent" />
                 <span className="truncate">{linkLabel(link)}</span>
                 <button
                   type="button"
                   onClick={() =>
-                    setValues((current) => ({ ...current, links: current.links.filter((item) => item !== link) }))
+                    setValues((current) => ({
+                      ...current,
+                      links: current.links.filter((item) => item !== link),
+                    }))
                   }
-                  className="rounded p-0.5 text-slate hover:bg-white/10 hover:text-cream"
+                  className="rounded p-0.5 text-muted hover:bg-navy/10 hover:text-navy"
                   aria-label={`Remove ${linkLabel(link)}`}
                 >
                   <X className="h-3.5 w-3.5" />
@@ -317,8 +324,10 @@ export function ProfileEditor({ profile, avatarUrl, action }: Props) {
             Add link
           </button>
         </div>
-        <p className={`mt-1.5 text-xs ${linkError || errors.links ? "text-red-300" : "text-slate"}`}>
-          {linkError || errors.links || `Up to ${MAX_LINKS} links. Choose who sees them in Privacy & account.`}
+        <p className={`mt-1.5 text-xs ${linkError || errors.links ? "text-red-700" : "text-muted"}`}>
+          {linkError ||
+            errors.links ||
+            `Up to ${MAX_LINKS} links. Choose who sees them in Privacy & account.`}
         </p>
       </div>
 

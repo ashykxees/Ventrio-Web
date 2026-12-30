@@ -14,11 +14,15 @@ export default async function NewReviewPage() {
     <>
       <PageTitle
         title="New performance review"
-        description={config.ratingScale.length ? "Written feedback plus an optional rating." : "Written-only review (no rating scale configured)."}
+        description={
+          config.ratingScale.length
+            ? "Written feedback plus an optional rating."
+            : "Written-only review (no rating scale configured)."
+        }
       />
       <Link
         href="/coach/leadership/reviews"
-        className="text-sm text-gold"
+        className="text-sm text-accent"
       >
         ← All reviews
       </Link>

@@ -14,7 +14,16 @@ export default async function CoachPerformancePage() {
   // Only finalized reviews for this coach; internal leadership notes are never selected.
   const reviews = await prisma.performanceReview.findMany({
     where: { coachId: ctx.coach.id, status: "FINAL" },
-    select: { id: true, reviewerId: true, periodStart: true, periodEnd: true, content: true, rating: true, finalizedAt: true, acknowledgedAt: true },
+    select: {
+      id: true,
+      reviewerId: true,
+      periodStart: true,
+      periodEnd: true,
+      content: true,
+      rating: true,
+      finalizedAt: true,
+      acknowledgedAt: true,
+    },
     orderBy: { finalizedAt: "desc" },
   });
   const names = await userNames(reviews.map((r) => r.reviewerId));
@@ -40,21 +49,24 @@ export default async function CoachPerformancePage() {
               key={review.id}
               title={`${formatDate(review.periodStart, "UTC")} – ${formatDate(review.periodEnd, "UTC")}`}
             >
-              <p className="text-xs text-slate">
-                By {names.get(review.reviewerId) ?? "Leadership"} · Finalized {review.finalizedAt ? formatDate(review.finalizedAt, ctx.timezone) : ""}
+              <p className="text-xs text-muted">
+                By {names.get(review.reviewerId) ?? "Leadership"} · Finalized{" "}
+                {review.finalizedAt ? formatDate(review.finalizedAt, ctx.timezone) : ""}
                 {review.rating && ` · Rating: ${review.rating}`}
               </p>
               <dl className="mt-4 space-y-4">
                 {Object.entries(content).map(([category, text]) => (
                   <div key={category}>
-                    <dt className="text-xs tracking-wide text-gold uppercase">{category}</dt>
-                    <dd className="mt-1 text-sm whitespace-pre-line text-cream">{text}</dd>
+                    <dt className="text-xs text-accent">{category}</dt>
+                    <dd className="mt-1 text-sm whitespace-pre-line text-navy">{text}</dd>
                   </div>
                 ))}
               </dl>
               <div className="mt-6">
                 {review.acknowledgedAt ? (
-                  <p className="text-sm text-emerald-300">Read on {formatDate(review.acknowledgedAt, ctx.timezone)}</p>
+                  <p className="text-sm text-emerald-700">
+                    Read on {formatDate(review.acknowledgedAt, ctx.timezone)}
+                  </p>
                 ) : (
                   <ActionForm
                     action={acknowledgeReview}

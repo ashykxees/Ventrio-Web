@@ -8,7 +8,9 @@ import { prisma } from "@/lib/prisma";
 
 export const metadata = { title: "Lessons & Resources" };
 
-export default async function CoachResourcesPage(props: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+export default async function CoachResourcesPage(props: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   const searchParams = await props.searchParams;
   const ctx = await requireCoach();
   const q = typeof searchParams.q === "string" ? searchParams.q.trim().slice(0, 80) : "";
@@ -77,11 +79,12 @@ export default async function CoachResourcesPage(props: { searchParams: Promise<
                 href={`/coach/resources/${resource.id}`}
               >
                 <div>
-                  <p className="text-sm text-cream">{resource.title}</p>
-                  <p className="text-xs text-slate">
-                    {resource.category} · {authors.get(resource.authorId) ?? "Ventrio"} · Updated {formatDate(resource.updatedAt, ctx.timezone)}
+                  <p className="text-sm text-navy">{resource.title}</p>
+                  <p className="text-xs text-muted">
+                    {resource.category} · {authors.get(resource.authorId) ?? "Ventrio"} · Updated{" "}
+                    {formatDate(resource.updatedAt, ctx.timezone)}
                   </p>
-                  {resource.description && <p className="mt-1 text-xs text-slate">{resource.description}</p>}
+                  {resource.description && <p className="mt-1 text-xs text-muted">{resource.description}</p>}
                 </div>
               </Row>
             ))}
@@ -98,8 +101,8 @@ export default async function CoachResourcesPage(props: { searchParams: Promise<
                 key={resource.id}
                 href={`/coach/resources/${resource.id}`}
               >
-                <p className="text-sm text-cream">
-                  {resource.title} <span className="text-xs text-slate">v{resource.version}</span>
+                <p className="text-sm text-navy">
+                  {resource.title} <span className="text-xs text-muted">v{resource.version}</span>
                 </p>
                 <StatusBadge
                   status={resource.status}

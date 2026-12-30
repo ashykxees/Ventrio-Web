@@ -71,7 +71,7 @@ export default function PlusPage() {
       >
         <div className="flex flex-wrap items-center gap-4">
           <JoinButton />
-          <p className="text-sm text-slate">Subscriptions are handled securely by LaunchPass.</p>
+          <p className="text-sm text-muted">Subscriptions are handled securely by LaunchPass.</p>
         </div>
       </PageHeader>
 
@@ -84,22 +84,20 @@ export default function PlusPage() {
           {PERKS.map(({ icon: Icon, title, text }) => (
             <div
               key={title}
-              className="bg-charcoal p-8"
+              className="bg-paper p-8"
             >
               <Icon
-                className="h-6 w-6 text-gold"
+                className="h-6 w-6 text-accent"
                 strokeWidth={1.5}
               />
-              <h3 className="mt-6 font-display text-sm font-semibold tracking-[0.18em] text-cream uppercase">
-                {title}
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-slate">{text}</p>
+              <h3 className="mt-6 font-display text-sm font-semibold text-navy">{title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted">{text}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="border-y border-line bg-ink">
+      <section className="border-y border-line bg-sand">
         <div className="container-page py-20 sm:py-28">
           <SectionHeading
             eyebrow="How it works"
@@ -111,13 +109,13 @@ export default function PlusPage() {
                 key={item.step}
                 className="card p-8"
               >
-                <p className="font-display text-sm font-semibold tracking-[0.2em] text-gold">{item.step}</p>
-                <h3 className="mt-5 font-display text-base font-semibold text-cream">{item.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-slate">{item.text}</p>
+                <p className="font-display text-sm font-semibold text-accent">{item.step}</p>
+                <h3 className="mt-5 font-display text-base font-semibold text-navy">{item.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted">{item.text}</p>
               </div>
             ))}
           </div>
-          <p className="mt-10 max-w-2xl text-sm leading-relaxed text-slate">
+          <p className="mt-10 max-w-2xl text-sm leading-relaxed text-muted">
             The main Ventrio community stays free for everyone. Ventrio+ is an optional extra, and you can
             manage or cancel your subscription through LaunchPass at any time.
           </p>
