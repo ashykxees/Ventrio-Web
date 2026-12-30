@@ -1,7 +1,16 @@
 import Link from "next/link";
 import { AdminListHeader, AdminTable, cell } from "@/components/admin/AdminTable";
+import { AiBadge } from "@/components/admin/ApplicationIntegrity";
 import { Badge, FilterPills } from "@/components/ui";
-import { APPLICATION_POSITIONS, APPLICATION_STATUSES, APPLICATION_TONE, CAREER_TRACKS } from "@/lib/careers";
+import { analyzeApplication, parseIntegrity } from "@/lib/application-integrity";
+import {
+  APPLICATION_POSITIONS,
+  APPLICATION_STATUSES,
+  APPLICATION_TONE,
+  CAREER_TRACKS,
+  TRACK_FORMS,
+  parseTrack,
+} from "@/lib/careers";
 import { labelFor, valuesOf } from "@/lib/constants";
 import { prisma } from "@/lib/prisma";
 
@@ -36,7 +45,7 @@ export default async function AdminApplicationsPage(props: PageProps<"/admin/app
         searchParams={{ status: status || undefined, team: track || undefined }}
       />
       <AdminTable
-        headers={["Applicant", "Position", "Email", "Status", "Submitted", ""]}
+        headers={["Applicant", "Position", "Email", "Status", "AI check", "Submitted", ""]}
         empty={applications.length === 0}
       >
         {applications.map((application) => (
@@ -48,6 +57,9 @@ export default async function AdminApplicationsPage(props: PageProps<"/admin/app
               <Badge tone={APPLICATION_TONE[application.status]}>
                 {labelFor(APPLICATION_STATUSES, application.status)}
               </Badge>
+            </td>
+            <td className={cell}>
+              <AiBadge percent={aiPercent(application)} />
             </td>
             <td className={cell}>{application.createdAt.toISOString().slice(0, 10)}</td>
             <td className={`${cell} text-right`}>
@@ -63,4 +75,14 @@ export default async function AdminApplicationsPage(props: PageProps<"/admin/app
       </AdminTable>
     </div>
   );
+}
+
+function aiPercent(application: Record<string, unknown> & { track: string; integrity: string }) {
+  const form = TRACK_FORMS[parseTrack(application.track)];
+  const answers = [...form.experience, ...form.secondStep].map((question) => ({
+    name: question.name,
+    value: String(application[question.name] ?? ""),
+  }));
+
+  return analyzeApplication(answers, parseIntegrity(application.integrity)).aiPercent;
 }

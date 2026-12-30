@@ -1,5 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import {
+  AnswerStats,
+  AnswerWithSources,
+  IntegrityOverview,
+  SourceLegend,
+} from "@/components/admin/ApplicationIntegrity";
 import { ApplicationReviewForm } from "@/components/admin/ApplicationReviewForm";
 import { Badge } from "@/components/ui";
 import { reviewCoachApplication } from "@/app/actions/careers";
@@ -12,6 +18,7 @@ import {
   getCalendlyUrl,
   parseTrack,
 } from "@/lib/careers";
+import { analyzeApplication, parseIntegrity } from "@/lib/application-integrity";
 import { labelFor } from "@/lib/constants";
 import { prisma } from "@/lib/prisma";
 
@@ -25,9 +32,11 @@ export default async function AdminApplicationPage(props: PageProps<"/admin/appl
 
   const form = TRACK_FORMS[parseTrack(application.track)];
   const answers = [...form.experience, ...form.secondStep].map((question) => ({
+    name: question.name,
     label: question.label,
     value: application[question.name as keyof typeof application] as string,
   }));
+  const analysis = analyzeApplication(answers, parseIntegrity(application.integrity));
 
   return (
     <div className="grid gap-10 lg:grid-cols-[1fr_20rem]">
@@ -76,14 +85,30 @@ export default async function AdminApplicationPage(props: PageProps<"/admin/appl
           </dl>
         </div>
 
+        <IntegrityOverview
+          analysis={analysis}
+          labels={Object.fromEntries(answers.map((answer) => [answer.name, answer.label]))}
+        />
+
+        {analysis.hasTelemetry && <SourceLegend />}
+
         <dl className="space-y-6">
           {answers.map((answer) => (
             <div
-              key={answer.label}
-              className="card p-5"
+              key={answer.name}
+              id={`answer-${answer.name}`}
+              className="card scroll-mt-24 p-5"
             >
               <dt className="text-sm font-medium text-cream">{answer.label}</dt>
-              <dd className="mt-2 text-sm leading-relaxed whitespace-pre-line text-muted">{answer.value}</dd>
+              <dd className="mt-2">
+                <AnswerStats analysis={analysis.answers[answer.name]} />
+              </dd>
+              <dd className="mt-3 text-sm leading-relaxed text-muted">
+                <AnswerWithSources
+                  text={answer.value}
+                  analysis={analysis.answers[answer.name]}
+                />
+              </dd>
             </div>
           ))}
           {application.links && (

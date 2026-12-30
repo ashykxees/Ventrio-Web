@@ -1,8 +1,9 @@
 "use client";
 
-import { useActionState, useRef, useState } from "react";
+import { useActionState, useRef, useState, type ClipboardEvent, type DragEvent, type FormEvent } from "react";
 import { Check } from "lucide-react";
 import type { ApplicationState } from "@/app/actions/careers";
+import type { AnswerTelemetry } from "@/lib/application-integrity";
 import { TRACK_FORMS, type ApplicationQuestion, type CareerTrack } from "@/lib/careers";
 import { Notice } from "@/components/ui";
 import { SubmitButton } from "@/components/SubmitButton";
@@ -28,14 +29,99 @@ function FieldError({ name, error }: { name: string; error?: string }) {
   );
 }
 
+type Tracking = {
+  onFocus: () => void;
+  onBlur: () => void;
+  onPaste: (event: ClipboardEvent<HTMLTextAreaElement>) => void;
+  onDrop: (event: DragEvent<HTMLTextAreaElement>) => void;
+  onInput: (event: FormEvent<HTMLTextAreaElement>) => void;
+};
+
+type Tracker = {
+  startedAt: number;
+  answers: Record<string, AnswerTelemetry & { focusedAt: number | null }>;
+};
+
+const TYPED_INPUT = new Set(["insertText", "insertCompositionText", "insertLineBreak"]);
+
+// Records how long each answer is worked on and what was pasted, for the admin review page.
+function useAnswerTracking() {
+  const tracker = useRef<Tracker | null>(null);
+  const field = useRef<HTMLInputElement>(null);
+
+  const entry = (name: string) => {
+    tracker.current ??= { startedAt: Date.now(), answers: {} };
+    tracker.current.answers[name] ??= { activeMs: 0, typedChars: 0, pastes: [], leaves: 0, focusedAt: null };
+    return tracker.current.answers[name];
+  };
+
+  const sync = () => {
+    if (!tracker.current || !field.current) {
+      return;
+    }
+
+    const answers = Object.fromEntries(
+      Object.entries(tracker.current.answers).map(([name, { activeMs, typedChars, pastes, leaves }]) => [
+        name,
+        { activeMs, typedChars, pastes, leaves },
+      ]),
+    );
+
+    field.current.value = JSON.stringify({ totalMs: Date.now() - tracker.current.startedAt, answers });
+  };
+
+  const addPaste = (name: string, text: string) => {
+    const answer = entry(name);
+
+    if (text && answer.pastes.length < 30) {
+      answer.pastes.push(text.slice(0, 3000));
+      sync();
+    }
+  };
+
+  const track = (name: string): Tracking => ({
+    onFocus: () => {
+      entry(name).focusedAt = Date.now();
+    },
+    onBlur: () => {
+      const answer = entry(name);
+
+      if (answer.focusedAt) {
+        answer.activeMs += Date.now() - answer.focusedAt;
+        answer.focusedAt = null;
+      }
+
+      // Losing focus to another tab or app (not another field) counts as leaving the page.
+      if (!document.hasFocus()) {
+        answer.leaves += 1;
+      }
+
+      sync();
+    },
+    onPaste: (event) => addPaste(name, event.clipboardData.getData("text")),
+    onDrop: (event) => addPaste(name, event.dataTransfer.getData("text")),
+    onInput: (event) => {
+      const input = event.nativeEvent as InputEvent;
+
+      if (TYPED_INPUT.has(input.inputType)) {
+        entry(name).typedChars += input.data?.length ?? 1;
+      }
+    },
+  });
+
+  return { field, track };
+}
+
 function Question({
   question,
   error,
   value,
+  tracking,
 }: {
   question: ApplicationQuestion;
   error?: string;
   value?: string;
+  tracking: Tracking;
 }) {
   const hintId = question.hint ? `${question.name}-hint` : undefined;
 
@@ -67,6 +153,7 @@ function Question({
         className="field-input"
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? `${question.name}-error` : hintId}
+        {...tracking}
       />
       <FieldError
         name={question.name}
@@ -91,6 +178,7 @@ export function CoachApplicationForm({ track, discordUsername, action }: Props) 
     },
   ];
   const [state, formAction] = useActionState(action, null);
+  const { field: integrityField, track: trackAnswer } = useAnswerTracking();
   const [step, setStep] = useState(0);
   const stepRefs = useRef<(HTMLFieldSetElement | null)[]>([]);
   const errors = state?.errors ?? {};
@@ -149,6 +237,15 @@ export function CoachApplicationForm({ track, discordUsername, action }: Props) 
           </li>
         ))}
       </ol>
+      <input
+        ref={integrityField}
+        type="hidden"
+        name="integrity"
+        defaultValue=""
+      />
+      <p className="text-xs text-muted">
+        To keep applications fair, we note how long each answer takes and whether text was typed or pasted.
+      </p>
 
       <fieldset
         ref={(element) => {
@@ -278,6 +375,7 @@ export function CoachApplicationForm({ track, discordUsername, action }: Props) 
             question={question}
             error={errors[question.name]}
             value={values[question.name]}
+            tracking={trackAnswer(question.name)}
           />
         ))}
       </fieldset>
@@ -295,6 +393,7 @@ export function CoachApplicationForm({ track, discordUsername, action }: Props) 
             question={question}
             error={errors[question.name]}
             value={values[question.name]}
+            tracking={trackAnswer(question.name)}
           />
         ))}
 
