@@ -1,6 +1,6 @@
 export const FOUNDER_STORY = {
   label: "Griffin's founder testimonial",
-  title: "Why I started Ventrio",
+  title: "Why I *started* Ventrio",
   paragraphs: [
     {
       text: "Three years ago, I got into entrepreneurship thinking I knew everything. I was wrong. I got stuck, I ran out of ideas, and I needed somewhere to go.",

@@ -49,7 +49,7 @@ export default async function CommunityPage() {
     <>
       <PageHeader
         eyebrow="Community"
-        title="Find your people"
+        title="Find your *people*"
         description="Ventrio is a place for young entrepreneurs to connect, collaborate and grow together — in business and in faith."
       >
         {invite ? (
@@ -75,7 +75,7 @@ export default async function CommunityPage() {
       <section className="container-page py-20 sm:py-28">
         <SectionHeading
           eyebrow="How to participate"
-          title="Three ways to get involved"
+          title="Three ways to get *involved*"
         />
         <div className="mt-14 grid gap-4 md:grid-cols-3">
           {WAYS.map((way) => (

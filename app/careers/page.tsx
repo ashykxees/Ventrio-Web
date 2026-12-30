@@ -18,12 +18,13 @@ import { labelFor } from "@/lib/constants";
 import { prisma } from "@/lib/prisma";
 import { getCurrentMemberSafe } from "@/lib/session";
 import { isDiscordConfigured } from "@/lib/site";
+import { Accented, plainText } from "@/components/Accent";
 
 export async function generateMetadata(props: PageProps<"/careers">): Promise<Metadata> {
   const track = parseTrack((await props.searchParams).team);
 
   return {
-    title: TRACKS[track].heroTitle,
+    title: plainText(TRACKS[track].heroTitle),
     description: TRACKS[track].heroText,
     // Unlisted: open to anyone with the link, but not linked in navigation or indexed by search engines.
     robots: { index: false, follow: false },
@@ -167,7 +168,7 @@ const TRACKS: Record<
   }
 > = {
   COACH: {
-    heroTitle: "Become a Ventrio Coach",
+    heroTitle: "Become a Ventrio *Coach*",
     heroText:
       "Help shape the next generation of entrepreneurs. Share your knowledge, teach practical skills, and help young people turn their ideas into action.",
     cta: "Apply to Become a Coach",
@@ -182,7 +183,7 @@ const TRACKS: Record<
     statusCopy: COACH_STATUS_COPY,
   },
   OUTREACH: {
-    heroTitle: "Join the Ventrio Outreach Team",
+    heroTitle: "Join the Ventrio *Outreach Team*",
     heroText:
       "Help spread the word about Ventrio. Create content, run campaigns, and connect young entrepreneurs with a community that helps them build.",
     cta: "Apply to the Outreach Team",
@@ -252,7 +253,9 @@ export default async function CareersPage(props: PageProps<"/careers">) {
               </Link>
             ))}
           </nav>
-          <h1 className="display mt-6 max-w-3xl text-3xl text-white sm:text-5xl">{content.heroTitle}</h1>
+          <h1 className="display mt-6 max-w-3xl text-3xl text-white sm:text-5xl">
+            <Accented text={content.heroTitle} />
+          </h1>
           <span className="gold-rule mt-8" />
           <p className="mt-8 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">{content.heroText}</p>
           <a
@@ -317,7 +320,7 @@ export default async function CareersPage(props: PageProps<"/careers">) {
       <section className="container-page py-20">
         <SectionHeading
           eyebrow="Hiring process"
-          title="What happens after you apply"
+          title="What happens after you *apply*"
         />
         <div className="mt-12 grid gap-4 md:grid-cols-2">
           <div className="card p-8">

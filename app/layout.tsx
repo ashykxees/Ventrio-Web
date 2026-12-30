@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Source_Sans_3 } from "next/font/google";
+import { Bricolage_Grotesque, Instrument_Serif, Source_Sans_3 } from "next/font/google";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { TeaserFooter } from "@/components/Teaser";
@@ -17,6 +17,13 @@ export const dynamic = "force-dynamic";
 const bricolage = Bricolage_Grotesque({
   variable: "--font-bricolage",
   subsets: ["latin"],
+});
+
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument-serif",
+  subsets: ["latin"],
+  weight: "400",
+  style: "italic",
 });
 
 const sourceSans = Source_Sans_3({
@@ -58,7 +65,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${bricolage.variable} ${sourceSans.variable}`}
+      className={`${bricolage.variable} ${instrumentSerif.variable} ${sourceSans.variable}`}
       suppressHydrationWarning
     >
       <body className="flex min-h-screen flex-col">

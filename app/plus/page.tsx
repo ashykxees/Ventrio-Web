@@ -66,7 +66,7 @@ export default function PlusPage() {
     <>
       <PageHeader
         eyebrow="Ventrio+"
-        title="Get closer to the coaches with Ventrio+"
+        title="Get closer to the coaches with *Ventrio+*"
         description="Ventrio+ is a separate, members-only Discord server for young entrepreneurs who want more. Subscribers get exclusive chats with coaches, discounted 1:1 calls and access to exclusive events."
       >
         <div className="flex flex-wrap items-center gap-4">
@@ -126,7 +126,7 @@ export default function PlusPage() {
         <SectionHeading
           align="center"
           eyebrow="Ready to go further?"
-          title="Build better together with Ventrio+"
+          title="Build better *together* with Ventrio+"
         />
         <div className="mt-10 flex justify-center">
           <JoinButton label="Subscribe to Ventrio+" />

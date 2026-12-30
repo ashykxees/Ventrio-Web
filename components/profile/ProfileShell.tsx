@@ -31,7 +31,10 @@ export async function ProfileShell({
   ];
 
   return (
-    <div className="container-page py-10 sm:py-14">
+    <div
+      className="container-page py-10 sm:py-14"
+      data-no-reveal
+    >
       <div className="grid gap-8 lg:grid-cols-[13rem_1fr] lg:gap-12">
         <aside className="lg:sticky lg:top-24 lg:self-start">
           <ProfileNav groups={groups} />

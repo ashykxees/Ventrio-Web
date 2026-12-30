@@ -18,7 +18,7 @@ export function Teaser({ member }: { member: CurrentMember | null }) {
         <VMark className="h-auto w-16 text-gold" />
         <p className="eyebrow mt-10">Coming soon</p>
         <h1 className="display mt-4 max-w-3xl text-5xl text-white sm:text-6xl">
-          You&apos;re young. Build it anyway.
+          You&apos;re young. Build it <em className="accent">anyway.</em>
         </h1>
         <p className="mt-6 max-w-xl text-xl leading-relaxed text-muted">
           Ventrio is where young entrepreneurs learn business, test ideas, compete and grow in faith,

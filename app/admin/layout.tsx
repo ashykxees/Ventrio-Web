@@ -11,7 +11,10 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
   await requireAdmin();
 
   return (
-    <div className="container-page py-10 sm:py-12">
+    <div
+      className="container-page py-10 sm:py-12"
+      data-no-reveal
+    >
       <div className="flex flex-col gap-4 border-b border-line pb-6 sm:flex-row sm:items-center sm:justify-between">
         <p className="eyebrow">Ventrio Admin</p>
         <AdminNav />
