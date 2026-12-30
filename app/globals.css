@@ -2,7 +2,9 @@
 
 @font-face {
   font-family: "Ventrio Ampersand";
-  src: local("Helvetica Neue"), local("HelveticaNeue"), local("Helvetica"), local("Arial"), local("Liberation Sans"), local("Roboto");
+  src:
+    local("Helvetica Neue"), local("HelveticaNeue"), local("Helvetica"), local("Arial"),
+    local("Liberation Sans"), local("Roboto");
   font-weight: 100 900;
   unicode-range: U+0026;
 }
@@ -88,6 +90,19 @@
     font-weight: 700;
     letter-spacing: -0.02em;
     line-height: 1.1;
+  }
+
+  .accent {
+    font-family: var(--font-instrument-serif), Georgia, serif;
+    font-size: 1.08em;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--color-gold);
+  }
+
+  .bg-white .accent {
+    color: #8a6a2c;
   }
 
   .gold-rule {
@@ -227,5 +242,24 @@
 
   .prose-ventrio p + p {
     margin-top: 1rem;
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(2rem);
+  }
+}
+
+/* Sections and cards rise into place as they scroll into view (where the browser supports it). */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    main section > div:not([data-no-reveal] *),
+    main .card:not([data-no-reveal] *) {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 60%;
+    }
   }
 }

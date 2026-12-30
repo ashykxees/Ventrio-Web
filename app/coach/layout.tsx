@@ -68,7 +68,10 @@ export default async function CoachLayout({ children }: { children: React.ReactN
   );
 
   return (
-    <div className="container-page py-8 lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-10 lg:py-12">
+    <div
+      className="container-page py-8 lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-10 lg:py-12"
+      data-no-reveal
+    >
       <aside>
         <div className="lg:hidden">
           {header}

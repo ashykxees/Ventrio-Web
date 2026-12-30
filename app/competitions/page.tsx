@@ -48,14 +48,14 @@ export default async function CompetitionsPage() {
     <>
       <PageHeader
         eyebrow="Pitch Competitions"
-        title="Pitch your idea. Grow your skills."
+        title="Pitch your idea. Grow your *skills.*"
         description="Friendly, structured competitions where you present a business idea, get scored on transparent criteria, and receive feedback to help you improve."
       />
 
       <section className="container-page py-16 sm:py-20">
         <SectionHeading
           eyebrow="How it works"
-          title="From idea to pitch"
+          title="From idea to *pitch*"
         />
         <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map((step, index) => (

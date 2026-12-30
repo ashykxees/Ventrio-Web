@@ -53,7 +53,7 @@ export default async function EventsPage(props: PageProps<"/events">) {
     <>
       <PageHeader
         eyebrow="Events"
-        title="Learn, connect and compete"
+        title="Learn, connect and *compete*"
         description="Classes, coaching calls, networking sessions, faith sessions and pitch competitions for Ventrio members."
       />
       <section className="container-page py-12 sm:py-16">

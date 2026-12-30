@@ -35,7 +35,7 @@ export default async function AcademyPage(props: PageProps<"/academy">) {
     <>
       <PageHeader
         eyebrow="Ventrio Academy"
-        title="Learn the business of building"
+        title="Learn the business of *building*"
         description="Practical lessons, live classes, resources and coaching in entrepreneurship, marketing, branding, sales, leadership, AI and faith."
       />
       <section className="container-page py-12 sm:py-16">

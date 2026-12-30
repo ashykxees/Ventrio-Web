@@ -41,7 +41,7 @@ export default function AboutPage() {
     <>
       <PageHeader
         eyebrow="About Ventrio"
-        title="Building the next generation of entrepreneurs"
+        title="Building the next generation of *entrepreneurs*"
         description="Ventrio is a community for young entrepreneurs ages 13–19 to learn business and marketing, connect with peers, compete in pitch competitions, and grow in faith."
       />
 
@@ -96,7 +96,7 @@ export default function AboutPage() {
       <section className="container-page py-20 sm:py-28">
         <SectionHeading
           eyebrow="Values"
-          title="What we stand for"
+          title="What we *stand* for"
         />
         <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {VALUES.map(({ icon: Icon, title, text }) => (

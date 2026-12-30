@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Accented } from "@/components/Accent";
 
 export function PageHeader({
   eyebrow,
@@ -15,7 +16,9 @@ export function PageHeader({
     <section className="border-b border-line">
       <div className="container-page py-16 sm:py-24">
         <p className="eyebrow">{eyebrow}</p>
-        <h1 className="display mt-5 max-w-3xl text-3xl text-white sm:text-5xl">{title}</h1>
+        <h1 className="display mt-5 max-w-3xl text-3xl text-white sm:text-5xl">
+          <Accented text={title} />
+        </h1>
         <span className="gold-rule mt-8" />
         {description && (
           <p className="mt-8 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">{description}</p>
@@ -42,7 +45,9 @@ export function SectionHeading({
   return (
     <div className={centered ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
       <p className="eyebrow">{eyebrow}</p>
-      <h2 className="display mt-4 text-2xl text-white sm:text-3xl">{title}</h2>
+      <h2 className="display mt-4 text-2xl text-white sm:text-3xl">
+        <Accented text={title} />
+      </h2>
       <span className={`gold-rule mt-6 ${centered ? "mx-auto" : ""}`} />
       {description && <p className="mt-6 leading-relaxed text-muted">{description}</p>}
     </div>

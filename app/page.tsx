@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Cross, GraduationCap, Lightbulb, Trophy, Users } from "lucide-react";
 import { EventCard } from "@/components/cards";
+import { Accented } from "@/components/Accent";
 import { Photo } from "@/components/Photo";
 import { EmptyState, SectionHeading } from "@/components/ui";
 import { Teaser } from "@/components/Teaser";
@@ -71,7 +72,7 @@ export default async function HomePage() {
       <section className="container-page grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:py-28">
         <div>
           <h1 className="display text-5xl text-white sm:text-6xl lg:text-7xl">
-            You&apos;re young. Build it anyway.
+            You&apos;re young. Build it <em className="accent">anyway.</em>
           </h1>
           <p className="mt-6 max-w-xl text-xl leading-relaxed text-muted">
             Ventrio is where young entrepreneurs learn business, test ideas, compete and grow in faith,
@@ -104,7 +105,9 @@ export default async function HomePage() {
           />
           <article className="max-w-2xl">
             <p className="eyebrow">{FOUNDER_STORY.label}</p>
-            <h2 className="display mt-3 text-3xl text-white sm:text-4xl">{FOUNDER_STORY.title}</h2>
+            <h2 className="display mt-3 text-3xl text-white sm:text-4xl">
+              <Accented text={FOUNDER_STORY.title} />
+            </h2>
             <div className="mt-8 space-y-5 text-lg leading-relaxed text-cream">
               {FOUNDER_STORY.paragraphs.map((paragraph) => (
                 <p key={paragraph.text}>
@@ -127,7 +130,7 @@ export default async function HomePage() {
       <section className="container-page py-20 sm:py-28">
         <SectionHeading
           eyebrow="What you'll find here"
-          title="Everything you need to start building"
+          title="Everything you need to start *building*"
           description="Practical lessons, real feedback, friendly competition and people who share your faith, all in one place."
         />
         <div className="mt-12 flex flex-wrap justify-center gap-5">
@@ -154,7 +157,7 @@ export default async function HomePage() {
           <div className="container-page py-20 sm:py-28">
             <SectionHeading
               eyebrow="From our members"
-              title="What members are building"
+              title="What members are *building*"
             />
             <div className="mt-12 grid gap-5 md:grid-cols-2">
               {TESTIMONIALS.map((testimonial) => (
@@ -162,7 +165,9 @@ export default async function HomePage() {
                   key={testimonial.quote}
                   className="card p-8"
                 >
-                  <blockquote className="text-lg leading-relaxed text-cream">“{testimonial.quote}”</blockquote>
+                  <blockquote className="text-lg leading-relaxed text-cream">
+                    “{testimonial.quote}”
+                  </blockquote>
                   <figcaption className="mt-6">
                     <span className="font-display font-semibold text-cream">{testimonial.name}</span>
                     {testimonial.detail && <span className="text-muted"> · {testimonial.detail}</span>}
@@ -179,7 +184,7 @@ export default async function HomePage() {
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <SectionHeading
               eyebrow="Events"
-              title="Coming up next"
+              title="Coming up *next*"
             />
             {events.length > 0 && (
               <Link
@@ -243,7 +248,9 @@ export default async function HomePage() {
 
       <section className="bg-white text-charcoal">
         <div className="container-page py-20 text-center sm:py-28">
-          <h2 className="display text-4xl text-charcoal sm:text-5xl">Build better together.</h2>
+          <h2 className="display text-4xl text-charcoal sm:text-5xl">
+            Build better <em className="accent">together.</em>
+          </h2>
           <p className="mx-auto mt-6 max-w-xl text-lg text-charcoal/70">
             Free to join for young entrepreneurs ages 13–19. Sign in with Discord to create your member
             profile.
