@@ -75,12 +75,22 @@ async function adoptLegacyChannels(guild) {
     }
 
     const username = /^Welcome chat for (.+)$/.exec(channel.topic ?? "")?.[1];
-    const member = channel.permissionOverwrites.cache.find(
-      (overwrite) => overwrite.type === OverwriteType.Member && overwrite.id !== client.user.id,
-    );
+    if (!username) {
+      continue;
+    }
 
-    if (username && member) {
-      await channel.setTopic(welcomeTopic(username, member.id));
+    // The old site bot also has a member overwrite, so skip bots to find the actual member.
+    for (const overwrite of channel.permissionOverwrites.cache.values()) {
+      if (overwrite.type !== OverwriteType.Member) {
+        continue;
+      }
+
+      const user = await client.users.fetch(overwrite.id).catch(() => null);
+
+      if (user && !user.bot) {
+        await channel.setTopic(welcomeTopic(username, user.id));
+        break;
+      }
     }
   }
 }
