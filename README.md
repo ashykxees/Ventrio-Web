@@ -108,7 +108,6 @@ A private workspace for coaches: weekly sessions, requests, project payroll, les
 - Materials and attachments are shared as links (e.g. Google Drive); there is no file upload yet. Notifications are in-app only.
 - **Discord bot (gateway):** the server connects the bot to Discord on start (`instrumentation.ts` → `lib/coach/gateway.ts`). Coaches run `/startcall` in their voice channel and `/endcall` afterwards; everyone who joined gets a DM with a 1–5 star rating and a required comment, shown anonymously on the coach's Performance page. The Discord app must not have an "Interactions Endpoint URL" set, or slash commands go there instead of the bot.
 - **Schedule board:** the bot keeps one embed of upcoming coaching calls in `DISCORD_SCHEDULE_CHANNEL_ID` (default `1560120142627733504`), updated whenever sessions change. The bot needs **View Channel**, **Send Messages** and **Embed Links** there.
-- **Welcome bot:** a separate Discord bot in `welcome-bot/` opens a private welcome channel for each new member. It runs as its own Railway service; see `welcome-bot/README.md`.
 - Active coaches get a coach badge on their public profile.
 - Rule tests: `npm test`.
 
