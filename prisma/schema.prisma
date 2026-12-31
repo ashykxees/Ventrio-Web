@@ -727,3 +727,17 @@ model CallFeedback {
 
   @@unique([callId, discordId])
 }
+
+// Private "welcome-username" channel the bot opens for each new Discord member (lib/welcome-bot.ts).
+model WelcomeChannel {
+  id          String    @id @default(cuid())
+  guildId     String
+  channelId   String    @unique
+  discordId   String
+  stage       Int       @default(0) // 0 projects, 1 challenge, 2 goal (lib/welcome.ts)
+  completedAt DateTime?
+  createdAt   DateTime  @default(now())
+
+  @@index([discordId])
+  @@index([completedAt, createdAt])
+}
