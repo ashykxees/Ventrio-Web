@@ -86,7 +86,8 @@ async function conversationStage(channel) {
     }
   }
 
-  return 0;
+  // The bot only goes quiet after the closing embed, so a long stretch without a bot question means the chat is done.
+  return messages.length >= 50 ? "done" : 0;
 }
 
 async function say(channel, content) {
