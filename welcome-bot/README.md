@@ -14,7 +14,7 @@ Edit the wording in `welcome.js`.
 ## 1. Create the bot in Discord
 
 1. Go to https://discord.com/developers/applications → **New Application** (e.g. "Ventrio Welcome").
-2. **Bot** tab → **Reset Token** → copy it (this is `DISCORD_TOKEN`).
+2. **Bot** tab → **Reset Token** → copy it (this is `WELCOME_BOT_TOKEN`).
 3. Same tab, under **Privileged Gateway Intents**: turn on **Server Members Intent** and **Message Content Intent** → **Save Changes**.
 4. Copy the **Application ID** from **General Information**, then open this link with it filled in to add the bot to the server:
    `https://discord.com/oauth2/authorize?client_id=APPLICATION_ID&scope=bot&permissions=268553232`
@@ -25,14 +25,14 @@ Edit the wording in `welcome.js`.
 
 1. In the Ventrio Railway project: **New** → **GitHub Repo** → `Ventrio-Web`.
 2. Open the new service → **Settings** → **Root Directory** → `/welcome-bot`.
-3. **Variables** → add `DISCORD_TOKEN` with the token from step 1.2.
+3. Save the token as `WELCOME_BOT_TOKEN` wherever you keep your other bot tokens (e.g. **Project Settings → Shared Variables**). Then open the welcome bot service → **Variables** → add `WELCOME_BOT_TOKEN` with the value `${{shared.WELCOME_BOT_TOKEN}}`. If the token is stored on another service instead, use `${{ServiceName.WELCOME_BOT_TOKEN}}`.
 4. Deploy. The logs should say `Welcome bot online as ...`.
 
 No database, volume, domain or port is needed.
 
 | Variable              | Required | What it does                                                     |
 | --------------------- | -------- | ---------------------------------------------------------------- |
-| `DISCORD_TOKEN`       | Yes      | The welcome bot's token                                          |
+| `WELCOME_BOT_TOKEN`   | Yes      | The welcome bot's token                                          |
 | `WELCOME_CATEGORY_ID` | Optional | Category for welcome channels. Defaults to `1588308816934731848` |
 | `INFO_CHANNEL_ID`     | Optional | #info channel for the button. Defaults to `1560115008053186641`  |
 | `SITE_URL`            | Optional | Website button link. Defaults to `https://ventrio.xyz`           |
@@ -43,5 +43,5 @@ No database, volume, domain or port is needed.
 cd welcome-bot
 npm install
 npm test
-DISCORD_TOKEN=... npm start
+WELCOME_BOT_TOKEN=... npm start
 ```

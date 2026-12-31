@@ -24,7 +24,7 @@ import {
   welcomeTopic,
 } from "./welcome.js";
 
-const token = process.env.DISCORD_TOKEN?.trim();
+const token = process.env.WELCOME_BOT_TOKEN?.trim();
 const CATEGORY_ID = process.env.WELCOME_CATEGORY_ID?.trim() || DEFAULT_CATEGORY_ID;
 const INFO_CHANNEL_ID = process.env.INFO_CHANNEL_ID?.trim() || DEFAULT_INFO_CHANNEL_ID;
 const SITE_URL = (process.env.SITE_URL?.trim() || "https://ventrio.xyz").replace(/\/+$/, "");
@@ -34,7 +34,7 @@ const CATEGORY_LIMIT = 50;
 const REPLY_DEBOUNCE_MS = 3000;
 
 if (!token) {
-  console.error("Set DISCORD_TOKEN to the welcome bot's token.");
+  console.error("Set WELCOME_BOT_TOKEN to the welcome bot's token.");
   process.exit(1);
 }
 
@@ -280,7 +280,7 @@ client.login(token).catch((error) => {
       'Turn on "Server Members Intent" and "Message Content Intent" in the Discord Developer Portal (Bot tab), then redeploy.',
     );
   } else {
-    console.error("Login failed. Check DISCORD_TOKEN.", error);
+    console.error("Login failed. Check WELCOME_BOT_TOKEN.", error);
   }
 
   process.exit(1);
