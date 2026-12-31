@@ -1,20 +1,12 @@
-// Pure welcome-channel conversation logic (no discord.js imports) so it can be unit tested with `node --test`.
+// Pure welcome-chat logic (no discord.js) so it can be unit tested with `node --test`.
 
-export const DEFAULT_WELCOME_CATEGORY_ID = "1588308816934731848";
+export const DEFAULT_CATEGORY_ID = "1588308816934731848";
 export const DEFAULT_INFO_CHANNEL_ID = "1560115008053186641";
-
-// Stage = which question the bot is waiting on an answer to.
-export const WELCOME_STAGES = ["projects", "challenge", "goal"] as const;
-export type WelcomeStage = 0 | 1 | 2;
-
-export type WelcomeReply = { messages: string[]; next: WelcomeStage; finish: boolean };
-export type Pick = <T>(options: readonly T[]) => T;
-
-export const randomPick: Pick = (options) => options[Math.floor(Math.random() * options.length)];
-
 export const FINAL_LINE = "Well you seem like a very cool person, welcome to Ventrio!";
 
-export function welcomeChannelName(username: string): string {
+export const randomPick = (options) => options[Math.floor(Math.random() * options.length)];
+
+export function welcomeChannelName(username) {
   const slug = username
     .toLowerCase()
     .normalize("NFKD")
@@ -26,21 +18,69 @@ export function welcomeChannelName(username: string): string {
   return `welcome-${slug || "member"}`;
 }
 
-export function openingLine(discordId: string): string {
-  return `Hey <@${discordId}>! Welcome to Ventrio, do you have any projects you're currently working on?`;
+// The member's ID lives in the channel topic, so the bot needs no database.
+export const welcomeTopic = (username, discordId) =>
+  `Ventrio welcome chat for ${username} (member ${discordId})`;
+
+export function memberIdFromTopic(topic) {
+  return /\(member (\d+)\)$/.exec(topic ?? "")?.[1] ?? null;
 }
 
-const clean = (text: string) => text.toLowerCase().replace(/\s+/g, " ").trim();
+export const openingLine = (discordId) =>
+  `Hey <@${discordId}>! Welcome to Ventrio, do you have any projects you're currently working on?`;
 
-const GREETING = /^(hi+|hey+|hello+|yo+|sup|wassup|what'?s up|hola|howdy|thanks?( you)?|ty)[!. ]*$/;
+const PROJECT_REPROMPT = "So, are you working on any projects right now?";
+const CHALLENGE_QUESTIONS = [
+  "What's the hardest part about it right now?",
+  "What's been the toughest part so far?",
+  "What's one thing you're stuck on or want to get better at with it?",
+];
+const INTEREST_QUESTIONS = [
+  "What kind of stuff are you into? Anything you'd love to build someday?",
+  "What are you into outside of school? Ideas usually start there.",
+];
+const MORE_PROMPT = "No problem! Tell me a little more, I'd love to hear it.";
+const GOAL_QUESTIONS = [
+  "Last question: what are you hoping to get out of Ventrio?",
+  "Last thing: what are you hoping to get out of being here?",
+];
+
+// Which question a bot message asked: 0 projects, 1 follow-up, 2 goal, "done", or null (not a question).
+export function stageFromBotText(text) {
+  if (text.includes(FINAL_LINE)) {
+    return "done";
+  }
+
+  if (GOAL_QUESTIONS.some((question) => text.includes(question))) {
+    return 2;
+  }
+
+  if (
+    [...CHALLENGE_QUESTIONS, ...INTEREST_QUESTIONS, MORE_PROMPT].some((question) => text.includes(question))
+  ) {
+    return 1;
+  }
+
+  if (
+    text.includes(PROJECT_REPROMPT) ||
+    text.includes("do you have any projects you're currently working on?")
+  ) {
+    return 0;
+  }
+
+  return null;
+}
+
+const clean = (text) => text.toLowerCase().replace(/\s+/g, " ").trim();
+
+const GREETING =
+  /^(hi+|hey+|hello+|yo+|sup|wassup|what'?s up|hola|howdy|thanks?( you)?|ty|ok(ay)?|cool)[!. ]*$/;
 const NO_PROJECT =
   /^(no+|nah+|nope|not (really|yet|rn|right now)|none|nothing( yet)?|idk|i don'?t know)\b|\b(not working on|don'?t have (any|a)|haven'?t started|no projects?|looking for (an )?idea)/;
 
-type Topic = { pattern: RegExp; lines: readonly string[] };
-
-const PROJECT_TOPICS: Topic[] = [
+const PROJECT_TOPICS = [
   {
-    pattern: /\b(app|apps|software|saas|website|site|web ?site|code|coding|program|ai|bot|game)\b/,
+    pattern: /\b(app|apps|software|saas|website|site|code|coding|program|ai|bot|game)\b/,
     lines: [
       "Building tech? That's awesome. We've got a bunch of builders here who'd love to see it.",
       "Love that. Shipping software as a teen is no joke.",
@@ -95,27 +135,17 @@ const PROJECT_TOPICS: Topic[] = [
     ],
   },
 ];
-
 const PROJECT_FALLBACK = [
   "That sounds really cool!",
   "Oh nice, that's awesome.",
   "Love that, sounds like a great project.",
 ];
-const CHALLENGE_QUESTIONS = [
-  "What's the hardest part about it right now?",
-  "What's been the toughest part so far?",
-  "What's one thing you're stuck on or want to get better at with it?",
-];
 const NO_PROJECT_LINES = [
   "No worries at all! Lots of members join before they've started anything, and this is a great place to find that first idea.",
   "That's totally fine. Plenty of people here started with zero ideas and found one by talking with other members.",
 ];
-const INTEREST_QUESTIONS = [
-  "What kind of stuff are you into? Anything you'd love to build someday?",
-  "What are you into outside of school? Ideas usually start there.",
-];
 
-const CHALLENGE_TOPICS: Topic[] = [
+const CHALLENGE_TOPICS = [
   {
     pattern: /\b(money|fund(ing|s)?|cash|invest(ors?|ment)?|afford|budget|capital|pric(e|es|ing))\b/,
     lines: [
@@ -141,19 +171,12 @@ const CHALLENGE_TOPICS: Topic[] = [
     ],
   },
 ];
-const CHALLENGE_FALLBACK = [
+const FOLLOW_UP_FALLBACK = [
   "That makes total sense. Every founder hits that at some point.",
-  "Totally get that. You'll find a lot of people here who've been there.",
-];
-const INTEREST_FALLBACK = [
   "That's a great place to start. The best businesses usually come from stuff you already love.",
 ];
-const GOAL_QUESTIONS = [
-  "Last question: what are you hoping to get out of Ventrio?",
-  "Last thing: what are you hoping to get out of being here?",
-];
 
-const GOAL_TOPICS: Topic[] = [
+const GOAL_TOPICS = [
   {
     pattern: /\b(faith|god|jesus|christ|pray(er)?|church|bible)\b/,
     lines: ["Love that. Faith is a big part of what we do here."],
@@ -178,24 +201,22 @@ const GOAL_TOPICS: Topic[] = [
 ];
 const GOAL_FALLBACK = ["That's awesome. I think you'll fit right in."];
 
-function topicLine(text: string, topics: Topic[], fallback: readonly string[], pick: Pick): string {
+function topicLine(text, topics, fallback, pick) {
   const topic = topics.find((item) => item.pattern.test(text));
 
   return pick(topic ? topic.lines : fallback);
 }
 
-export function welcomeReply(stage: WelcomeStage, raw: string, pick: Pick = randomPick): WelcomeReply {
+// stage = the question the member is answering (0, 1 or 2).
+export function welcomeReply(stage, raw, pick = randomPick) {
   const text = clean(raw);
 
   if (!text || GREETING.test(text)) {
-    const question =
-      stage === 0
-        ? "So, are you working on any projects right now?"
-        : stage === 1
-          ? pick(CHALLENGE_QUESTIONS)
-          : pick(GOAL_QUESTIONS);
+    const messages = [
+      stage === 0 ? `Hey! ${PROJECT_REPROMPT}` : stage === 1 ? MORE_PROMPT : `Hey! ${pick(GOAL_QUESTIONS)}`,
+    ];
 
-    return { messages: [`Hey! ${question}`], next: stage, finish: false };
+    return { messages, next: stage, finish: false };
   }
 
   if (stage === 0) {
@@ -214,7 +235,7 @@ export function welcomeReply(stage: WelcomeStage, raw: string, pick: Pick = rand
     const challenge = CHALLENGE_TOPICS.find((item) => item.pattern.test(text));
     const line = challenge
       ? pick(challenge.lines)
-      : topicLine(text, PROJECT_TOPICS, [...CHALLENGE_FALLBACK, ...INTEREST_FALLBACK], pick);
+      : topicLine(text, PROJECT_TOPICS, FOLLOW_UP_FALLBACK, pick);
 
     return { messages: [line, pick(GOAL_QUESTIONS)], next: 2, finish: false };
   }
@@ -222,9 +243,7 @@ export function welcomeReply(stage: WelcomeStage, raw: string, pick: Pick = rand
   return { messages: [topicLine(text, GOAL_TOPICS, GOAL_FALLBACK, pick), FINAL_LINE], next: 2, finish: true };
 }
 
-export type WelcomeLinks = { siteUrl: string; infoChannelUrl: string; infoChannelId: string };
-
-export function welcomeEmbed({ siteUrl, infoChannelId }: WelcomeLinks) {
+export function welcomeEmbed({ siteUrl, infoChannelId }) {
   return {
     color: 0xd4af6b,
     title: "Welcome to Ventrio",
@@ -236,10 +255,10 @@ export function welcomeEmbed({ siteUrl, infoChannelId }: WelcomeLinks) {
         value: `Announcements, rules and server info live in <#${infoChannelId}>.`,
       },
       {
-        name: "🌐 Build your profile",
-        value: `Sign in with Discord at ${siteUrl.replace(/^https?:\/\//, "")} to show off your projects.`,
+        name: "🌐 Visit the website",
+        value: `Sign in with Discord at ${siteUrl.replace(/^https?:\/\//, "")} to join and build your profile.`,
       },
-      { name: "📚 Academy", value: "Free lessons on ideas, marketing, money and pitching.", inline: true },
+      { name: "📚 Academy", value: "Lessons on ideas, marketing, money and pitching.", inline: true },
       { name: "📅 Events", value: "Workshops, coaching calls and meetups.", inline: true },
       { name: "🏆 Competitions", value: "Pitch your idea and win prizes.", inline: true },
       { name: "🤝 Coaching", value: "Get 1:1 help from Ventrio coaches.", inline: true },
@@ -249,11 +268,9 @@ export function welcomeEmbed({ siteUrl, infoChannelId }: WelcomeLinks) {
   };
 }
 
-export function welcomeButtons({ siteUrl, infoChannelUrl }: WelcomeLinks) {
+export function welcomeButtons({ siteUrl, infoChannelUrl }) {
   return [
     { label: "Visit the website", url: siteUrl },
     { label: "View #info", url: infoChannelUrl },
-    { label: "Academy", url: `${siteUrl}/academy` },
-    { label: "Events", url: `${siteUrl}/events` },
   ];
 }
