@@ -56,8 +56,6 @@ Other scripts: `npm run build`, `npm start` (runs `prisma migrate deploy` first)
 | `COACH_ROLE_IDS` | Optional | Discord role IDs that unlock `/coach`. Defaults to `1560107594020814888,1560110258217558068,1560110027262525450` |
 | `LEADERSHIP_ROLE_IDS` | Optional | Discord role IDs that also get the leadership area (`ADMIN_DISCORD_IDS` always do) |
 | `DISCORD_SCHEDULE_CHANNEL_ID` | Optional | Channel for the coaching schedule embed. Defaults to `1560120142627733504` |
-| `DISCORD_WELCOME_CATEGORY_ID` | Optional | Category for new members' private welcome channels. Defaults to `1588308816934731848`; `off` disables them |
-| `DISCORD_INFO_CHANNEL_ID` | Optional | #info channel linked from the welcome embed. Defaults to `1560115008053186641` |
 | `DISCORD_WORKSHOP_CHANNEL_ID` | Optional | Channel linked at the bottom of the schedule embed (e.g. #workshop-announcements) |
 | `COACH_INTERVIEW_URL` | Optional | Link in the "Accepted" application DM. Defaults to `https://calendly.com/ggriffin15/ventrio-coach-interview` |
 | `DISCORD_GUILD_ID` | Optional | Discord server ID; looked up from the invite link when blank |
@@ -110,7 +108,7 @@ A private workspace for coaches: weekly sessions, requests, project payroll, les
 - Materials and attachments are shared as links (e.g. Google Drive); there is no file upload yet. Notifications are in-app only.
 - **Discord bot (gateway):** the server connects the bot to Discord on start (`instrumentation.ts` → `lib/coach/gateway.ts`). Coaches run `/startcall` in their voice channel and `/endcall` afterwards; everyone who joined gets a DM with a 1–5 star rating and a required comment, shown anonymously on the coach's Performance page. The Discord app must not have an "Interactions Endpoint URL" set, or slash commands go there instead of the bot.
 - **Schedule board:** the bot keeps one embed of upcoming coaching calls in `DISCORD_SCHEDULE_CHANNEL_ID` (default `1560120142627733504`), updated whenever sessions change. The bot needs **View Channel**, **Send Messages** and **Embed Links** there.
-- **Welcome channels:** when someone joins the server, the bot opens a private `welcome-username` channel in `DISCORD_WELCOME_CATEGORY_ID` (same roles as the category, plus the member and the bot), asks about their projects, replies to three answers with scripted messages (`lib/welcome.ts`), then says "Well you seem like a very cool person, welcome to Ventrio!" and posts a welcome embed with website and #info buttons. In the Developer Portal → Bot, turn on **Server Members Intent** and **Message Content Intent**; without them the bot runs with welcome channels off. The bot needs **Manage Channels** and **Manage Roles** on that category. When it hits Discord's 50-channel limit, the oldest welcome channel is deleted; a member's unfinished channel is deleted if they leave.
+- **Welcome bot:** a separate Discord bot in `welcome-bot/` opens a private welcome channel for each new member. It runs as its own Railway service; see `welcome-bot/README.md`.
 - Active coaches get a coach badge on their public profile.
 - Rule tests: `npm test`.
 
