@@ -7,6 +7,7 @@ import {
   EmbedBuilder,
   Events,
   GatewayIntentBits,
+  OverwriteType,
   Partials,
   PermissionFlagsBits,
 } from "discord.js";
@@ -62,6 +63,26 @@ function welcomeChannelsIn(category) {
   return [...category.children.cache.values()].filter(
     (channel) => channel.type === ChannelType.GuildText && memberIdFromTopic(channel.topic),
   );
+}
+
+// Chats opened by the old site bot have no member ID in the topic; add it from the member's permission overwrite.
+async function adoptLegacyChannels(guild) {
+  const category = welcomeCategory(guild);
+
+  for (const channel of category?.children.cache.values() ?? []) {
+    if (channel.type !== ChannelType.GuildText || memberIdFromTopic(channel.topic)) {
+      continue;
+    }
+
+    const username = /^Welcome chat for (.+)$/.exec(channel.topic ?? "")?.[1];
+    const member = channel.permissionOverwrites.cache.find(
+      (overwrite) => overwrite.type === OverwriteType.Member && overwrite.id !== client.user.id,
+    );
+
+    if (username && member) {
+      await channel.setTopic(welcomeTopic(username, member.id));
+    }
+  }
 }
 
 // Reads where the chat is from the bot's latest question, so nothing needs to be stored.
@@ -233,7 +254,15 @@ function onMessage(message) {
   pending.set(channel.id, { timer, text });
 }
 
-client.once(Events.ClientReady, (ready) => console.log(`Welcome bot online as ${ready.user.tag}`));
+client.once(Events.ClientReady, async (ready) => {
+  console.log(`Welcome bot online as ${ready.user.tag}`);
+
+  for (const guild of ready.guilds.cache.values()) {
+    await adoptLegacyChannels(guild).catch((error) =>
+      console.error("Could not update old welcome chats", error),
+    );
+  }
+});
 client.on(Events.GuildMemberAdd, (member) =>
   openWelcomeChannel(member).catch((error) =>
     console.error(`Could not open a welcome channel for ${member.id}`, error),
