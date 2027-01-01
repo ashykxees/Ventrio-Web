@@ -1,137 +1,69 @@
 import type { Metadata } from "next";
-import { BadgeDollarSign, ExternalLink, Lock, MessagesSquare } from "lucide-react";
+import { ExternalLink, Lock } from "lucide-react";
 import { DiscordIcon } from "@/components/AuthButtons";
-import { PageHeader, SectionHeading } from "@/components/ui";
-import { VENTRIO_PLUS_URL } from "@/lib/site";
+import { VMark } from "@/components/Logo";
+import { getDiscordInviteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Ventrio+",
+  title: "Ventrio+ — Coming Soon",
   description:
-    "Ventrio+ is a members-only Discord server with exclusive chats with coaches, discounted 1:1 coaching and exclusive events.",
+    "Ventrio+ is coming soon: a private space for young founders who want to go further, with closer access to coaches, experts and each other.",
 };
 
-const PERKS = [
+const TIERS = [
   {
-    icon: MessagesSquare,
-    title: "Exclusive Chats",
-    text: "Join a chat with other exclusive members with special access to speak with coaches.",
+    name: "Member",
+    text: "A private community to share ideas, get encouragement and meet founders from other countries.",
   },
   {
-    icon: BadgeDollarSign,
-    title: "Discounted 1:1 Pricing",
-    text: "Receive exclusive discounts when booking a 1:1 call with a coach!",
+    name: "Builder",
+    text: "Tools, templates and live discussions with industry experts to move your idea forward.",
   },
-  {
-    icon: Lock,
-    title: "Exclusive Events",
-    text: "Gain access to special giveaways, competitions, and more!",
-  },
+  { name: "Founder", text: "Monthly 1:1 coaching and personal feedback on your pitch or business plan." },
 ];
-
-const STEPS = [
-  {
-    step: "01",
-    title: "Subscribe",
-    text: "Choose Ventrio+ on our LaunchPass page and complete checkout.",
-  },
-  {
-    step: "02",
-    title: "Connect Discord",
-    text: "Link your Discord account during checkout to get your invite to the Ventrio+ server.",
-  },
-  {
-    step: "03",
-    title: "Unlock your perks",
-    text: "Join the private chats, book discounted 1:1 calls and get into exclusive events.",
-  },
-];
-
-function JoinButton({ label = "Join Ventrio+" }: { label?: string }) {
-  return (
-    <a
-      href={VENTRIO_PLUS_URL}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="btn btn-gold"
-    >
-      <DiscordIcon />
-      {label}
-      <ExternalLink className="h-3.5 w-3.5" />
-    </a>
-  );
-}
 
 export default function PlusPage() {
   return (
-    <>
-      <PageHeader
-        eyebrow="Ventrio+"
-        title="Get closer to the coaches with *Ventrio+*"
-        description="Ventrio+ is a separate, members-only Discord server for young entrepreneurs who want more. Subscribers get exclusive chats with coaches, discounted 1:1 calls and access to exclusive events."
-      >
-        <div className="flex flex-wrap items-center gap-4">
-          <JoinButton />
-          <p className="text-sm text-muted">Subscriptions are handled securely by LaunchPass.</p>
-        </div>
-      </PageHeader>
+    <section className="flex min-h-[calc(100vh-4.5rem)] items-center">
+      <div className="container-page flex flex-col items-center py-20 text-center">
+        <VMark className="h-auto w-16 text-gold" />
+        <p className="eyebrow mt-10 inline-flex items-center gap-2">
+          <Lock className="h-3.5 w-3.5" />
+          Ventrio+ · Coming soon
+        </p>
+        <h1 className="display mt-4 max-w-3xl text-5xl text-white sm:text-6xl">
+          The next level is <em className="accent">almost here.</em>
+        </h1>
+        <p className="mt-6 max-w-xl text-xl leading-relaxed text-muted">
+          Ventrio+ is a private space for young founders who are ready to go further: closer access to
+          coaches, conversations with people who have built real businesses, and a circle of builders from
+          around the world cheering you on. We&apos;re putting the finishing touches on it.
+        </p>
 
-      <section className="container-page py-20 sm:py-28">
-        <SectionHeading
-          eyebrow="Subscriber perks"
-          title="What you get with Ventrio+"
-        />
-        <div className="mt-14 grid gap-px overflow-hidden rounded-xl border border-line bg-line md:grid-cols-3">
-          {PERKS.map(({ icon: Icon, title, text }) => (
+        <div className="mt-14 grid w-full max-w-4xl gap-4 text-left md:grid-cols-3">
+          {TIERS.map((tier) => (
             <div
-              key={title}
-              className="bg-charcoal p-8"
+              key={tier.name}
+              className="card p-7"
             >
-              <Icon
-                className="h-6 w-6 text-accent"
-                strokeWidth={1.5}
-              />
-              <h3 className="mt-6 font-display text-sm font-semibold text-white">{title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted">{text}</p>
+              <p className="font-display text-sm font-semibold text-accent">{tier.name}</p>
+              <p className="mt-3 text-sm leading-relaxed text-muted">{tier.text}</p>
             </div>
           ))}
         </div>
-      </section>
 
-      <section className="border-y border-line bg-panel">
-        <div className="container-page py-20 sm:py-28">
-          <SectionHeading
-            eyebrow="How it works"
-            title="Join in three steps"
-          />
-          <div className="mt-14 grid gap-4 md:grid-cols-3">
-            {STEPS.map((item) => (
-              <div
-                key={item.step}
-                className="card p-8"
-              >
-                <p className="font-display text-sm font-semibold text-accent">{item.step}</p>
-                <h3 className="mt-5 font-display text-base font-semibold text-white">{item.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted">{item.text}</p>
-              </div>
-            ))}
-          </div>
-          <p className="mt-10 max-w-2xl text-sm leading-relaxed text-muted">
-            The main Ventrio community stays free for everyone. Ventrio+ is an optional extra, and you can
-            manage or cancel your subscription through LaunchPass at any time.
-          </p>
-        </div>
-      </section>
-
-      <section className="container-page py-20 text-center sm:py-28">
-        <SectionHeading
-          align="center"
-          eyebrow="Ready to go further?"
-          title="Build better *together* with Ventrio+"
-        />
-        <div className="mt-10 flex justify-center">
-          <JoinButton label="Subscribe to Ventrio+" />
-        </div>
-      </section>
-    </>
+        <a
+          href={getDiscordInviteUrl()}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn btn-gold mt-12"
+        >
+          <DiscordIcon />
+          Join the Ventrio Discord to hear first
+          <ExternalLink className="h-3.5 w-3.5" />
+        </a>
+        <p className="mt-4 text-sm text-muted">The main Ventrio community stays free for everyone.</p>
+      </div>
+    </section>
   );
 }
